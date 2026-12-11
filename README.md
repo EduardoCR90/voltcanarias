@@ -63,7 +63,7 @@ Fuentes: [Voltcanarias](https://voltcanarias.com/), [inventario XML](https://vol
 ## Preview pública temporal en GitHub Pages
 
 El workflow `.github/workflows/pages.yml` publica el artefacto `dist-pages/` bajo
-`/voltcanarias/`. Configura `SANITY_READ_TOKEN` como secreto de Actions con
+`/voltcanarias/`. Configura `SANITY_DEV_TOKEN` como secreto de Actions con
 permiso de lectura para el proyecto `mkqe6ycf`. El build lee la perspectiva
 publicada del dataset privado `production` y verifica el artefacto antes de
 subirlo. El token se usa en el paso de generación y comprobación.

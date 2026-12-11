@@ -28,11 +28,11 @@ jobs:
       - name: Generar y comprobar la preview
         env:
           SANITY_PROJECT_ID: mkqe6ycf
-          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_DEV_TOKEN }}
           ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           if [ -z "$SANITY_READ_TOKEN" ]; then
-            echo "::error::Falta el secreto de Actions SANITY_READ_TOKEN."
+            echo "::error::Falta el secreto de Actions SANITY_DEV_TOKEN."
             exit 1
           fi
           npm run build:pages
