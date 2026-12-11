@@ -1,0 +1,58 @@
+---
+import { publicHref } from '../lib/links';
+import { formatPrice, type Commerce, type EditorialProduct } from '../data/catalog';
+import { sellableChoices } from '../lib/woo';
+
+interface Props {
+  editorial: EditorialProduct;
+  commerce: Commerce;
+  cartError: boolean;
+}
+const { editorial, commerce, cartError } = Astro.props;
+const choices = sellableChoices(commerce);
+const available = choices.length > 0;
+const simplePrice = commerce.kind === 'simple' ? commerce.choice.price : null;
+const simpleOut = commerce.kind === 'simple' && !commerce.choice.available;
+---
+<div class="purchase-block">
+  {commerce.kind === 'quote' ? (
+    <div class="price-row quotation">
+      <a class="button button-primary" href={publicHref('/#asesoramiento')}>Pedir presupuesto</a>
+      <p>Consulta la instalación para tu vehículo.</p>
+    </div>
+  ) : commerce.kind === 'pilot-link' ? (
+    <div class="price-row quotation">
+      <a class="button button-primary" href={commerce.href}>Ver precio y comprar</a>
+      <p>Compra de prueba en WooCommerce temporal.</p>
+    </div>
+  ) : (
+    <div>
+      {simplePrice && <div class="price-row">
+        {simplePrice.regular > simplePrice.amount && <del>{formatPrice({ ...simplePrice, amount: simplePrice.regular })}</del>}
+        <strong>{formatPrice(simplePrice)}</strong>
+      </div>}
+      {cartError && <p class="purchase-status" role="status">Esta selección ya no está disponible. Revisa las opciones de la ficha.</p>}
+      <form class="purchase-form" action="/api/carrito/" method="post">
+        <input type="hidden" name="slug" value={editorial.slug} />
+        {commerce.kind === 'simple' && <input type="hidden" name="item" value={commerce.choice.id} />}
+        {commerce.kind === 'variable' && (
+          <label>
+            Variante
+            <select name="item" required disabled={!available}>
+              <option value="" selected>Elige una variante</option>
+              {commerce.choices.map((choice) => (
+                <option value={choice.id} disabled={!choice.available || !choice.price}>
+                  {choice.label}{choice.price ? ` · ${formatPrice(choice.price)}` : ''}{!choice.available ? ' · Sin stock' : ''}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <button type="submit" class="button button-primary" disabled={!available}>Comprar</button>
+      </form>
+      {available
+        ? <p class="purchase-status">WooCommerce calcula los impuestos y el envío en su carrito.</p>
+        : <p class="purchase-status">{simpleOut ? 'Sin stock.' : 'Compra pendiente de verificar en el WooCommerce temporal.'}</p>}
+    </div>
+  )}
+</div>

@@ -1,0 +1,19 @@
+---
+import { publicHref } from '../lib/links';
+import Brand from './Brand.astro';
+const { name } = Astro.props as { name: string };
+const pathname = Astro.url.pathname.slice(publicHref('/').length - 1);
+const isHome = pathname === '/';
+const isShop = pathname.startsWith('/tienda') || pathname.startsWith('/producto');
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <Brand name={name} />
+    <nav aria-label="Principal">
+      <a href={publicHref('/')} class:list={{ active: isHome }} aria-current={isHome ? 'page' : undefined}>Inicio</a>
+      <a href={publicHref('/tienda/')} class:list={{ active: isShop }} aria-current={pathname === '/tienda/' ? 'page' : undefined}>Tienda</a>
+      <a href={publicHref('/blog/')} aria-current={pathname === '/blog/' ? 'page' : undefined}>Blog</a>
+      <a href={publicHref('/#asesoramiento')} class="nav-contact">Asesoramiento</a>
+    </nav>
+  </div>
+</header>

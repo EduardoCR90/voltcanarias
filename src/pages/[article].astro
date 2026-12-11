@@ -1,0 +1,31 @@
+---
+import { publicHref } from '../lib/links';
+import { PortableText } from 'astro-portabletext';
+import Base from '../layouts/Base.astro';
+import ArticleImage from '../components/ArticleImage.astro';
+import ArticleVideo from '../components/ArticleVideo.astro';
+import ArticleLink from '../components/ArticleLink.astro';
+import { formatDate, getArticle, getBlog } from '../lib/editorial';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const { articles } = await getBlog();
+  return articles.map(({ slug }) => ({ params: { article: slug } }));
+}
+
+const article = await getArticle(Astro.params.article);
+if (!article) throw new Error('No se pudo leer el artículo publicado durante la generación.');
+---
+<Base title={article.title} description={article.title}>
+  <article class="wrap section blog-article">
+    <nav class="crumb" aria-label="Ruta de navegación"><a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span><a href={publicHref('/blog/')}>Blog</a></nav>
+    <h1>{article.title}</h1>
+    <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+    {article.cover?.src && <img class="article-hero" src={publicHref(article.cover.src)} alt={article.cover.alt ?? ''} />}
+    <div class="article-body">
+      <PortableText value={article.body} components={{ type: { image: ArticleImage, videoLink: ArticleVideo }, mark: { link: ArticleLink } }} />
+    </div>
+    <a class="text-link" href={publicHref('/blog/')}>Volver al blog</a>
+  </article>
+</Base>

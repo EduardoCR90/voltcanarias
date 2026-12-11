@@ -1,0 +1,32 @@
+{
+  "name": "voltcanarias-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "studio": "npm --prefix studio run dev",
+    "build:studio": "npm --prefix studio run build",
+    "start": "node --env-file-if-exists=.env dist/server/entry.mjs",
+    "regenerate:editorial": "node --env-file-if-exists=.env scripts/editorial-preview.mjs",
+    "watch:editorial": "node --env-file-if-exists=.env scripts/editorial-preview.mjs --watch",
+    "import:editorial": "node scripts/import-editorial.mjs",
+    "build:pages": "PAGES_PREVIEW=1 SANITY_REQUIRE_EDITORIAL=1 astro build",
+    "verify:pages": "node --env-file-if-exists=.env scripts/verify-pages.mjs"
+  },
+  "dependencies": {
+    "@astrojs/node": "^10.1.4",
+    "@sanity/client": "^8.17.0",
+    "astro": "^6.0.0",
+    "astro-portabletext": "^1.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^24.19.4",
+    "cheerio": "^1.2.0",
+    "typescript": "~5.9.3"
+  }
+}

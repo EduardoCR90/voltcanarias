@@ -1,0 +1,51 @@
+---
+import { publicHref } from '../lib/links';
+import Base from './Base.astro';
+import ProductGallery from '../components/ProductGallery.astro';
+import Purchase from '../components/Purchase.astro';
+import { brands, productName, productTypes, type CatalogProduct } from '../data/catalog';
+const { product, cartError } = Astro.props as { product: CatalogProduct; cartError: boolean };
+const { editorial, commerce } = product;
+const { specs, description, features } = editorial;
+const name = productName(editorial);
+---
+<Base title={name} description={editorial.summary}>
+  <div class="wrap product-page">
+    <nav class="crumb product-crumb" aria-label="Ruta de navegación">
+      <a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span>
+      <a href={publicHref('/tienda/')}>Tienda</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{name}</span>
+    </nav>
+    <article>
+      <div class="product-intro">
+        <div class="product-heading">
+          <p class="eyebrow">{productTypes[editorial.type]} · {brands[editorial.brand]}</p>
+          <h1>{name}</h1>
+        </div>
+        <ProductGallery gallery={editorial.gallery} />
+        <div class="product-summary">
+          <p>{editorial.summary}</p>
+          {specs.length > 0 && <ul class="product-highlights" aria-label="Características principales">
+            {specs.slice(0, 3).map((spec) => <li>{spec.value}</li>)}
+          </ul>}
+          <Purchase editorial={editorial} commerce={commerce} cartError={cartError} />
+        </div>
+      </div>
+      {(description.length > 0 || features.length > 0 || specs.length > 0) && <div class="product-info">
+        <section>
+          <h2>Descripción del producto</h2>
+          {description.map((paragraph) => <p>{paragraph}</p>)}
+          {features.length > 0 && <>
+            <h3>Características destacadas</h3>
+            <ul>{features.map((feature) => <li>{feature}</li>)}</ul>
+          </>}
+        </section>
+        {specs.length > 0 && <section>
+          <h2>Especificaciones</h2>
+          <dl>{specs.map((spec) => <div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}</dl>
+        </section>}
+      </div>}
+    </article>
+    <p class="back-shop"><a href={publicHref('/tienda/')} class="text-link">Volver a la tienda</a></p>
+  </div>
+</Base>

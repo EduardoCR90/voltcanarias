@@ -1,0 +1,27 @@
+---
+import { publicHref } from '../../lib/links';
+import Base from '../../layouts/Base.astro';
+import { articleUrl, formatDate, getBlog } from '../../lib/editorial';
+
+export const prerender = true;
+const { title, articles } = await getBlog();
+---
+<Base title={title} description="Artículos de Voltcanarias sobre seguridad y tecnología para vehículos.">
+  <section class="page-banner">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Ruta de navegación"><a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+      <h1>{title}</h1>
+    </div>
+  </section>
+  <section class="wrap section" aria-label="Artículos">
+    {articles.length ? <div class="article-list">
+      {articles.map((article) => <article class="product-card">
+        {article.cover?.src && <img class="article-cover" src={publicHref(article.cover.src)} alt={article.cover.alt ?? ''} loading="lazy" />}
+        <div class="card-text">
+          <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          <h2><a href={publicHref(articleUrl(article))}>{article.title}</a></h2>
+        </div>
+      </article>)}
+    </div> : <p>Aún no hay artículos disponibles.</p>}
+  </section>
+</Base>

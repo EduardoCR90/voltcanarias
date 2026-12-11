@@ -1,0 +1,113 @@
+---
+import { publicHref } from '../../lib/links';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { brands, productTypes } from '../../data/catalog';
+import { getCatalog } from '../../lib/editorial';
+import { resolveCommerce } from '../../lib/commerce';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+const records = await getCatalog();
+if (!records) Astro.response.status = 503;
+const catalog = await Promise.all((records ?? []).map(async (editorial) => ({ editorial, commerce: await resolveCommerce(editorial) })));
+const typeEntries = Object.entries(productTypes);
+const brandEntries = Object.entries(brands);
+---
+<Base title="Tienda" description="Explora el catálogo de seguridad para vehículos de Voltcanarias por tipo de producto y marca.">
+  <section class="page-banner">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Ruta de navegación"><a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Tienda</span></nav>
+      <h1>Tienda</h1>
+      <p>Dashcams, alarmas e inmovilizadores para proteger tu vehículo.</p>
+    </div>
+  </section>
+  <div class="wrap section shop">
+    <aside class="filters" aria-label="Filtros de catálogo">
+      <h2>Explorar catálogo</h2>
+      <fieldset data-filter="tipo">
+        <legend>Por tipo de producto</legend>
+        <div class="filter-options">
+          <button type="button" aria-pressed="true" data-value="">Todos los tipos</button>
+          {typeEntries.map(([id, label]) => <button type="button" aria-pressed="false" data-value={id}>{label}</button>)}
+        </div>
+      </fieldset>
+      <fieldset data-filter="marca">
+        <legend>Por marca</legend>
+        <div class="filter-options">
+          <button type="button" aria-pressed="true" data-value="">Todas las marcas</button>
+          {brandEntries.map(([id, label]) => <button type="button" aria-pressed="false" data-value={id}>{label}</button>)}
+        </div>
+      </fieldset>
+      <noscript><p>Activa JavaScript para usar los filtros.</p></noscript>
+    </aside>
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-head">
+        <div><p class="eyebrow">Catálogo piloto</p><h2 id="results-title">Equipos de seguridad</h2></div>
+        <p id="result-count" aria-live="polite">{catalog.length} productos</p>
+      </div>
+      {!records && <p class="empty" role="status">El catálogo editorial no está disponible en este momento.</p>}
+      {records && !records.length && <p class="empty">Todavía no hay fichas publicadas.</p>}
+      <div class="products">
+        {catalog.map((product) => <ProductCard product={product} />)}
+      </div>
+      <div id="no-results" class="empty" hidden>
+        <h3>No hay productos con estos filtros</h3>
+        <button type="button" class="button button-dark" id="reset-filters">Limpiar filtros</button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const types = [...document.querySelectorAll<HTMLButtonElement>('[data-filter="tipo"] button')];
+  const brands = [...document.querySelectorAll<HTMLButtonElement>('[data-filter="marca"] button')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-product]')];
+  const count = document.querySelector<HTMLElement>('#result-count');
+  const empty = document.querySelector<HTMLElement>('#no-results');
+
+  function updateFilters(params: URLSearchParams) {
+    const type = params.get('tipo') ?? '';
+    const brand = params.get('marca') ?? '';
+    for (const button of types) button.setAttribute('aria-pressed', String(button.dataset.value === type));
+    for (const button of brands) button.setAttribute('aria-pressed', String(button.dataset.value === brand));
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = Boolean((type && card.dataset.type !== type) || (brand && card.dataset.brand !== brand));
+      if (!card.hidden) visible++;
+    }
+    if (count) count.textContent = visible === 1 ? '1 producto' : `${visible} productos`;
+    if (empty) empty.hidden = visible > 0 || !cards.length;
+  }
+
+  function applyUrl() {
+    const params = new URLSearchParams(location.search);
+    if (!types.some((button) => button.dataset.value === params.get('tipo'))) params.delete('tipo');
+    if (!brands.some((button) => button.dataset.value === params.get('marca'))) params.delete('marca');
+    updateFilters(params);
+  }
+
+  for (const [key, buttons] of [['tipo', types], ['marca', brands]] as const) {
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const url = new URL(location.href);
+        const value = button.dataset.value;
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+        if (url.href !== location.href) history.pushState(null, '', url);
+        applyUrl();
+      });
+    }
+  }
+
+  document.querySelector('#reset-filters')?.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.delete('tipo');
+    url.searchParams.delete('marca');
+    history.pushState(null, '', url);
+    applyUrl();
+    types[0]?.focus();
+  });
+  window.addEventListener('popstate', applyUrl);
+  applyUrl();
+</script>

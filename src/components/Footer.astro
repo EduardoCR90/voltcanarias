@@ -1,0 +1,22 @@
+---
+import { publicHref } from '../lib/links';
+import Brand from './Brand.astro';
+import type { getBrand } from '../lib/editorial';
+const { settings: site } = Astro.props as { settings: Awaited<ReturnType<typeof getBrand>> };
+---
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <Brand name={site.name} />
+      <p>Seguridad inteligente para vehículos en Canarias.</p>
+    </div>
+    <div class="footer-links">
+      <a href={publicHref('/tienda/')}>Tienda</a>
+      <a href={publicHref('/#asesoramiento')}>Asesoramiento e instalación</a>
+    </div>
+    <div class="footer-links footer-contact">
+      <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</footer>

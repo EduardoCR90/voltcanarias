@@ -1,0 +1,35 @@
+---
+import { publicHref } from '../lib/links';
+import type { ProductImage } from '../data/catalog';
+const { gallery } = Astro.props as { gallery: [ProductImage, ...ProductImage[]] };
+---
+<div class="gallery" data-gallery>
+  <figure class="gallery-main">
+    <img src={publicHref(gallery[0].src)} alt={gallery[0].alt} width="648" height="485" fetchpriority="high" />
+    <figcaption class="sr-only" aria-live="polite">{gallery[0].label}</figcaption>
+  </figure>
+  {gallery.length > 1 && <div class="gallery-thumbs" role="group" aria-label="Fotos del producto">
+    {gallery.map((image, index) => (
+      <button type="button" aria-label={image.label} aria-pressed={index === 0} data-photo={publicHref(image.src)} data-alt={image.alt}>
+        <img src={publicHref(image.src)} alt="" width="90" height="68" />
+      </button>
+    ))}
+  </div>}
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll('[data-gallery]')) {
+    const main = gallery.querySelector<HTMLImageElement>('.gallery-main img');
+    const caption = gallery.querySelector('figcaption');
+    const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-photo]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (!main || !button.dataset.photo || !button.dataset.alt) return;
+        main.src = button.dataset.photo;
+        main.alt = button.dataset.alt;
+        if (caption) caption.textContent = button.getAttribute('aria-label');
+        for (const thumbnail of buttons) thumbnail.setAttribute('aria-pressed', String(thumbnail === button));
+      });
+    }
+  }
+</script>

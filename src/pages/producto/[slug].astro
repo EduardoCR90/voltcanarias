@@ -1,0 +1,31 @@
+---
+import { publicHref } from '../../lib/links';
+import Base from '../../layouts/Base.astro';
+import Product from '../../layouts/Product.astro';
+import type { EditorialProduct } from '../../data/catalog';
+import { getCatalog, getEditorialProduct } from '../../lib/editorial';
+import { resolveCommerce } from '../../lib/commerce';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+export async function getStaticPaths() {
+  const products = await getCatalog();
+  return (products ?? []).map((editorial) => ({ params: { slug: editorial.slug }, props: { editorial } }));
+}
+
+const { editorial: builtEditorial } = Astro.props as { editorial?: EditorialProduct };
+const editorial = builtEditorial ?? (Astro.params.slug ? await getEditorialProduct(Astro.params.slug) : null);
+if (!editorial) Astro.response.status = editorial === undefined ? 503 : 404;
+const commerce = editorial ? await resolveCommerce(editorial) : null;
+const cartError = Astro.url.searchParams.get('carrito') === 'no-disponible';
+const unavailable = editorial === undefined ? 'Catálogo temporalmente no disponible' : 'Ficha no encontrada';
+---
+{editorial && commerce ? <Product product={{ editorial, commerce }} cartError={cartError} /> : (
+  <Base title={unavailable} description={unavailable}>
+    <section class="wrap section">
+      <h1>{unavailable}</h1>
+      <p class="back-shop"><a href={publicHref('/tienda/')} class="text-link">Volver a la tienda</a></p>
+    </section>
+  </Base>
+)}

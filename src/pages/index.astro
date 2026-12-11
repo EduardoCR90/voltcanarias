@@ -1,0 +1,77 @@
+---
+import { publicHref } from '../lib/links';
+import Base from '../layouts/Base.astro';
+import { productUrl } from '../data/catalog';
+import { getBrand, getHome } from '../lib/editorial';
+
+export const prerender = true;
+
+const [home, site] = await Promise.all([getHome(), getBrand()]);
+const featured = home.featuredProduct;
+---
+<Base title={`${home.title} ${home.titleAccent}`} description={home.intro} settings={site}>
+  <section class="hero" aria-labelledby="home-title">
+    <img class="hero-photo" src={publicHref(home.heroImage.src)} alt={home.heroImage.alt ?? ''} width="960" height="640" fetchpriority="high" />
+    <div class="wrap hero-inner">
+      <p class="eyebrow hero-label"><span></span> Seguridad para vehículos</p>
+      <h1 id="home-title">{home.title} <em>{home.titleAccent}</em></h1>
+      <p class="hero-intro">{home.intro}</p>
+      <div class="actions">
+        <a class="button button-primary" href="#asesoramiento">Pedir asesoramiento</a>
+        <a class="button button-outline" href={publicHref('/tienda/')}>Comprar online</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="proof">
+    <ul class="wrap proof-inner">
+      {home.benefits.map((benefit) => <li><span class="signal" aria-hidden="true"></span> {benefit}</li>)}
+    </ul>
+  </div>
+
+  <section class="wrap section solutions">
+    <div class="section-intro">
+      <div>
+        <p class="eyebrow">Soluciones de seguridad</p>
+        <h2>Protege tu vehículo,<br /> estés donde estés.</h2>
+      </div>
+      <p>{home.solutionsIntro}</p>
+    </div>
+    <div class="service-grid">
+      {home.services.map((service) => (
+        <article class="service">
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {featured && <section class="feature">
+    <div class="wrap feature-inner">
+      <div class="feature-image">
+        <img src={publicHref((featured.gallery[1] ?? featured.gallery[0]).src)} alt={(featured.gallery[1] ?? featured.gallery[0]).alt} width="614" height="558" loading="lazy" />
+      </div>
+      <div class="feature-copy">
+        <p class="eyebrow">Dashcams · BlackVue</p>
+        <h2>{featured.title}</h2>
+        <p>{featured.summary}</p>
+        <a class="button button-dark" href={publicHref(productUrl(featured))}>Ver ficha</a>
+      </div>
+    </div>
+  </section>}
+
+  <section class="wrap section contact" id="asesoramiento">
+    <div class="contact-copy">
+      <p class="eyebrow">Asesoramiento e instalación</p>
+      <h2>{home.contactTitle}</h2>
+      <p>{home.contactText}</p>
+      <p>{site.description}</p>
+      <div class="actions">
+        <a class="button button-dark" href={`tel:${site.phone}`}>Llamar al {site.phoneLabel}</a>
+        <a class="button button-light" href={`mailto:${site.email}?subject=Asesoramiento%20e%20instalaci%C3%B3n`}>Enviar un correo</a>
+      </div>
+    </div>
+    <img src={publicHref(home.contactImage.src)} alt={home.contactImage.alt ?? ''} width="960" height="539" loading="lazy" />
+  </section>
+</Base>

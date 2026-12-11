@@ -1,0 +1,6 @@
+---
+import { safeHref } from '../lib/links';
+const { node } = Astro.props as { node: { url?: string } };
+const url = safeHref(node.url);
+---
+{url && <p><a class="text-link" href={url}>Ver vídeo de referencia</a></p>}

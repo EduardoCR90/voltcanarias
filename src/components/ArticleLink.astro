@@ -1,0 +1,6 @@
+---
+import { publicHref, safeHref } from '../lib/links';
+const { node } = Astro.props as { node: { markDef?: { href?: string } } };
+const href = safeHref(node.markDef?.href);
+---
+{href ? <a class="text-link" href={publicHref(href)}><slot /></a> : <slot />}
