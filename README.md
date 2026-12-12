@@ -18,7 +18,7 @@ El build lee la perspectiva publicada de Sanity. Guarda `SANITY_READ_TOKEN` de
 lectura en un `.env` local protegido o usa el secreto `SANITY_DEV_TOKEN` de
 GitHub Actions. Node es necesario para la generación, no para el alojamiento
 estático. El workflow de Pages comprueba `noindex`, las rutas piloto y la
-ausencia del token y de enlaces Stripe en el artefacto. Para refrescar contenido,
+ausencia del token y que solo se publican los tres enlaces Stripe de prueba autorizados. Para refrescar contenido,
 vuelve a generar el sitio después de publicar en Sanity.
 
 Studio es independiente. Ejecuta `npm --prefix studio ci` y `npm run studio`.
@@ -34,12 +34,14 @@ permite elegir **Compra directa con instalación**, **Solo presupuesto** o
 por Color, Blanco y Negro. El S9 v2 conserva **Pedir presupuesto**. El WhatsApp
 comercial `+34 680 257 204` coincide con la opción de WhatsApp de la web pública.
 
-La compra se habilita exclusivamente con `STRIPE_PILOT_LOCAL=1 npm run dev`
+En local se habilita la compra con `STRIPE_PILOT_LOCAL=1 npm run dev`
 y enlaces `https://buy.stripe.com/test_…` válidos. Astro escucha en loopback
 por defecto. Los dos enlaces de StarLine tienen que ser distintos. Una ficha
-sin enlaces válidos, agotada o con compra deshabilitada sigue visible. Ningún
-build estático de esta fase activa enlaces de Stripe, de prueba o en vivo. En
-la demo el selector de StarLine muestra Blanco y Negro con la compra desactivada.
+sin enlaces válidos, agotada o con compra deshabilitada sigue visible. En Pages
+se usan solo los tres enlaces de `src/data/pages-stripe-pilot.mjs`, con aviso
+visible de modo prueba y sin mostrar precios en Astro. Este archivo contiene
+URLs públicas del sandbox, sin credenciales. El build de la raíz para SiteGround
+mantiene la compra deshabilitada.
 
 Para probar sin publicar cambios editoriales, el entorno local admite
 `STRIPE_PILOT_FIXTURES`, un objeto JSON indexado por slug con la misma

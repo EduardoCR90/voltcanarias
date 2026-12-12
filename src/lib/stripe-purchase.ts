@@ -1,6 +1,8 @@
 import { STRIPE_PILOT_LOCAL, STRIPE_PILOT_FIXTURES } from 'astro:env/server';
+import { pagesPilotLinks } from '../data/pages-stripe-pilot.mjs';
 import type { EditorialProduct, StripePurchaseSettings } from '../data/catalog';
 
+const pagesCheckout = import.meta.env.VOLT_STRIPE_PAGES === true;
 const localCheckout = import.meta.env.VOLT_STRIPE_DEV === true && STRIPE_PILOT_LOCAL === '1';
 
 function readLocalFixtures(): Record<string, StripePurchaseSettings> {
@@ -31,10 +33,13 @@ export function getPurchase(editorial: EditorialProduct): Purchase {
   if (editorial.purchaseMode === 'quote' || settings?.status === 'quote') return { kind: 'quote' };
   if (settings?.status === 'sold-out') return { kind: 'sold-out' };
 
+  const direct = settings?.status === 'direct' || (pagesCheckout && !settings);
+  const canCheckout = direct && (pagesCheckout || localCheckout);
+
   if (editorial.slug === 'starline-ms-06-bt' && editorial.sku === 'st009') {
-    if (localCheckout && settings?.status === 'direct') {
-      const white = testPaymentLink(settings.whitePaymentLink);
-      const black = testPaymentLink(settings.blackPaymentLink);
+    if (canCheckout) {
+      const white = testPaymentLink(pagesCheckout ? pagesPilotLinks.white : settings?.whitePaymentLink);
+      const black = testPaymentLink(pagesCheckout ? pagesPilotLinks.black : settings?.blackPaymentLink);
       if (white && black && white !== black) {
         return { kind: 'colors', options: [{ label: starlineColors[0], href: white }, { label: starlineColors[1], href: black }] };
       }
@@ -42,9 +47,9 @@ export function getPurchase(editorial: EditorialProduct): Purchase {
     return { kind: 'color-preview', options: starlineColors };
   }
 
-  if (localCheckout && settings?.status === 'direct'
+  if (canCheckout
     && editorial.slug === 'blackvue-dr770x-1ch' && editorial.sku === 'BLA14X') {
-    const href = testPaymentLink(settings.paymentLink);
+    const href = testPaymentLink(pagesCheckout ? pagesPilotLinks.blackvue : settings?.paymentLink);
     if (href) return { kind: 'simple', href };
   }
 

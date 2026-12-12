@@ -279,6 +279,7 @@ img { display: block; max-width: 100%; }
   font: inherit;
 }
 .purchase-options button:disabled { cursor: default; background: #dce5e2; color: #4b5a59; }
+.purchase-test-notice { margin-bottom: .75rem; padding: .6rem .75rem; border-inline-start: .25rem solid #b07a22; background: #fff3d8; }
 .purchase-status { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .whatsapp-banner {
   margin-top: 1rem;

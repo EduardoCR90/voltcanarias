@@ -13,7 +13,10 @@ export default defineConfig({
     name: 'voltcanarias-static-pilot',
     hooks: {
       'astro:config:setup': ({ command, updateConfig }) => {
-        updateConfig({ vite: { define: { 'import.meta.env.VOLT_STRIPE_DEV': JSON.stringify(command === 'dev' && !pages) } } });
+        updateConfig({ vite: { define: {
+          'import.meta.env.VOLT_STRIPE_DEV': JSON.stringify(command === 'dev' && !pages),
+          'import.meta.env.VOLT_STRIPE_PAGES': JSON.stringify(command === 'build' && pages),
+        } } });
       },
       'astro:build:done': ({ dir }) => rm(new URL('studio/', dir), { recursive: true, force: true }),
     },

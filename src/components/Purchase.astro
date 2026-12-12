@@ -13,6 +13,9 @@ const message = quote
   : `Hola, quiero consultar la instalación, la compatibilidad o la compra de varios productos. Me interesa ${editorial.title}.`;
 ---
 <div class="purchase-block">
+  {(checkout.kind === 'simple' || checkout.kind === 'colors') && (
+    <p class="purchase-test-notice"><strong>Modo prueba.</strong> El importe que muestra Stripe es ficticio. El pago no reserva fecha de instalación.</p>
+  )}
   {checkout.kind === 'simple' && (
     <a class="button button-primary" href={checkout.href}>Comprar con instalación</a>
   )}
@@ -29,9 +32,6 @@ const message = quote
         <noscript><p>Activa JavaScript para elegir un color.</p></noscript>
       </>}
     </div>
-  )}
-  {(checkout.kind === 'simple' || checkout.kind === 'colors') && (
-    <p class="purchase-status">Pago de prueba. Voltcanarias contactará para acordar la cita. El pago no reserva fecha.</p>
   )}
   {checkout.kind === 'sold-out' && <p class="purchase-status">Agotado</p>}
   {(checkout.kind === 'unavailable' || checkout.kind === 'color-preview') && <p class="purchase-status">Compra online no disponible.</p>}
