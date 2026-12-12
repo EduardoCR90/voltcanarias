@@ -1,6 +1,7 @@
 import { createClient } from '@sanity/client';
 import { SANITY_PROJECT_ID, SANITY_READ_TOKEN } from 'astro:env/server';
 import { brands, productTypes, type EditorialProduct, type ProductImage } from '../data/catalog';
+import { demoCatalogSlugs, pilotCatalogSlugs } from '../data/demo-catalog.mjs';
 import { site, services } from '../data/site';
 
 type Image = { src: string; alt?: string };
@@ -92,12 +93,12 @@ export async function getHome() {
 }
 
 export async function getCatalog() {
-  const documents = await query<EditorialProduct[]>(`*[${eligible}] | order(_createdAt asc) {${productFields}}`);
+  const slugs = process.env.PAGES_PREVIEW === '1' ? demoCatalogSlugs : pilotCatalogSlugs;
+  const documents = await query<EditorialProduct[]>(`*[${eligible} && slug.current in $slugs]{${productFields}}`, { slugs });
   const catalog = documents?.map(normalizeProduct).filter((product) => product !== null);
-  // Keep the new storefront limited to the three approved pilot records.
-  return ['blackvue-dr770x-1ch', 'starline-ms-06-bt', 'starline-s9-v2-4g-gps'].map((slug) => {
+  return slugs.map((slug) => {
     const matches = catalog?.filter((product) => product.slug === slug);
-    if (matches?.length !== 1) throw new Error(`Ficha del piloto no disponible: ${slug}`);
+    if (matches?.length !== 1) throw new Error(`Ficha editorial no disponible: ${slug}`);
     return matches[0];
   });
 }

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
+import { blackVueBatchSlugs, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
 import { pagesPilotLinks } from '../src/data/pages-stripe-pilot.mjs';
 
 const directory = 'dist-pages';
@@ -55,7 +56,17 @@ async function page(path) {
 const home = await page('');
 assert.match(home('h1').text(), /Alarmas inteligentes/);
 assert.equal((await page('blog'))('.article-list article').length, 3);
-assert.equal((await page('tienda'))('[data-product]').length, 3);
+const shop = await page('tienda');
+assert.equal(shop('[data-product]').length, demoCatalogSlugs.length);
+const blackVueHrefs = shop('[data-product][data-brand="blackvue"] a').map((_, a) => shop(a).attr('href')).get();
+assert.deepEqual(blackVueHrefs, ['blackvue-dr770x-1ch', ...blackVueBatchSlugs].map((slug) => `/voltcanarias/producto/${slug}/`));
+for (const slug of blackVueBatchSlugs) {
+  const product = await page(join('producto', slug));
+  assert.equal(product('.purchase-block a').length, 1);
+  assert.match(product('.purchase-block a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
+  assert.equal(product('.purchase-block a').text(), 'Pedir presupuesto');
+  assert.equal(product('.purchase-block form, .purchase-block button, .purchase-block select, .purchase-test-notice').length, 0);
+}
 
 for (const slug of ['blackvue-dr770x-1ch', 'starline-ms-06-bt']) {
   const product = await page(join('producto', slug));

@@ -88,10 +88,16 @@ Documentación oficial: [personalizar Payment Links](https://docs.stripe.com/pay
 `docs/inventario-catalogo.csv` enumera las 59 fichas del
 [sitemap](https://voltcanarias.com/sitemap_index.xml), consultadas en solo
 lectura el 11 de diciembre de 2026. **Modalidad observada** describe el CTA de
-la tienda actual. **Modalidad objetivo** solo está decidida para el piloto.
+la tienda actual. **Modalidad objetivo** recoge las decisiones para la demo.
 Una celda de variantes vacía indica que no consta un selector público
 verificable. Los SKU de variantes consignados aparecen en las fichas públicas
 de origen y no se usan como claves del nuevo piloto.
+
+La demo también incluye BlackVue DR770X 2CH, DR770X BOX 3CH y DR970X PLUS 1CH
+en modalidad de presupuesto. Las fichas conservan sus slugs, usan el tipo
+Dashcams en el filtro y recogen en el contenido editorial las categorías de
+origen [Dashcam](https://voltcanarias.com/categoria-producto/dashcam/) y
+[Seguridad](https://voltcanarias.com/categoria-producto/seguridad/).
 
 WordPress y WooCommerce de producción quedan fuera de esta fase. Antes de
 retirar WooCommerce, conserva su historial de pedidos y confirma si sigue
