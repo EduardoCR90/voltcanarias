@@ -2,9 +2,14 @@
 
 ## Transición de la demo de 36 fichas
 
-El primer despliegue conserva `productEditorial.brand` como texto. Amplía la
-lista cerrada y la validación del esquema activo con `neoline`, `finevu`,
-`cobra`, `jbm` y `atlantis-moto`, junto a los cinco valores actuales.
+El primer despliegue conserva `productEditorial.brand` como texto. Dot
+amplió las opciones y la validación del esquema activo con `neoline`,
+`finevu`, `cobra`, `jbm` y `atlantis-moto`, junto a los cinco valores
+anteriores. El 12 de diciembre de 2026 se verificó la definición activa de
+`mkqe6ycf / production`, workspace `default`
+(`uEiCUlw9yCHw2QRU8XXQ6P0nWC0fez6KPFKSGARHdts5vZA`). Los 19 borradores
+identificados en el CSV pasaron la validación remota y se publicaron por
+ID con sus revisiones verificadas.
 La demo usa el [registro de precios verificados](precios-lote-36.json)
 como fuente transitoria de solo lectura. El esquema remoto de esta fase solo
 cambia el campo de marca.
