@@ -6,8 +6,29 @@ const label = field('label', 'string', 'Nombre de la vista');
 const image = (name, title) => field(name, 'image', title, { fields: [alt] });
 const strings = (name, title) => field(name, 'array', title, { of: [{ type: 'string' }] });
 const sourceUrl = field('sourceUrl', 'url', 'URL de origen', { readOnly: true });
+const catalogBrandTarget = { to: [{ type: 'catalogBrand' }] };
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const documents = [
+  {
+    name: 'catalogBrand', type: 'document', title: 'Marca del catálogo',
+    fields: [
+      field('name', 'string', 'Nombre visible', { validation: (rule) => rule.required().min(1) }),
+      field('slug', 'slug', 'Identificador de filtro', {
+        description: 'Usa minúsculas y guiones. El identificador se conserva después de publicar.',
+        options: { source: 'name' },
+        validation: (rule) => rule.required().custom(async (value, { document, getClient }) => {
+          if (!value?.current || !slugPattern.test(value.current)) return 'Usa letras minúsculas, números y guiones.';
+          const id = document?._id?.replace(/^drafts\./, '');
+          if (!id) return true;
+          const publishedSlug = await getClient({ apiVersion: '2025-02-19' })
+            .withConfig({ perspective: 'published', useCdn: false })
+            .fetch('*[_id == $id][0].slug.current', { id });
+          return !publishedSlug || publishedSlug === value.current || 'Conserva el identificador de la marca publicada.';
+        }),
+      }),
+    ],
+  },
   {
     name: 'brandSettings', type: 'document', title: 'Marca y contacto',
     fields: [
@@ -54,9 +75,20 @@ export const documents = [
     fields: [
       field('title', 'string', 'Título original'),
       field('slug', 'slug', 'Slug', { options: { source: 'title' } }),
-      field('brand', 'string', 'Marca', {
+      field('brand', 'string', 'Marca anterior', {
+        hidden: true,
+        readOnly: true,
         options: { list: Object.entries(transitionBrands).map(([value, title]) => ({ title, value })) },
         validation: (rule) => rule.valid(...Object.keys(transitionBrands)),
+      }),
+      field('brandRef', 'reference', 'Marca del producto', {
+        ...catalogBrandTarget,
+        validation: (rule) => rule.custom((value, { document }) =>
+          Boolean(value?._ref || Object.hasOwn(transitionBrands, document?.brand ?? '')) || 'Selecciona la marca del producto.'),
+      }),
+      field('compatibleBrandRefs', 'array', 'Marcas compatibles', {
+        of: [{ type: 'reference', ...catalogBrandTarget }],
+        validation: (rule) => rule.unique(),
       }),
       field('productType', 'string', 'Tipo', { options: { list: [{ title: 'Dashcams', value: 'dashcams' }, { title: 'Alarmas', value: 'alarmas' }, { title: 'Antirrobo', value: 'antirrobo' }, { title: 'Accesorios', value: 'accesorios' }] } }),
       field('summary', 'text', 'Resumen'),

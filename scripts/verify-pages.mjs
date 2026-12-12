@@ -4,7 +4,6 @@ import { join } from 'node:path';
 import { load } from 'cheerio';
 import { blackVueBatchSlugs, brandReviewSlugs, catalogReviewByType, catalogReviewSlugs, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
 import { pagesPilotLinks } from '../src/data/pages-stripe-pilot.mjs';
-import { transitionBrands } from '../src/data/brands-transition.mjs';
 
 const directory = 'dist-pages';
 const token = process.env.SANITY_READ_TOKEN?.trim();
@@ -63,10 +62,9 @@ const cardBrands = new Set(shop('[data-product]').map((_, card) => shop(card).at
 const filterBrands = shop('[data-filter="marca"] button').map((_, button) => shop(button).attr('data-value')).get();
 const brandLabels = shop('[data-filter="marca"] button[data-value!=""]').map((_, button) => shop(button).text().trim()).get();
 assert.equal(filterBrands[0], '');
-assert.equal(filterBrands.length, 11);
-assert.deepEqual(new Set(filterBrands.slice(1)), new Set(Object.keys(transitionBrands)));
-assert.equal(new Set(brandLabels).size, 10);
-assert([...cardBrands].every((brand) => Object.hasOwn(transitionBrands, brand)));
+assert.equal(filterBrands.length, cardBrands.size + 1);
+assert.deepEqual(new Set(filterBrands.slice(1)), cardBrands);
+assert.equal(new Set(brandLabels).size, cardBrands.size);
 const blackVueHrefs = shop('[data-product][data-brand="blackvue"] a').map((_, a) => shop(a).attr('href')).get();
 const productPath = (slug) => `/voltcanarias/producto/${slug}/`;
 assert.deepEqual(blackVueHrefs, demoCatalogSlugs.filter((slug) => slug.startsWith('blackvue-')).map(productPath));

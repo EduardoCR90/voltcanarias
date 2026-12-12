@@ -42,11 +42,15 @@ const client = SANITY_PROJECT_ID && SANITY_READ_TOKEN ? createClient({
 const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
-  title, "slug": slug.current, brand, "type": productType, summary, ${thumbs}, sourceUrl,
+  title, "slug": slug.current, brand, brandRef->{name,"slug":slug.current}, "type": productType, summary, ${thumbs}, sourceUrl,
   purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
   description, specs[]{label, value}, features
 `;
-type RawProduct = Omit<EditorialProduct, 'brandName' | 'price'> & { sourceUrl?: string };
+type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & {
+  brand?: string;
+  brandRef?: { name?: string; slug?: string };
+  sourceUrl?: string;
+};
 const pricesBySlug = new Map(verifiedPrices.map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
 const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
@@ -62,8 +66,14 @@ async function query<T>(query: string, params = {}) {
 }
 
 function normalizeProduct(doc: RawProduct): EditorialProduct | null {
-  if (!Object.hasOwn(transitionBrands, doc.brand) || !Object.hasOwn(productTypes, doc.type)
-    || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.slug)) return null;
+  const { brandRef, brand: legacyBrand, ...product } = doc;
+  const brand = brandRef?.slug?.trim();
+  const brandName = brandRef?.name?.trim();
+  const referencedBrand = brand && brandName && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brand) ? { brand, brandName } : null;
+  const fallbackBrand = legacyBrand && Object.hasOwn(transitionBrands, legacyBrand)
+    ? { brand: legacyBrand, brandName: transitionBrands[legacyBrand as keyof typeof transitionBrands] } : null;
+  const resolvedBrand = referencedBrand ?? fallbackBrand;
+  if (!resolvedBrand || !Object.hasOwn(productTypes, doc.type) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.slug)) return null;
 
   const gallery = (doc.gallery ?? []).filter((item) => item?.src).map((item, index): ProductImage => ({
     ...item, alt: item.alt ?? '', label: item.label || `Vista ${index + 1}`,
@@ -74,7 +84,7 @@ function normalizeProduct(doc: RawProduct): EditorialProduct | null {
   const quotePilot = doc.slug === 'starline-s9-v2-4g-gps' && doc.purchaseMode === 'quote' && !doc.sku && audited?.sku === 'st003';
   const price = audited && audited.sourceUrl === doc.sourceUrl && (audited.sku === doc.sku || quotePilot)
     ? audited.price as CatalogPrice : undefined;
-  return { ...doc, brandName: transitionBrands[doc.brand as keyof typeof transitionBrands], price,
+  return { ...product, ...resolvedBrand, price,
     gallery: [first, ...other], description: doc.description ?? [], specs: doc.specs ?? [], features: doc.features ?? [] };
 }
 
