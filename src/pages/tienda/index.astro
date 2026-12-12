@@ -4,13 +4,7 @@ import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { brands, productTypes } from '../../data/catalog';
 import { getCatalog } from '../../lib/editorial';
-import { resolveCommerce } from '../../lib/commerce';
-
-export const prerender = false;
-Astro.response.headers.set('Cache-Control', 'no-store');
-const records = await getCatalog();
-if (!records) Astro.response.status = 503;
-const catalog = await Promise.all((records ?? []).map(async (editorial) => ({ editorial, commerce: await resolveCommerce(editorial) })));
+const catalog = await getCatalog();
 const typeEntries = Object.entries(productTypes);
 const brandEntries = Object.entries(brands);
 ---
@@ -46,10 +40,8 @@ const brandEntries = Object.entries(brands);
         <div><p class="eyebrow">Catálogo piloto</p><h2 id="results-title">Equipos de seguridad</h2></div>
         <p id="result-count" aria-live="polite">{catalog.length} productos</p>
       </div>
-      {!records && <p class="empty" role="status">El catálogo editorial no está disponible en este momento.</p>}
-      {records && !records.length && <p class="empty">Todavía no hay fichas publicadas.</p>}
       <div class="products">
-        {catalog.map((product) => <ProductCard product={product} />)}
+        {catalog.map((editorial) => <ProductCard editorial={editorial} />)}
       </div>
       <div id="no-results" class="empty" hidden>
         <h3>No hay productos con estos filtros</h3>

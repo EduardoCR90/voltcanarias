@@ -1,0 +1,15 @@
+---
+import { whatsappHref } from '../lib/links';
+interface Props {
+  title: string;
+  description: string;
+  message: string;
+  label?: string;
+}
+const { title, description, message, label = 'Consultar por WhatsApp' } = Astro.props;
+---
+<aside class="whatsapp-banner">
+  <strong>{title}</strong>
+  <p>{description}</p>
+  <a class="button button-dark" href={whatsappHref(message)}>{label}</a>
+</aside>

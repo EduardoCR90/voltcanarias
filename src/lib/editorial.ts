@@ -1,5 +1,5 @@
 import { createClient } from '@sanity/client';
-import { PAGES_PREVIEW, SANITY_PROJECT_ID, SANITY_READ_TOKEN } from 'astro:env/server';
+import { SANITY_PROJECT_ID, SANITY_READ_TOKEN } from 'astro:env/server';
 import { brands, productTypes, type EditorialProduct, type ProductImage } from '../data/catalog';
 import { site, services } from '../data/site';
 
@@ -40,7 +40,8 @@ const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
   title, "slug": slug.current, brand, "type": productType, summary, ${thumbs},
-  purchaseMode, sku, description, specs[]{label, value}, features
+  purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
+  description, specs[]{label, value}, features
 `;
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
 const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
@@ -93,21 +94,12 @@ export async function getHome() {
 export async function getCatalog() {
   const documents = await query<EditorialProduct[]>(`*[${eligible}] | order(_createdAt asc) {${productFields}}`);
   const catalog = documents?.map(normalizeProduct).filter((product) => product !== null);
-  if (PAGES_PREVIEW !== '1') return catalog;
-
-  // Allow-list the three previously approved editorial records for public preview.
+  // Keep the new storefront limited to the three approved pilot records.
   return ['blackvue-dr770x-1ch', 'starline-ms-06-bt', 'starline-s9-v2-4g-gps'].map((slug) => {
     const matches = catalog?.filter((product) => product.slug === slug);
     if (matches?.length !== 1) throw new Error(`Ficha del piloto no disponible: ${slug}`);
     return matches[0];
   });
-}
-
-export async function getEditorialProduct(slug: string) {
-  const documents = await query<EditorialProduct[]>(`*[${eligible} && slug.current == $slug][0...2]{${productFields}}`, { slug });
-  if (!documents) return undefined;
-  if (documents.length !== 1) return null;
-  return normalizeProduct(documents[0]);
 }
 
 export async function getBlog() {

@@ -6,7 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "SANITY_STUDIO_BASEPATH=/studio sanity dev --host 127.0.0.1",
-    "build": "SANITY_STUDIO_BASEPATH=/studio sanity build ../public/studio"
+    "build": "SANITY_STUDIO_BASEPATH=/studio sanity build dist-review"
   },
   "keywords": [],
   "author": "",

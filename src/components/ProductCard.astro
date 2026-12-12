@@ -1,10 +1,10 @@
 ---
 import { publicHref } from '../lib/links';
-import { formatPrice, productName, productTypes, productUrl, type CatalogProduct } from '../data/catalog';
-const { product } = Astro.props as { product: CatalogProduct };
-const { editorial, commerce } = product;
+import { productName, productTypes, productUrl, type EditorialProduct } from '../data/catalog';
+import { getPurchase } from '../lib/stripe-purchase';
+const { editorial } = Astro.props as { editorial: EditorialProduct };
 const image = editorial.gallery[0];
-const price = commerce.kind === 'simple' ? commerce.choice.price : null;
+const purchase = getPurchase(editorial);
 ---
 <article class="product-card" data-product data-type={editorial.type} data-brand={editorial.brand}>
   <div class="card-media">
@@ -15,9 +15,8 @@ const price = commerce.kind === 'simple' ? commerce.choice.price : null;
     <h3>{productName(editorial)}</h3>
     <p class="card-summary">{editorial.summary}</p>
     <div class="card-bottom">
-      {price && <span class="card-price">{formatPrice(price)}</span>}
-      {commerce.kind === 'quote' && <span class="sample-label">Pedir presupuesto</span>}
-      {commerce.kind === 'unverified' && <span class="sample-label">Compra pendiente</span>}
+      {purchase.kind === 'quote' && <span class="sample-label">Pedir presupuesto</span>}
+      {purchase.kind === 'sold-out' && <span class="sample-label">Agotado</span>}
       <a class="text-link" href={publicHref(productUrl(editorial))}>Ver ficha<span class="sr-only"> de {productName(editorial)}</span></a>
     </div>
   </div>

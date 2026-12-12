@@ -8,3 +8,5 @@ dist/
 studio/.sanity/
 public/studio/
 dist-pages/
+dist-site/
+studio/dist-review/

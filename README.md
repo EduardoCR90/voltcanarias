@@ -1,80 +1,96 @@
-# Voltcanarias · Fase 2
+# Voltcanarias
 
-Astro + TypeScript sobre el proyecto de la fase 1. Usa Node.js 24 en la preview. El proyecto de Sanity es `mkqe6ycf` y su único dataset, `production`, es privado.
-
-## Preview y Studio
+Escaparate Astro estático con contenido editorial de Sanity `mkqe6ycf`, dataset
+privado `production`. Conserva las URL `/producto/<slug>/`. GitHub Pages es la
+preview temporal bajo `/voltcanarias/`. El build para la raíz del dominio se
+genera en `dist-site/`, para el futuro alojamiento estático en SiteGround.
 
 ```sh
 npm ci
-npm --prefix studio ci
-npm run build:studio
 npm run check
 npm run build
-HOST=0.0.0.0 PORT=3000 npm start
-```
-
-En el escritorio Cloud, abre `http://localhost:3000/` para el sitio y `http://localhost:3000/studio/` para Studio. El portal HTTP de Codex requiere acceso al entorno. Studio requiere una cuenta autorizada en el proyecto Sanity. Para permitir otro origen local, añade solo ese origen con credenciales en la configuración CORS del proyecto. Ningún Studio se ha desplegado con Sanity Hosting.
-
-Para compilar la preview detrás del proxy HTTPS de Cloud, configura `VOLTCANARIAS_PREVIEW_HOST` con el hostname exacto del portal, sin esquema. Pásalo también a `npm run watch:editorial` si usas la regeneración. Astro solo admite ese hostname para `X-Forwarded-Host` y mantiene activa la comprobación de origen en el POST del carrito.
-
-Guarda la configuración mediante secretos del entorno o en un `.env` local con permisos `0600`, excluido de Git. Usa `.env.example` como lista de variables y un token **Viewer** de Sanity para Astro. Los tokens de lectura y escritura quedan fuera de Studio y del código cliente. Si la máquina exige un proxy de salida para Node.js, arranca los procesos con `NODE_USE_ENV_PROXY=1`.
-
-## Editorial
-
-Sanity gestiona marca y contacto, portada, blog y las fichas del piloto. Las fotos y textos proceden de las páginas públicas del sitio original. Los archivos de imagen de Sanity usan su CDN y solo contienen material que ya era público en el sitio original. El dataset privado contiene exclusivamente contenido editorial y una referencia comercial por ficha.
-
-```sh
-npm run import:editorial
-# Aplicar solo con un token con permisos de escritura inyectado en el proceso.
-npm run import:editorial -- --apply
-```
-
-El origen se consulta en lectura. La primera orden revisa el contenido sin mutaciones. La segunda utiliza `SANITY_PROJECT_ID` y `SANITY_WRITE_TOKEN` del entorno y opera en `production`. Conserva todos los documentos y borradores existentes, incluidos los que ya usan un slug del piloto. Reutiliza los assets por URL de procedencia o hash. Si el origen cambia, revisa el contenido antes de editar el documento existente en Studio.
-
-Inicio, el índice del blog y sus artículos se prerenderizan. Ejecuta `npm run watch:editorial` junto a `npm start` para regenerarlos al detectar revisiones publicadas de marca, portada, blog y producto destacado. El proceso comprueba Sanity cada 15 segundos, construye en una carpeta temporal y reemplaza los HTML de manera atómica por archivo. Para una regeneración puntual, usa `npm run regenerate:editorial`. Tienda y fichas consultan la perspectiva publicada de Sanity y WooCommerce bajo demanda. Sus respuestas incluyen `Cache-Control: no-store`.
-
-## WooCommerce temporal
-
-El adaptador admite solo `https://eduardoc72.sg-host.com`. Los SKU de origen son `BLA14X` y `st009`; son candidatos hasta demostrar correspondencia única en el catálogo temporal. El S9 v2 usa el recorrido de presupuesto sin SKU ni acción de carrito.
-
-1. Confirma la instalación temporal en el administrador de WordPress y la página de carrito asignada en WooCommerce. Hasta entonces, deja `WOO_CART_URL` vacía.
-2. Crea una clave REST de **solo lectura** para la cuenta de integración y configura `WOO_REST_KEY` y `WOO_REST_SECRET` en los secretos del servidor. Si el host está protegido, conserva la protección y habilita acceso autorizado para el servidor y, por separado, para la sesión del navegador. La clave REST autentica WooCommerce, no la protección adicional del host.
-3. Revisa catálogo, precios mostrados por Store API, stock y atributos. Reutiliza los artículos existentes por coincidencia exacta y única de SKU. Si faltan y el sitio y los permisos están confirmados, crea solo las dos fichas piloto desde el administrador temporal. Crea dos variaciones con opciones concretas, valores distinguibles y sus propios precios y stock de prueba. Verifica qué configuración de impuestos representa el IGIC y la zona de envío en WooCommerce.
-4. Una vez verificada la ruta de carrito con el navegador, configura la URL canónica completa en `WOO_CART_URL` y reinicia el proceso Astro para cargar secretos. El formulario verifica de nuevo el SKU, el stock, el precio y la pertenencia de la opción seleccionada antes de redirigir al carrito temporal. WooCommerce resuelve el ID de la variante seleccionada y calcula impuestos y envío. Si falta señal comercial válida, el control queda desactivado. Los cambios comerciales posteriores al alta se leen en cada solicitud.
-
-En la primera revisión, la Store API estaba accesible pero el catálogo público estaba vacío y la API REST de gestión exigía autorización. En la revisión del 11 de diciembre de 2026, ambas APIs y `/carrito/` devolvieron HTML con un desafío de SiteGround (`202`, `/.well-known/sgcaptcha/`) desde Cloud. Para permitir lectura desde Astro, el hosting debe confirmar un acceso servidor a servidor acotado al host temporal y a las consultas GET de productos de REST y Store API, con una identidad autorizada y manteniendo el CAPTCHA de la navegación. La sesión de navegador debe poder ver la página funcional del carrito, que puede seguir cubierta por «Próximamente» aunque esté publicada y asignada.
-
-## URLs y redirecciones propuestas
-
-Se conservan `/`, `/blog/`, `/tienda/`, las tres URL de artículos del sitemap y las fichas `/producto/blackvue-dr770x-1ch/`, `/producto/starline-ms-06-bt/` y `/producto/starline-s9-v2-4g-gps/`. El sitemap de productos incluye 59 fichas y la tienda. Solo se han incorporado las tres fichas del piloto.
-
-| Ruta original | Destino a revisar antes del cambio de dominio |
-| --- | --- |
-| `/contacto/` | `/#asesoramiento`, si se retira la página y se confirma el recorrido definitivo |
-| `/categoria-producto/dashcam/` | `/tienda/?tipo=dashcams` |
-| `/categoria-producto/alarmas/` | `/tienda/?tipo=alarmas` |
-| `/categoria-producto/accesorios/` | `/tienda/?tipo=accesorios` |
-| `/categoria-producto/starline/` | `/tienda/?marca=starline` |
-
-Las equivalencias de categorías requieren que el catálogo objetivo esté publicado y que las agrupaciones coincidan antes de activar redirecciones. Las fichas restantes, archivos de etiquetas y contenido legal requieren inventario y decisión específica. Carrito, cuenta y checkout quedan en WooCommerce. En esta fase las redirecciones se documentan solamente.
-
-Fuentes: [Voltcanarias](https://voltcanarias.com/), [inventario XML](https://voltcanarias.com/sitemap_index.xml), [WordPress temporal](https://eduardoc72.sg-host.com/).
-
-## Preview pública temporal en GitHub Pages
-
-El workflow `.github/workflows/pages.yml` publica el artefacto `dist-pages/` bajo
-`/voltcanarias/`. Configura `SANITY_DEV_TOKEN` como secreto de Actions con
-permiso de lectura para el proyecto `mkqe6ycf`. El build lee la perspectiva
-publicada del dataset privado `production` y verifica el artefacto antes de
-subirlo. El token se usa en el paso de generación y comprobación.
-
-```sh
+npm run preview
 npm run build:pages
 npm run verify:pages
-PAGES_PREVIEW=1 npm run preview
 ```
 
-La preview incluye solo las tres fichas del piloto y está marcada `noindex`.
-Los enlaces de compra llevan a SiteGround, donde se mantienen el CAPTCHA y
-«Próximamente». El Studio y el endpoint de carrito quedan fuera del artefacto.
-`npm run build` conserva el comportamiento Node del entorno privado.
+El build lee la perspectiva publicada de Sanity. Guarda `SANITY_READ_TOKEN` de
+lectura en un `.env` local protegido o usa el secreto `SANITY_DEV_TOKEN` de
+GitHub Actions. Node es necesario para la generación, no para el alojamiento
+estático. El workflow de Pages comprueba `noindex`, las rutas piloto y la
+ausencia del token y de enlaces Stripe en el artefacto. Para refrescar contenido,
+vuelve a generar el sitio después de publicar en Sanity.
+
+Studio es independiente. Ejecuta `npm --prefix studio ci` y `npm run studio`.
+Su esquema local sigue apuntando al dataset existente. En esta fase no se
+requiere una nueva importación ni se despliega Studio.
+
+## Piloto de compra con instalación
+
+Solo `BLA14X` (BlackVue) y `st009` (padre StarLine) son aptos para compra directa
+en pruebas. Conserva los SKU existentes. El modelo `stripePurchase` de Sanity
+permite elegir **Compra directa con instalación**, **Solo presupuesto** o
+**Agotado**. BlackVue tiene un campo de enlace simple. StarLine usa un campo
+por Color, Blanco y Negro. El S9 v2 conserva **Pedir presupuesto**. El WhatsApp
+comercial `+34 680 257 204` coincide con la opción de WhatsApp de la web pública.
+
+La compra se habilita exclusivamente con `STRIPE_PILOT_LOCAL=1 npm run dev`
+y enlaces `https://buy.stripe.com/test_…` válidos. Astro escucha en loopback
+por defecto. Los dos enlaces de StarLine tienen que ser distintos. Una ficha
+sin enlaces válidos, agotada o con compra deshabilitada sigue visible. Ningún
+build estático de esta fase activa enlaces de Stripe, de prueba o en vivo. En
+la demo el selector de StarLine muestra Blanco y Negro con la compra desactivada.
+
+Para probar sin publicar cambios editoriales, el entorno local admite
+`STRIPE_PILOT_FIXTURES`, un objeto JSON indexado por slug con la misma
+estructura que `stripePurchase`. Los ajustes publicados tienen prioridad.
+Ejemplo de estructura, con marcadores que debes sustituir en tu entorno local:
+
+```json
+{
+  "blackvue-dr770x-1ch": {"status":"direct","paymentLink":"<enlace de prueba BlackVue>"},
+  "starline-ms-06-bt": {"status":"direct","whitePaymentLink":"<enlace de prueba Blanco>","blackPaymentLink":"<enlace de prueba Negro>"}
+}
+```
+
+### Configuración en Stripe
+
+1. En un sandbox de Stripe, crea tres Payment Links. Los conceptos deben
+   identificar **BlackVue DR770X 1CH con instalación**, **StarLine MS-06 BT
+   Blanco con instalación** y **StarLine MS-06 BT Negro con instalación**.
+   Usa importes de prueba hasta confirmar los precios con instalación.
+2. En cada enlace, fija una unidad y activa la recogida de nombre del cliente
+   y teléfono obligatorio. El Checkout alojado recoge el correo. Usa datos
+   sintéticos y una tarjeta de prueba de Stripe en el sandbox. Comprueba en
+   los detalles de pago que el concepto, el importe y los datos de contacto
+   estén disponibles para el dueño.
+3. En **After payment**, activa la página de confirmación y añade: «Voltcanarias
+   contactará contigo para acordar la cita de instalación. El pago no reserva
+   una fecha». Mantén el flujo de confirmación alojado en Stripe.
+4. Activa los recibos de pagos correctos en **Settings → Customer emails** y
+   configura el aviso de pagos correctos en las preferencias de comunicaciones
+   de la cuenta del dueño. Verifica por separado la entrega real de correos.
+   Los datos del cliente quedan en Stripe.
+5. Si hay que validar vehículo, ubicación o precio antes de cobrar, elige
+   **Solo presupuesto**. Si un producto se agota, actualiza Sanity y
+   **desactiva también los Payment Links guardados en Stripe**. Una URL antigua
+   puede seguir circulando tras ocultar el botón. Si se publica un precio,
+   mantenlo alineado con el importe y las condiciones del enlace activo.
+
+Documentación oficial: [personalizar Payment Links](https://docs.stripe.com/payment-links/customize),
+[confirmación](https://docs.stripe.com/payment-links/post-payment),
+[recibos](https://docs.stripe.com/receipts) y [pruebas](https://docs.stripe.com/testing).
+
+## Inventario y transición futura
+
+`docs/inventario-catalogo.csv` enumera las 59 fichas del
+[sitemap](https://voltcanarias.com/sitemap_index.xml), consultadas en solo
+lectura el 11 de diciembre de 2026. **Modalidad observada** describe el CTA de
+la tienda actual. **Modalidad objetivo** solo está decidida para el piloto.
+Una celda de variantes vacía indica que no consta un selector público
+verificable. Los SKU de variantes consignados aparecen en las fichas públicas
+de origen y no se usan como claves del nuevo piloto.
+
+WordPress y WooCommerce de producción quedan fuera de esta fase. Antes de
+retirar WooCommerce, conserva su historial de pedidos y confirma si sigue
+activo el flujo de renovación de SIM. El inventario no implica migración.

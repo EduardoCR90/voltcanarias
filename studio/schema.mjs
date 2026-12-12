@@ -58,11 +58,25 @@ export const documents = [
       field('gallery', 'array', 'Fotos', { of: [{ type: 'image', fields: [alt, label] }] }),
       strings('description', 'Descripción'), strings('features', 'Características'),
       field('specs', 'array', 'Especificaciones', { of: [{ type: 'object', fields: [label, field('value', 'string', 'Valor')] }] }),
-      field('purchaseMode', 'string', 'Recorrido comercial', { options: { list: [
-        { title: 'Compra simple', value: 'simple' }, { title: 'Compra con variantes', value: 'variable' },
-        { title: 'Pedir presupuesto', value: 'quote' },
-      ] } }),
-      field('sku', 'string', 'SKU comercial', { description: 'Única referencia a WooCommerce. Solo se habilita al confirmar una coincidencia exacta y única.' }),
+      field('purchaseMode', 'string', 'Modo histórico', { readOnly: true, description: 'El S9 v2 conserva el recorrido de presupuesto.' }),
+      field('sku', 'string', 'SKU comercial', { description: 'Conserva el SKU existente. StarLine usa el SKU del padre.' }),
+      field('stripePurchase', 'object', 'Compra y disponibilidad', {
+        description: 'Si se agota, actualiza este estado y desactiva los enlaces en Stripe. Si hay que validar vehículo, ubicación o precio, usa presupuesto.',
+        fields: [
+          field('status', 'string', 'Estado', {
+            initialValue: 'quote',
+            options: { list: [
+              { title: 'Compra directa con instalación', value: 'direct' },
+              { title: 'Solo presupuesto', value: 'quote' },
+              { title: 'Agotado', value: 'sold-out' },
+            ] },
+            validation: (rule) => rule.required(),
+          }),
+          field('paymentLink', 'url', 'Payment Link de prueba · BlackVue'),
+          field('whitePaymentLink', 'url', 'Payment Link de prueba · StarLine Blanco'),
+          field('blackPaymentLink', 'url', 'Payment Link de prueba · StarLine Negro'),
+        ],
+      }),
       sourceUrl,
     ],
   },

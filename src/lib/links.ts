@@ -1,3 +1,5 @@
+import { site } from '../data/site';
+
 export function safeHref(value: unknown) {
   if (typeof value !== 'string') return undefined;
   if (value.startsWith('/') && !value.startsWith('//') && !value.includes('\\')) return value;
@@ -12,4 +14,9 @@ export function safeHref(value: unknown) {
 export function publicHref(value: string) {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return value.startsWith('/') && !value.startsWith('//') ? `${base}${value}` : value;
+}
+
+export function whatsappHref(message?: string) {
+  const number = `https://wa.me/${site.whatsapp}`;
+  return message ? `${number}?text=${encodeURIComponent(message)}` : number;
 }

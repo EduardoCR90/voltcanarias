@@ -1,5 +1,6 @@
 ---
 import { publicHref } from '../lib/links';
+import WhatsAppBanner from '../components/WhatsAppBanner.astro';
 import Base from '../layouts/Base.astro';
 import { productUrl } from '../data/catalog';
 import { getBrand, getHome } from '../lib/editorial';
@@ -67,6 +68,11 @@ const featured = home.featuredProduct;
       <h2>{home.contactTitle}</h2>
       <p>{home.contactText}</p>
       <p>{site.description}</p>
+      <WhatsAppBanner
+        title="Consulta tu instalación"
+        description="Te ayudamos a comprobar la compatibilidad o a elegir varios productos."
+        message="Hola, quiero consultar una instalación, la compatibilidad o la compra de varios productos."
+      />
       <div class="actions">
         <a class="button button-dark" href={`tel:${site.phone}`}>Llamar al {site.phoneLabel}</a>
         <a class="button button-light" href={`mailto:${site.email}?subject=Asesoramiento%20e%20instalaci%C3%B3n`}>Enviar un correo</a>

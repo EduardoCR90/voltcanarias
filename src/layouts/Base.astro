@@ -1,5 +1,5 @@
 ---
-import { publicHref } from '../lib/links';
+import { publicHref, whatsappHref } from '../lib/links';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getBrand } from '../lib/editorial';
@@ -30,5 +30,6 @@ const settings = Astro.props.settings ?? await getBrand();
     <Header name={settings.name} />
     <main id="contenido"><slot /></main>
     <Footer settings={settings} />
+    <a class="whatsapp-float" href={whatsappHref()} aria-label="Abrir WhatsApp de Voltcanarias">WA</a>
   </body>
 </html>

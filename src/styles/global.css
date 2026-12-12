@@ -265,9 +265,10 @@ img { display: block; max-width: 100%; }
   *, *::before, *::after { transition: none !important; }
 }
 
-.purchase-form { display: grid; width: min(100%, 22rem); gap: .75rem; }
-.purchase-form label { display: grid; gap: .3rem; font-weight: 700; }
-.purchase-form select {
+.purchase-block { margin-top: 1.25rem; }
+.purchase-options { display: grid; width: min(100%, 22rem); gap: .75rem; }
+.purchase-options label { font-weight: 700; }
+.purchase-options select {
   width: 100%;
   min-height: 3rem;
   padding: .55rem;
@@ -277,10 +278,37 @@ img { display: block; max-width: 100%; }
   background: white;
   font: inherit;
 }
-.purchase-form button:disabled { cursor: default; background: #dce5e2; color: #4b5a59; }
-.purchase-status, .quotation p { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
-.quotation { align-items: flex-start; flex-direction: column; }
-.price-row del { color: var(--muted); }
+.purchase-options button:disabled { cursor: default; background: #dce5e2; color: #4b5a59; }
+.purchase-status { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.whatsapp-banner {
+  margin-top: 1rem;
+  padding: .85rem;
+  background: #edf3f1;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+}
+.whatsapp-banner p { margin: .2rem 0 .65rem; font-size: .9rem; }
+.whatsapp-float {
+  position: fixed;
+  inset-inline-end: .4rem;
+  inset-block-end: max(.6rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #096348;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+.whatsapp-float:hover { background: #0c7a59; }
+@media (max-width: 620px) {
+  /* Reserve the right margin for the fixed link, away from page controls. */
+  .wrap { width: auto; margin-inline: 1.25rem 3.35rem; }
+}
+
 
 .article-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
 .article-list time, .blog-article time, .article-photo figcaption { color: var(--muted); font-size: .9rem; }

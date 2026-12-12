@@ -4,6 +4,7 @@ export const site = {
   location: 'Tenerife · Islas Canarias',
   email: 'info@voltcanarias.com',
   phone: '+34680257204',
+  whatsapp: '34680257204',
   phoneLabel: '680 257 204',
   description: 'Voltcanarias es un taller móvil ubicado en Tenerife que ofrece los mejores productos de seguridad inteligente a toda Canarias.',
 };
