@@ -1,8 +1,10 @@
 import { createClient } from '@sanity/client';
 import { SANITY_PROJECT_ID, SANITY_READ_TOKEN } from 'astro:env/server';
-import { brands, productTypes, type EditorialProduct, type ProductImage } from '../data/catalog';
+import { productTypes, type CatalogPrice, type EditorialProduct, type ProductImage } from '../data/catalog';
+import { transitionBrands } from '../data/brands-transition.mjs';
 import { demoCatalogSlugs, pilotCatalogSlugs } from '../data/demo-catalog.mjs';
 import { site, services } from '../data/site';
+import verifiedPrices from '../../docs/precios-lote-36.json';
 
 type Image = { src: string; alt?: string };
 type BrandSettings = typeof site & { symbol?: Image };
@@ -40,10 +42,12 @@ const client = SANITY_PROJECT_ID && SANITY_READ_TOKEN ? createClient({
 const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
-  title, "slug": slug.current, brand, "type": productType, summary, ${thumbs},
+  title, "slug": slug.current, brand, "type": productType, summary, ${thumbs}, sourceUrl,
   purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
   description, specs[]{label, value}, features
 `;
+type RawProduct = Omit<EditorialProduct, 'brandName' | 'price'> & { sourceUrl?: string };
+const pricesBySlug = new Map(verifiedPrices.map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
 const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
 
@@ -57,8 +61,8 @@ async function query<T>(query: string, params = {}) {
   }
 }
 
-function normalizeProduct(doc: EditorialProduct): EditorialProduct | null {
-  if (!Object.hasOwn(brands, doc.brand) || !Object.hasOwn(productTypes, doc.type)
+function normalizeProduct(doc: RawProduct): EditorialProduct | null {
+  if (!Object.hasOwn(transitionBrands, doc.brand) || !Object.hasOwn(productTypes, doc.type)
     || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.slug)) return null;
 
   const gallery = (doc.gallery ?? []).filter((item) => item?.src).map((item, index): ProductImage => ({
@@ -66,7 +70,12 @@ function normalizeProduct(doc: EditorialProduct): EditorialProduct | null {
   }));
   const [first, ...other] = gallery;
   if (!first) return null;
-  return { ...doc, gallery: [first, ...other], description: doc.description ?? [], specs: doc.specs ?? [], features: doc.features ?? [] };
+  const audited = pricesBySlug.get(doc.slug);
+  const quotePilot = doc.slug === 'starline-s9-v2-4g-gps' && doc.purchaseMode === 'quote' && !doc.sku && audited?.sku === 'st003';
+  const price = audited && audited.sourceUrl === doc.sourceUrl && (audited.sku === doc.sku || quotePilot)
+    ? audited.price as CatalogPrice : undefined;
+  return { ...doc, brandName: transitionBrands[doc.brand as keyof typeof transitionBrands], price,
+    gallery: [first, ...other], description: doc.description ?? [], specs: doc.specs ?? [], features: doc.features ?? [] };
 }
 
 export async function getBrand(): Promise<BrandSettings> {
@@ -78,7 +87,7 @@ export async function getBrand(): Promise<BrandSettings> {
 }
 
 export async function getHome() {
-  const document = await query<typeof fallbackHome>(`*[_id == "volt-home"][0]{
+  const document = await query<Omit<typeof fallbackHome, 'featuredProduct'> & { featuredProduct?: RawProduct }>(`*[_id == "volt-home"][0]{
     title, titleAccent, intro, solutionsIntro, benefits, heroImage{${image}},
     services, contactTitle, contactText, contactImage{${image}},
     "featuredProduct": featuredProduct->{${productFields}}
@@ -94,7 +103,7 @@ export async function getHome() {
 
 export async function getCatalog() {
   const slugs = process.env.PAGES_PREVIEW === '1' ? demoCatalogSlugs : pilotCatalogSlugs;
-  const documents = await query<EditorialProduct[]>(`*[${eligible} && slug.current in $slugs]{${productFields}}`, { slugs });
+  const documents = await query<RawProduct[]>(`*[${eligible} && slug.current in $slugs]{${productFields}}`, { slugs });
   const catalog = documents?.map(normalizeProduct).filter((product) => product !== null);
   return slugs.map((slug) => {
     const matches = catalog?.filter((product) => product.slug === slug);

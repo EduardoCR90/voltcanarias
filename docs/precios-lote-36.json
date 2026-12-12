@@ -1,0 +1,450 @@
+[
+  {
+    "slug": "blackvue-dr770x-2ch-taxi",
+    "sku": "BLA14X2chTAXI",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-taxi/",
+    "visible": "438,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 43800,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-taxi/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "blackvue-dr770x-2ch-truck",
+    "sku": "BLA14X2chTRUCK",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-truck/",
+    "visible": "595,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 59500,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-truck/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "blackvue-dr770x-box-pro-truck",
+    "sku": "BLA770XBPT",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-pro-truck/",
+    "visible": "684,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 68400,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-pro-truck/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "navitel-rs2-duo",
+    "sku": "SCS-RS2DUO",
+    "sourceUrl": "https://voltcanarias.com/producto/navitel-rs2-duo/",
+    "visible": "130,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 13000,
+      "sourceUrl": "https://voltcanarias.com/producto/navitel-rs2-duo/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "navitel-rs3-duo",
+    "sku": "SCS-NVRS3DUO",
+    "sourceUrl": "https://voltcanarias.com/producto/navitel-rs3-duo/",
+    "visible": "179,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 17900,
+      "sourceUrl": "https://voltcanarias.com/producto/navitel-rs3-duo/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "igla-alarm",
+    "sku": "ig002",
+    "sourceUrl": "https://voltcanarias.com/producto/igla-alarm/",
+    "visible": "720,00€",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 72000,
+      "sourceUrl": "https://voltcanarias.com/producto/igla-alarm/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "starline-b9-v2-pro",
+    "sku": "st014",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-b9-v2-pro/",
+    "visible": "1.500,00€ IGIC incluido",
+    "price": {
+      "kind": "estimate",
+      "amountMinor": 150000,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-b9-v2-pro/",
+      "verifiedOn": "2026-12-12",
+      "installationIncluded": true
+    }
+  },
+  {
+    "slug": "starline-s9-v3-4g-gps",
+    "sku": "st013",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v3-4g-gps/",
+    "visible": "1.249,00€ IGIC incluido",
+    "price": {
+      "kind": "estimate",
+      "amountMinor": 124900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v3-4g-gps/",
+      "verifiedOn": "2026-12-12",
+      "installationIncluded": true
+    }
+  },
+  {
+    "slug": "igla-kvant",
+    "sku": "ig004",
+    "sourceUrl": "https://voltcanarias.com/producto/igla-kvant/",
+    "visible": "349,00€",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 34900,
+      "sourceUrl": "https://voltcanarias.com/producto/igla-kvant/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "igla-obd-block",
+    "sku": "ig003",
+    "sourceUrl": "https://voltcanarias.com/producto/igla-obd-block/",
+    "visible": "259,00€",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 25900,
+      "sourceUrl": "https://voltcanarias.com/producto/igla-obd-block/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "navitel-smart-box-max",
+    "sku": "SCS-NVSMARTBOXMAX",
+    "sourceUrl": "https://voltcanarias.com/producto/navitel-smart-box-max/",
+    "visible": "19,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 1900,
+      "sourceUrl": "https://voltcanarias.com/producto/navitel-smart-box-max/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "cobra-sc-100",
+    "sku": "COBRA-SC100",
+    "sourceUrl": "https://voltcanarias.com/producto/cobra-sc-100/",
+    "visible": "124,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 12400,
+      "sourceUrl": "https://voltcanarias.com/producto/cobra-sc-100/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "finevu-gx1000",
+    "sku": "FINEVU-GX1000",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000/",
+    "visible": "379,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 37900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "finevu-gx1000-cloud",
+    "sku": "FINEVU-GX1000-CLOUD",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000-cloud/",
+    "visible": "389,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 38900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000-cloud/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "finevu-gx35-cloud",
+    "sku": "FINEVU-GX35-CLOUD",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx35-cloud/",
+    "visible": "379,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 37900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx35-cloud/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "finevu-gx4k",
+    "sku": "FINEVU-GX4K",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx4k/",
+    "visible": "399,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 39900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx4k/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-argus-4k",
+    "sku": "NE-ARGUS4K",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-argus-4k/",
+    "visible": "180,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 18000,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-argus-4k/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-c3-pro",
+    "sku": "NEC3PRO",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-c3-pro/",
+    "visible": "159,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 15900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-c3-pro/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-flash-2k",
+    "sku": "NE-FLASH2K",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k/",
+    "visible": "129,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 12900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-flash-2k-dual",
+    "sku": "NE-FLASH2K.2CH",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k-dual/",
+    "visible": "179,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 17900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k-dual/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-g-tech-x62",
+    "sku": "GTECHX62",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-g-tech-x62/",
+    "visible": "179,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 17900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-g-tech-x62/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-pulse-4k-dual",
+    "sku": "NE-PULSE4KDUAL",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-pulse-4k-dual/",
+    "visible": "369,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 36900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-pulse-4k-dual/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-smartway-2ch",
+    "sku": "NESMARTWAY",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-smartway-2ch/",
+    "visible": "189,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 18900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-smartway-2ch/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-wowcam",
+    "sku": "NE-WOWCAM",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-wowcam/",
+    "visible": "59,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 5900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-wowcam/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-x-54",
+    "sku": "NEX54",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-x-54/",
+    "visible": "299,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 29900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-x-54/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "atlantis-moto-sirena",
+    "sku": "th003",
+    "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-sirena/",
+    "visible": "39,90€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 3990,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-sirena/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "baliza-v16-dgt",
+    "sku": "54735",
+    "sourceUrl": "https://voltcanarias.com/producto/baliza-v16-dgt/",
+    "visible": "36,90€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 3690,
+      "sourceUrl": "https://voltcanarias.com/producto/baliza-v16-dgt/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "finevu-lte-pro",
+    "sku": "FINEVU-LTE-PRO",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-lte-pro/",
+    "visible": "69,95€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 6995,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-lte-pro/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-fuse-cord-flash",
+    "sku": "NEPARKINGTIPOC",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-flash/",
+    "visible": "24,90€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 2490,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-flash/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "neoline-fuse-cord-wow",
+    "sku": "NEFUSECORDWOW",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-wow/",
+    "visible": "24,90€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 2490,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-wow/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "blackvue-dr770x-1ch",
+    "sku": "BLA14X",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-1ch/",
+    "visible": "294,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 29400,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-1ch/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "blackvue-dr770x-2ch",
+    "sku": "BLA14X2ch",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch/",
+    "visible": "412,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 41200,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "blackvue-dr770x-box-3ch",
+    "sku": "BLA15X",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-3ch/",
+    "visible": "589,90€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 58990,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-3ch/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "blackvue-dr970x-plus-1ch",
+    "sku": "DR970X1CH",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr970x-plus-1ch/",
+    "visible": "433,00€ IGIC incluido",
+    "price": {
+      "kind": "fixed",
+      "amountMinor": 43300,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr970x-plus-1ch/",
+      "verifiedOn": "2026-12-12"
+    }
+  },
+  {
+    "slug": "starline-ms-06-bt",
+    "sku": "st009",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-ms-06-bt/",
+    "visible": "72,00€ IGIC incluido",
+    "price": {
+      "kind": "variants",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-ms-06-bt/",
+      "verifiedOn": "2026-12-12",
+      "variants": [
+        {
+          "_type": "object",
+          "_key": "10953",
+          "label": "Blanco",
+          "amountMinor": 7200
+        },
+        {
+          "_type": "object",
+          "_key": "10954",
+          "label": "Negro",
+          "amountMinor": 7200
+        }
+      ]
+    }
+  },
+  {
+    "slug": "starline-s9-v2-4g-gps",
+    "sku": "st003",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v2-4g-gps/",
+    "visible": "999,00€ IGIC incluido",
+    "price": {
+      "kind": "estimate",
+      "amountMinor": 99900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v2-4g-gps/",
+      "verifiedOn": "2026-12-12",
+      "installationIncluded": true
+    }
+  }
+]

@@ -1,3 +1,5 @@
+import { transitionBrands } from '../src/data/brands-transition.mjs';
+
 const field = (name, type, title, extra = {}) => ({ name, type, title, ...extra });
 const alt = field('alt', 'string', 'Texto alternativo');
 const label = field('label', 'string', 'Nombre de la vista');
@@ -52,7 +54,10 @@ export const documents = [
     fields: [
       field('title', 'string', 'Título original'),
       field('slug', 'slug', 'Slug', { options: { source: 'title' } }),
-      field('brand', 'string', 'Marca', { options: { list: [{ title: 'BlackVue', value: 'blackvue' }, { title: 'StarLine', value: 'starline' }, { title: 'IGLA', value: 'igla' }, { title: 'Navitel', value: 'navitel' }, { title: 'Thinkware', value: 'thinkware' }] } }),
+      field('brand', 'string', 'Marca', {
+        options: { list: Object.entries(transitionBrands).map(([value, title]) => ({ title, value })) },
+        validation: (rule) => rule.valid(...Object.keys(transitionBrands)),
+      }),
       field('productType', 'string', 'Tipo', { options: { list: [{ title: 'Dashcams', value: 'dashcams' }, { title: 'Alarmas', value: 'alarmas' }, { title: 'Antirrobo', value: 'antirrobo' }, { title: 'Accesorios', value: 'accesorios' }] } }),
       field('summary', 'text', 'Resumen'),
       field('gallery', 'array', 'Fotos', { of: [{ type: 'image', fields: [alt, label] }] }),

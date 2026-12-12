@@ -1,0 +1,20 @@
+---
+import type { CatalogPrice } from '../data/catalog';
+const { price } = Astro.props as { price: CatalogPrice };
+const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+const format = (amount: number) => eur.format(amount / 100);
+---
+<div class="catalog-price" data-catalog-price={price.kind} aria-label="Precio de catálogo">
+  {price.kind === 'variants' ? (
+    <dl>{price.variants.map(({ label, amountMinor }) => <div><dt>{label}</dt><dd>{format(amountMinor)}</dd></div>)}</dl>
+  ) : (
+    <p><strong>{price.kind === 'from' ? 'Desde ' : price.kind === 'estimate' ? 'Precio orientativo ' : ''}{format(price.amountMinor)}</strong></p>
+  )}
+  {price.installationIncluded && <p>Instalación incluida{price.kind === 'estimate' ? ' en la estimación' : ''}</p>}
+</div>
+<style>
+  .catalog-price { margin-block: 1.25rem; }
+  .catalog-price strong, .catalog-price dd { font-size: 1.35rem; font-weight: 700; }
+  .catalog-price dl { display: grid; gap: .35rem; }
+  .catalog-price dl div { display: flex; justify-content: space-between; gap: 1rem; }
+</style>

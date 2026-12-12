@@ -24,4 +24,27 @@ export const catalogReviewByType = {
 };
 
 export const catalogReviewSlugs = Object.values(catalogReviewByType).flat();
-export const demoCatalogSlugs = [...pilotCatalogSlugs, ...blackVueBatchSlugs, ...catalogReviewSlugs];
+
+export const brandReviewSlugs = [
+  'cobra-sc-100',
+  'finevu-gx1000',
+  'finevu-gx1000-cloud',
+  'finevu-gx35-cloud',
+  'finevu-gx4k',
+  'neoline-argus-4k',
+  'neoline-c3-pro',
+  'neoline-flash-2k',
+  'neoline-flash-2k-dual',
+  'neoline-g-tech-x62',
+  'neoline-pulse-4k-dual',
+  'neoline-smartway-2ch',
+  'neoline-wowcam',
+  'neoline-x-54',
+  'atlantis-moto-sirena',
+  'baliza-v16-dgt',
+  'finevu-lte-pro',
+  'neoline-fuse-cord-flash',
+  'neoline-fuse-cord-wow',
+];
+
+export const demoCatalogSlugs = [...pilotCatalogSlugs, ...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs];

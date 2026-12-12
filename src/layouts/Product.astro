@@ -2,8 +2,9 @@
 import { publicHref } from '../lib/links';
 import Base from './Base.astro';
 import ProductGallery from '../components/ProductGallery.astro';
+import CatalogPrice from '../components/CatalogPrice.astro';
 import Purchase from '../components/Purchase.astro';
-import { brands, productName, productTypes, type EditorialProduct } from '../data/catalog';
+import { productName, productTypes, type EditorialProduct } from '../data/catalog';
 const { editorial } = Astro.props as { editorial: EditorialProduct };
 const { specs, description, features } = editorial;
 const name = productName(editorial);
@@ -18,7 +19,7 @@ const name = productName(editorial);
     <article>
       <div class="product-intro">
         <div class="product-heading">
-          <p class="eyebrow">{productTypes[editorial.type]} · {brands[editorial.brand]}</p>
+          <p class="eyebrow">{productTypes[editorial.type]} · {editorial.brandName}</p>
           <h1>{name}</h1>
         </div>
         <ProductGallery gallery={editorial.gallery} />
@@ -27,6 +28,7 @@ const name = productName(editorial);
           {specs.length > 0 && <ul class="product-highlights" aria-label="Características principales">
             {specs.slice(0, 3).map((spec) => <li>{spec.value}</li>)}
           </ul>}
+          {editorial.price && <CatalogPrice price={editorial.price} />}
           <Purchase editorial={editorial} />
         </div>
       </div>

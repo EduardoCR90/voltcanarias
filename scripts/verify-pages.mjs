@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
-import { blackVueBatchSlugs, catalogReviewByType, catalogReviewSlugs, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
+import { blackVueBatchSlugs, brandReviewSlugs, catalogReviewByType, catalogReviewSlugs, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
 import { pagesPilotLinks } from '../src/data/pages-stripe-pilot.mjs';
+import { transitionBrands } from '../src/data/brands-transition.mjs';
 
 const directory = 'dist-pages';
 const token = process.env.SANITY_READ_TOKEN?.trim();
@@ -58,6 +59,14 @@ assert.match(home('h1').text(), /Alarmas inteligentes/);
 assert.equal((await page('blog'))('.article-list article').length, 3);
 const shop = await page('tienda');
 assert.equal(shop('[data-product]').length, demoCatalogSlugs.length);
+const cardBrands = new Set(shop('[data-product]').map((_, card) => shop(card).attr('data-brand')).get());
+const filterBrands = shop('[data-filter="marca"] button').map((_, button) => shop(button).attr('data-value')).get();
+const brandLabels = shop('[data-filter="marca"] button[data-value!=""]').map((_, button) => shop(button).text().trim()).get();
+assert.equal(filterBrands[0], '');
+assert.equal(filterBrands.length, 11);
+assert.deepEqual(new Set(filterBrands.slice(1)), new Set(Object.keys(transitionBrands)));
+assert.equal(new Set(brandLabels).size, 10);
+assert([...cardBrands].every((brand) => Object.hasOwn(transitionBrands, brand)));
 const blackVueHrefs = shop('[data-product][data-brand="blackvue"] a').map((_, a) => shop(a).attr('href')).get();
 const productPath = (slug) => `/voltcanarias/producto/${slug}/`;
 assert.deepEqual(blackVueHrefs, demoCatalogSlugs.filter((slug) => slug.startsWith('blackvue-')).map(productPath));
@@ -68,14 +77,14 @@ for (const [type, slugs] of Object.entries(catalogReviewByType)) {
     assert.equal(shop(`[data-filter="marca"] button[data-value="${card.attr('data-brand')}"]`).length, 1);
   }
 }
-for (const slug of [...blackVueBatchSlugs, ...catalogReviewSlugs]) {
+for (const slug of [...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs]) {
   const product = await page(join('producto', slug));
   assert.equal(product('.purchase-block a').length, 1);
   assert.match(product('.purchase-block a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
-  assert.equal(product('.purchase-block a').text(), 'Pedir presupuesto');
+  assert.equal(product('.purchase-block a').text(), product('[data-catalog-price]').length ? 'Pedir presupuesto' : 'Consultar precio');
   assert.equal(product('.purchase-block form, .purchase-block button, .purchase-block select, .purchase-test-notice').length, 0);
   assert.equal(product('.gallery-main img[src^="https://cdn.sanity.io/"]').length, 1);
-  assert(!/(?:€|\bEUR\b)/i.test(product('.product-page article').text()), `Importe inesperado en ${slug}`);
+  assert(!/(?:€|\bEUR\b)/i.test(product('.purchase-block').text()), `Importe en el bloque de compra de ${slug}`);
 }
 
 for (const slug of ['blackvue-dr770x-1ch', 'starline-ms-06-bt']) {
@@ -95,7 +104,7 @@ for (const slug of ['blackvue-dr770x-1ch', 'starline-ms-06-bt']) {
   assert.equal(product('.purchase-block form').length, 0);
 }
 const quote = await page('producto/starline-s9-v2-4g-gps');
-assert.equal(quote('.purchase-block a').text(), 'Pedir presupuesto');
+assert.equal(quote('.purchase-block a').text(), quote('[data-catalog-price]').length ? 'Pedir presupuesto' : 'Consultar precio');
 assert.match(quote('.purchase-block a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
 assert.equal(quote('.purchase-block form').length, 0);
 console.log('Artefacto comprobado: rutas, selector, presupuesto, noindex y aviso de prueba, tres destinos permitidos y ausencia de credenciales.');

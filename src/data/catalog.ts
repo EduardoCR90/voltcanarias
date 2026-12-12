@@ -5,16 +5,21 @@ export const productTypes = {
   accesorios: 'Accesorios',
 } as const;
 
-export const brands = {
-  blackvue: 'BlackVue',
-  igla: 'IGLA',
-  starline: 'StarLine',
-  thinkware: 'Thinkware',
-  navitel: 'Navitel',
-} as const;
-
 export type ProductImage = { src: string; alt: string; label: string };
 export type ProductSpec = { label: string; value: string };
+export type CatalogPrice = {
+  kind: 'fixed' | 'from' | 'estimate';
+  amountMinor: number;
+  sourceUrl: string;
+  verifiedOn: string;
+  installationIncluded?: boolean;
+} | {
+  kind: 'variants';
+  variants: { label: string; amountMinor: number }[];
+  sourceUrl: string;
+  verifiedOn: string;
+  installationIncluded?: boolean;
+};
 
 // Sanity owns the editorial record, including just one external lookup key, the SKU.
 export interface StripePurchaseSettings {
@@ -27,7 +32,9 @@ export interface StripePurchaseSettings {
 export interface EditorialProduct {
   slug: string;
   title: string;
-  brand: keyof typeof brands;
+  brand: string;
+  brandName: string;
+  price?: CatalogPrice;
   type: keyof typeof productTypes;
   summary: string;
   gallery: [ProductImage, ...ProductImage[]];

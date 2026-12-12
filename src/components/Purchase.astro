@@ -8,7 +8,9 @@ const checkout = getPurchase(editorial);
 const quote = checkout.kind === 'quote';
 const colorOptions = checkout.kind === 'colors' ? checkout.options.map(({ label, href }) => ({ label, value: href }))
   : checkout.kind === 'color-preview' ? checkout.options.map((label) => ({ label, value: label })) : [];
-const message = quote
+const message = !editorial.price
+  ? `Hola, me gustaría consultar el precio de ${editorial.title}.`
+  : quote
   ? `Hola, me gustaría pedir presupuesto para ${editorial.title} con instalación.`
   : `Hola, quiero consultar la instalación, la compatibilidad o la compra de varios productos. Me interesa ${editorial.title}.`;
 ---
@@ -39,7 +41,7 @@ const message = quote
     title={quote ? 'Presupuesto con instalación' : '¿Necesitas asesoramiento?'}
     description={quote ? 'Cuéntanos qué vehículo tienes y dónde necesitas la instalación.' : 'Consulta la instalación, la compatibilidad o la compra de varios productos.'}
     message={message}
-    label={quote ? 'Pedir presupuesto' : 'Consultar por WhatsApp'}
+    label={!editorial.price ? 'Consultar precio' : quote ? 'Pedir presupuesto' : 'Consultar por WhatsApp'}
   />
 </div>
 

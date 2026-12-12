@@ -2,11 +2,13 @@
 import { publicHref } from '../../lib/links';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { brands, productTypes } from '../../data/catalog';
+import { productTypes } from '../../data/catalog';
+import { transitionBrands } from '../../data/brands-transition.mjs';
 import { getCatalog } from '../../lib/editorial';
 const catalog = await getCatalog();
 const typeEntries = Object.entries(productTypes);
-const brandEntries = Object.entries(brands);
+const brandEntries = Object.entries(transitionBrands)
+  .sort(([, first], [, second]) => first.localeCompare(second, 'es'));
 ---
 <Base title="Tienda" description="Explora el catálogo de seguridad para vehículos de Voltcanarias por tipo de producto y marca.">
   <section class="page-banner">

@@ -39,7 +39,8 @@ y enlaces `https://buy.stripe.com/test_…` válidos. Astro escucha en loopback
 por defecto. Los dos enlaces de StarLine tienen que ser distintos. Una ficha
 sin enlaces válidos, agotada o con compra deshabilitada sigue visible. En Pages
 se usan solo los tres enlaces de `src/data/pages-stripe-pilot.mjs`, con aviso
-visible de modo prueba y sin mostrar precios en Astro. Este archivo contiene
+visible de modo prueba. Astro muestra por separado los precios de catálogo
+verificados. Este archivo contiene
 URLs públicas del sandbox, sin credenciales. El build de la raíz para SiteGround
 mantiene la compra deshabilitada.
 
@@ -107,3 +108,7 @@ agrupadas por tipo y en modalidad de presupuesto.
 WordPress y WooCommerce de producción quedan fuera de esta fase. Antes de
 retirar WooCommerce, conserva su historial de pedidos y confirma si sigue
 activo el flujo de renovación de SIM. El inventario no implica migración.
+
+La [transición de marcas](docs/migracion-catalogo.md) conserva los
+identificadores del filtro. Los precios de este lote se leen del
+[registro de precios verificados](docs/precios-lote-36.json).
