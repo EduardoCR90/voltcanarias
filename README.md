@@ -99,6 +99,11 @@ Dashcams en el filtro y recogen en el contenido editorial las categorías de
 origen [Dashcam](https://voltcanarias.com/categoria-producto/dashcam/) y
 [Seguridad](https://voltcanarias.com/categoria-producto/seguridad/).
 
+La [simulación del catálogo restante](docs/revision-importacion-catalogo.csv)
+registra por ficha las categorías de origen, los filtros previstos y los
+bloqueos detectados. La demo incluye las 11 fichas listas de esa revisión,
+agrupadas por tipo y en modalidad de presupuesto.
+
 WordPress y WooCommerce de producción quedan fuera de esta fase. Antes de
 retirar WooCommerce, conserva su historial de pedidos y confirma si sigue
 activo el flujo de renovación de SIM. El inventario no implica migración.
