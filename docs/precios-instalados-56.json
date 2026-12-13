@@ -790,7 +790,7 @@
     "slug": "genevo-pro",
     "sku": "gn003",
     "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
-    "status": "excluded",
+    "status": "confirmed",
     "observed": {
       "kind": "fixed",
       "amountMinor": 129900,
@@ -798,14 +798,20 @@
       "verifiedOn": "2026-12-13",
       "installation": "not-included"
     },
-    "finalPrice": null,
-    "evidence": "Recomprobado el 13-12-2026 en la ficha pública y Woo Store API. El precio excluye instalación y no se publica una variante ni un total instalado."
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 129900,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Edu confirmó el 13-12-2026 el precio final con instalación incluida y sin suplemento. El importe coincide con el precio de equipo observado en Woo."
   },
   {
     "slug": "genevo-pro-2",
     "sku": "gn004",
     "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
-    "status": "excluded",
+    "status": "confirmed",
     "observed": {
       "kind": "fixed",
       "amountMinor": 149900,
@@ -813,14 +819,20 @@
       "verifiedOn": "2026-12-13",
       "installation": "not-included"
     },
-    "finalPrice": null,
-    "evidence": "Recomprobado el 13-12-2026 en la ficha pública y Woo Store API. El precio excluye instalación y no se publica una variante ni un total instalado."
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 149900,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Edu confirmó el 13-12-2026 el precio final con instalación incluida y sin suplemento. El importe coincide con el precio de equipo observado en Woo."
   },
   {
     "slug": "genevo-pro-2-duo",
     "sku": "gn005",
     "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
-    "status": "excluded",
+    "status": "confirmed",
     "observed": {
       "kind": "fixed",
       "amountMinor": 199900,
@@ -828,8 +840,14 @@
       "verifiedOn": "2026-12-13",
       "installation": "not-included"
     },
-    "finalPrice": null,
-    "evidence": "Recomprobado el 13-12-2026 en la ficha pública y Woo Store API. El precio excluye instalación y no se publica una variante ni un total instalado."
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 199900,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Edu confirmó el 13-12-2026 el precio final con instalación incluida y sin suplemento. El importe coincide con el precio de equipo observado en Woo."
   },
   {
     "slug": "genevo-protector",

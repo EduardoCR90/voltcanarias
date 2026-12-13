@@ -137,6 +137,10 @@ for (const { slug, finalPrice, status } of installedPrices) {
   assert(installationLabels[finalPrice.installation], slug);
   assert.equal(priceBlock.find('[data-installation]').text().trim(), installationLabels[finalPrice.installation], slug);
 }
+for (const slug of ['genevo-pro', 'genevo-pro-2', 'genevo-pro-2-duo']) {
+  const product = await page(join('producto', slug));
+  assert.doesNotMatch(product('.product-page article').text(), /no incluye (?:la )?instalación|instalación no incluida/i, slug);
+}
 for (const { slug, content } of approvedBatch.products) {
   const product = await page(join('producto', slug));
   assert.equal(typesByRoute.get(productPath(slug)), content.productType, slug);

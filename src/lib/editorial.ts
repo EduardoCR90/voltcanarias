@@ -87,8 +87,14 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
   const quotePilot = doc.slug === 'starline-s9-v2-4g-gps' && doc.purchaseMode === 'quote' && !doc.sku && audited?.sku === 'st003';
   const price = audited?.status === 'confirmed' && audited.sourceUrl === doc.sourceUrl && (audited.sku === doc.sku || quotePilot)
     ? audited.finalPrice as CatalogPrice : undefined;
-  return { ...product, ...resolvedBrand, price,
-    gallery: [first, ...other], description: doc.description ?? [], specs: doc.specs ?? [], features: doc.features ?? [] };
+  const installationNowIncluded = audited?.observed.installation === 'not-included' && price?.installation === 'included';
+  const updateInstallation = (text: string) => installationNowIncluded
+    ? text.replace(/el precio indicado no incluye instalación/gi, 'el precio incluye la instalación sin suplemento')
+    : text;
+  return { ...product, ...resolvedBrand, price, summary: updateInstallation(doc.summary), gallery: [first, ...other],
+    description: (doc.description ?? []).map(updateInstallation),
+    specs: (doc.specs ?? []).map((spec) => ({ ...spec, value: updateInstallation(spec.value) })),
+    features: (doc.features ?? []).map(updateInstallation) };
 }
 
 export async function getBrand(): Promise<BrandSettings> {
