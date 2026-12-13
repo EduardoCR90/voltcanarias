@@ -11,6 +11,7 @@ import installedPrices from '../../docs/precios-instalados-56.json';
 type Image = { src: string; alt?: string };
 type BrandSettings = typeof site & { symbol?: Image };
 type Cover = { src: string; alt?: string };
+type PublishedRevision = { _rev?: string };
 export type ArticleSummary = { title: string; slug: string; publishedAt: string; cover?: Cover };
 export type Article = ArticleSummary & {
   body: Extract<import('astro-portabletext/types').PortableTextProps['value'], unknown[]>;
@@ -43,12 +44,12 @@ const client = SANITY_PROJECT_ID && SANITY_READ_TOKEN ? createClient({
 const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
-  title, "slug": slug.current, brand, brandRef->{_type,name,"slug":slug.current},
+  _rev, title, "slug": slug.current, brand, brandRef->{_type,name,"slug":slug.current},
   "compatibleBrands": compatibleBrandRefs[]->name, "type": productType, summary, ${thumbs}, sourceUrl,
   purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
   description, specs[]{label, value}, features
 `;
-type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & {
+type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & PublishedRevision & {
   brand?: string;
   brandRef?: { _type?: string; name?: string; slug?: string };
   sourceUrl?: string;
@@ -56,6 +57,15 @@ type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & {
 const pricesBySlug = new Map(installedPrices.map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
 const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
+const loggedUiSources = new Set<string>();
+
+function logUiSource(field: string, revision: string | undefined, published: number, total: number) {
+  if (process.env.SANITY_LOG_UI_PROVENANCE !== '1') return;
+  const line = `Sanity UI [production/published] ${field}: ${published}/${total} desde campos publicados; revisión ${revision ?? 'ausente'}.`;
+  if (loggedUiSources.has(line)) return;
+  loggedUiSources.add(line);
+  console.info(line);
+}
 
 async function query<T>(query: string, params = {}) {
   if (!client) return undefined;
@@ -68,7 +78,7 @@ async function query<T>(query: string, params = {}) {
 }
 
 function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialProduct | null {
-  const { brandRef, brand: legacyBrand, ...product } = doc;
+  const { _rev, brandRef, brand: legacyBrand, ...product } = doc;
   const brand = brandRef?.slug?.trim();
   const brandName = brandRef?.name?.trim();
   const referencedBrand = brandRef?._type === 'catalogBrand' && brand && brandName && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brand)
@@ -79,13 +89,17 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
   const resolvedBrand = referencedBrand ?? fallbackBrand;
   if (!resolvedBrand || !Object.hasOwn(productTypes, doc.type) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.slug)) return null;
 
+  let publishedAlts = 0;
   const gallery = (doc.gallery ?? []).filter((item) => item?.src).map((item, index): ProductImage => {
     const label = item.label || `Vista ${index + 1}`;
     const editorialAlt = item.alt?.trim();
     const genericAlt = `${doc.title} · ${label}`;
-    const alt = editorialAlt && editorialAlt !== genericAlt ? editorialAlt : reviewedImageAlt(item.src) ?? genericAlt;
+    const fromSanity = editorialAlt && editorialAlt !== genericAlt;
+    if (fromSanity) publishedAlts++;
+    const alt = fromSanity ? editorialAlt : reviewedImageAlt(item.src) ?? genericAlt;
     return { ...item, alt, label };
   });
+  if (doc.slug === 'thinkware-t700') logUiSource('thinkware-t700.gallery.alt', _rev, publishedAlts, gallery.length);
   const [first, ...other] = gallery;
   if (!first) return null;
   const audited = pricesBySlug.get(doc.slug);
@@ -103,29 +117,37 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
 }
 
 export async function getBrand(): Promise<BrandSettings> {
-  const settings = await query<Partial<BrandSettings>>(`*[_id == "volt-brand"][0]{
-    "name": title, location, description, email, phone, phoneLabel, adviceMessage, symbol{${image}}
+  const document = await query<Partial<BrandSettings> & PublishedRevision>(`*[_id == "volt-brand"][0]{
+    _rev, "name": title, location, description, email, phone, phoneLabel, adviceMessage, symbol{${image}}
   }`);
-  if (!settings && process.env.SANITY_REQUIRE_EDITORIAL === '1') throw new Error('No se pudo leer la marca publicada.');
-  if (!settings) return site;
+  if (!document && process.env.SANITY_REQUIRE_EDITORIAL === '1') throw new Error('No se pudo leer la marca publicada.');
+  if (!document) return site;
+  const { _rev, ...settings } = document;
+  const adviceMessage = settings.adviceMessage?.trim();
+  logUiSource('brandSettings.adviceMessage', _rev, Number(Boolean(adviceMessage)), 1);
   return {
     ...site,
     ...Object.fromEntries(Object.entries(settings).filter(([, value]) => value != null)),
-    adviceMessage: settings.adviceMessage?.trim() || site.adviceMessage,
+    adviceMessage: adviceMessage || site.adviceMessage,
   };
 }
 
 export async function getHome() {
-  const document = await query<Omit<typeof fallbackHome, 'featuredProduct'> & { featuredProduct?: RawProduct }>(`*[_id == "volt-home"][0]{
-    title, titleAccent, intro, solutionsIntro, benefits, heroImage{${image}},
+  const document = await query<Omit<typeof fallbackHome, 'featuredProduct'> & PublishedRevision & { featuredProduct?: RawProduct }>(`*[_id == "volt-home"][0]{
+    _rev, title, titleAccent, intro, solutionsIntro, benefits, heroImage{${image}},
     services, installationSteps, contactTitle, contactText, contactImage{${image}},
     "featuredProduct": featuredProduct->{${productFields}}
   }`);
   if (!document && process.env.SANITY_REQUIRE_EDITORIAL === '1') throw new Error('No se pudo leer la portada publicada.');
   if (!document) return fallbackHome;
+  const { _rev, ...publishedHome } = document;
+  const publishedSteps = (document.installationSteps ?? []).filter((step) => step.trim());
+  logUiSource('home.installationSteps', _rev, publishedSteps.length, document.installationSteps?.length || installationSteps.length);
+  const publishedDashcams = document.services?.filter(({ title }) => title.toLowerCase() === 'dashcams').length ?? 0;
+  logUiSource('home.services (Dashcams)', _rev, publishedDashcams, 1);
   const home = {
     ...fallbackHome,
-    ...Object.fromEntries(Object.entries(document).filter(([, value]) => value != null)),
+    ...Object.fromEntries(Object.entries(publishedHome).filter(([, value]) => value != null)),
     featuredProduct: document.featuredProduct ? normalizeProduct(document.featuredProduct) : null,
   };
   if (home.title === 'Alarmas inteligentes' && home.titleAccent === 'en Canarias.') {
@@ -137,8 +159,7 @@ export async function getHome() {
   if (!home.services.some(({ title }) => title.toLowerCase() === 'dashcams')) {
     home.services = [...home.services, dashcamsService];
   }
-  home.installationSteps = home.installationSteps.filter((step) => step.trim());
-  if (!home.installationSteps.length) home.installationSteps = installationSteps;
+  home.installationSteps = publishedSteps.length ? publishedSteps : installationSteps;
   return home;
 }
 
@@ -176,9 +197,17 @@ export async function getBlog() {
 }
 
 export async function getArticle(slug: string) {
-  return query<Article>(`*[_type == "post" && slug.current == $slug][0]{
-    ${blogFields}, body[]{..., _type == "image" => { "src": asset->url }}
+  const article = await query<Article & PublishedRevision>(`*[_type == "post" && slug.current == $slug][0]{
+    _rev, ${blogFields}, body[]{..., _type == "image" => { "src": asset->url }}
   }`, { slug });
+  if (article) {
+    const images = (article.body ?? []).filter((block) => block._type === 'image' && 'src' in block && typeof block.src === 'string');
+    const bodyAlts = images.filter((block) => 'alt' in block && typeof block.alt === 'string' && block.alt.trim()).length;
+    const hasCoverAlt = Number(Boolean(article.cover?.alt?.trim()));
+    logUiSource(`${slug}.cover.alt`, article._rev, hasCoverAlt, Number(Boolean(article.cover?.src)));
+    logUiSource(`${slug}.body image alt`, article._rev, bodyAlts, images.length);
+  }
+  return article;
 }
 
 export const articleUrl = (article: ArticleSummary) => `/${article.slug}/`;

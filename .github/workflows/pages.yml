@@ -31,6 +31,7 @@ jobs:
           SANITY_READ_TOKEN: ${{ secrets.SANITY_DEV_TOKEN }}
           SANITY_REQUIRE_CATALOG_BRAND_REF: '1'
           SANITY_REQUIRE_FINAL_INSTALLED_PRICES: '1'
+          SANITY_LOG_UI_PROVENANCE: '1'
           ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           if [ -z "$SANITY_READ_TOKEN" ]; then
