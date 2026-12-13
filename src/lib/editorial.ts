@@ -42,13 +42,13 @@ const client = SANITY_PROJECT_ID && SANITY_READ_TOKEN ? createClient({
 const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
-  title, "slug": slug.current, brand, brandRef->{name,"slug":slug.current}, "type": productType, summary, ${thumbs}, sourceUrl,
+  title, "slug": slug.current, brand, brandRef->{_type,name,"slug":slug.current}, "type": productType, summary, ${thumbs}, sourceUrl,
   purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
   description, specs[]{label, value}, features
 `;
 type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & {
   brand?: string;
-  brandRef?: { name?: string; slug?: string };
+  brandRef?: { _type?: string; name?: string; slug?: string };
   sourceUrl?: string;
 };
 const pricesBySlug = new Map(verifiedPrices.map(entry => [entry.slug, entry]));
@@ -65,11 +65,13 @@ async function query<T>(query: string, params = {}) {
   }
 }
 
-function normalizeProduct(doc: RawProduct): EditorialProduct | null {
+function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialProduct | null {
   const { brandRef, brand: legacyBrand, ...product } = doc;
   const brand = brandRef?.slug?.trim();
   const brandName = brandRef?.name?.trim();
-  const referencedBrand = brand && brandName && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brand) ? { brand, brandName } : null;
+  const referencedBrand = brandRef?._type === 'catalogBrand' && brand && brandName && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brand)
+    ? { brand, brandName } : null;
+  if (requireBrandRef && !referencedBrand) throw new Error(`La ficha ${doc.slug} requiere una brandRef publicada y válida.`);
   const fallbackBrand = legacyBrand && Object.hasOwn(transitionBrands, legacyBrand)
     ? { brand: legacyBrand, brandName: transitionBrands[legacyBrand as keyof typeof transitionBrands] } : null;
   const resolvedBrand = referencedBrand ?? fallbackBrand;
@@ -113,13 +115,16 @@ export async function getHome() {
 
 export async function getCatalog() {
   const slugs = process.env.PAGES_PREVIEW === '1' ? demoCatalogSlugs : pilotCatalogSlugs;
+  const requireBrandRef = process.env.SANITY_REQUIRE_CATALOG_BRAND_REF === '1';
   const documents = await query<RawProduct[]>(`*[${eligible} && slug.current in $slugs]{${productFields}}`, { slugs });
-  const catalog = documents?.map(normalizeProduct).filter((product) => product !== null);
-  return slugs.map((slug) => {
+  const catalog = documents?.map((document) => normalizeProduct(document, requireBrandRef)).filter((product) => product !== null);
+  const products = slugs.map((slug) => {
     const matches = catalog?.filter((product) => product.slug === slug);
     if (matches?.length !== 1) throw new Error(`Ficha editorial no disponible: ${slug}`);
     return matches[0];
   });
+  if (requireBrandRef) console.info(`Catálogo: ${products.length}/${slugs.length} fichas resueltas mediante brandRef. 0 con respaldo de texto.`);
+  return products;
 }
 
 export async function getBlog() {

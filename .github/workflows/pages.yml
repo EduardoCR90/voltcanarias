@@ -29,6 +29,7 @@ jobs:
         env:
           SANITY_PROJECT_ID: mkqe6ycf
           SANITY_READ_TOKEN: ${{ secrets.SANITY_DEV_TOKEN }}
+          SANITY_REQUIRE_CATALOG_BRAND_REF: '1'
           ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           if [ -z "$SANITY_READ_TOKEN" ]; then
