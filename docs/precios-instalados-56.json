@@ -1,0 +1,882 @@
+[
+  {
+    "slug": "blackvue-dr770x-2ch-taxi",
+    "sku": "BLA14X2chTAXI",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-taxi/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 43800,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-taxi/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "blackvue-dr770x-2ch-truck",
+    "sku": "BLA14X2chTRUCK",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-truck/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 59500,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch-truck/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "blackvue-dr770x-box-pro-truck",
+    "sku": "BLA770XBPT",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-pro-truck/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 68400,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-pro-truck/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "navitel-rs2-duo",
+    "sku": "SCS-RS2DUO",
+    "sourceUrl": "https://voltcanarias.com/producto/navitel-rs2-duo/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 13000,
+      "sourceUrl": "https://voltcanarias.com/producto/navitel-rs2-duo/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "navitel-rs3-duo",
+    "sku": "SCS-NVRS3DUO",
+    "sourceUrl": "https://voltcanarias.com/producto/navitel-rs3-duo/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 17900,
+      "sourceUrl": "https://voltcanarias.com/producto/navitel-rs3-duo/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "igla-alarm",
+    "sku": "ig002",
+    "sourceUrl": "https://voltcanarias.com/producto/igla-alarm/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 72000,
+      "sourceUrl": "https://voltcanarias.com/producto/igla-alarm/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "starline-b9-v2-pro",
+    "sku": "st014",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-b9-v2-pro/",
+    "status": "estimate",
+    "observed": {
+      "kind": "estimate",
+      "amountMinor": 150000,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-b9-v2-pro/",
+      "verifiedOn": "2026-12-12",
+      "installationIncluded": true
+    },
+    "finalPrice": null,
+    "evidence": "La ficha publica una estimación. Falta un importe fijo aprobado. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "starline-s9-v3-4g-gps",
+    "sku": "st013",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v3-4g-gps/",
+    "status": "estimate",
+    "observed": {
+      "kind": "estimate",
+      "amountMinor": 124900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v3-4g-gps/",
+      "verifiedOn": "2026-12-12",
+      "installationIncluded": true
+    },
+    "finalPrice": null,
+    "evidence": "La ficha publica una estimación. Falta un importe fijo aprobado. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "igla-kvant",
+    "sku": "ig004",
+    "sourceUrl": "https://voltcanarias.com/producto/igla-kvant/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 34900,
+      "sourceUrl": "https://voltcanarias.com/producto/igla-kvant/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "igla-obd-block",
+    "sku": "ig003",
+    "sourceUrl": "https://voltcanarias.com/producto/igla-obd-block/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 25900,
+      "sourceUrl": "https://voltcanarias.com/producto/igla-obd-block/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "navitel-smart-box-max",
+    "sku": "SCS-NVSMARTBOXMAX",
+    "sourceUrl": "https://voltcanarias.com/producto/navitel-smart-box-max/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 1900,
+      "sourceUrl": "https://voltcanarias.com/producto/navitel-smart-box-max/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "cobra-sc-100",
+    "sku": "COBRA-SC100",
+    "sourceUrl": "https://voltcanarias.com/producto/cobra-sc-100/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 12400,
+      "sourceUrl": "https://voltcanarias.com/producto/cobra-sc-100/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "finevu-gx1000",
+    "sku": "FINEVU-GX1000",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 37900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "finevu-gx1000-cloud",
+    "sku": "FINEVU-GX1000-CLOUD",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000-cloud/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 38900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx1000-cloud/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "finevu-gx35-cloud",
+    "sku": "FINEVU-GX35-CLOUD",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx35-cloud/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 37900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx35-cloud/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "finevu-gx4k",
+    "sku": "FINEVU-GX4K",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-gx4k/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 39900,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-gx4k/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-argus-4k",
+    "sku": "NE-ARGUS4K",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-argus-4k/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 18000,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-argus-4k/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-c3-pro",
+    "sku": "NEC3PRO",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-c3-pro/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 15900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-c3-pro/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-flash-2k",
+    "sku": "NE-FLASH2K",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 12900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-flash-2k-dual",
+    "sku": "NE-FLASH2K.2CH",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k-dual/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 17900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-flash-2k-dual/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-g-tech-x62",
+    "sku": "GTECHX62",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-g-tech-x62/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 17900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-g-tech-x62/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-pulse-4k-dual",
+    "sku": "NE-PULSE4KDUAL",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-pulse-4k-dual/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 36900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-pulse-4k-dual/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-smartway-2ch",
+    "sku": "NESMARTWAY",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-smartway-2ch/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 18900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-smartway-2ch/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-wowcam",
+    "sku": "NE-WOWCAM",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-wowcam/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 5900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-wowcam/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-x-54",
+    "sku": "NEX54",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-x-54/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 29900,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-x-54/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "atlantis-moto-sirena",
+    "sku": "th003",
+    "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-sirena/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 3990,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-sirena/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "baliza-v16-dgt",
+    "sku": "54735",
+    "sourceUrl": "https://voltcanarias.com/producto/baliza-v16-dgt/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 3690,
+      "sourceUrl": "https://voltcanarias.com/producto/baliza-v16-dgt/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "finevu-lte-pro",
+    "sku": "FINEVU-LTE-PRO",
+    "sourceUrl": "https://voltcanarias.com/producto/finevu-lte-pro/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 6995,
+      "sourceUrl": "https://voltcanarias.com/producto/finevu-lte-pro/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-fuse-cord-flash",
+    "sku": "NEPARKINGTIPOC",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-flash/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 2490,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-flash/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "neoline-fuse-cord-wow",
+    "sku": "NEFUSECORDWOW",
+    "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-wow/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 2490,
+      "sourceUrl": "https://voltcanarias.com/producto/neoline-fuse-cord-wow/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "blackvue-dr770x-1ch",
+    "sku": "BLA14X",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-1ch/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 29400,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-1ch/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "blackvue-dr770x-2ch",
+    "sku": "BLA14X2ch",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 41200,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-2ch/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "blackvue-dr770x-box-3ch",
+    "sku": "BLA15X",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-3ch/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 58990,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr770x-box-3ch/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "blackvue-dr970x-plus-1ch",
+    "sku": "DR970X1CH",
+    "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr970x-plus-1ch/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 43300,
+      "sourceUrl": "https://voltcanarias.com/producto/blackvue-dr970x-plus-1ch/",
+      "verifiedOn": "2026-12-12"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "starline-ms-06-bt",
+    "sku": "st009",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-ms-06-bt/",
+    "status": "variants-unknown",
+    "observed": {
+      "kind": "variants",
+      "variants": [
+        {
+          "id": "10953",
+          "label": "Blanco",
+          "sku": "st009-1",
+          "amountMinor": 7200
+        },
+        {
+          "id": "10954",
+          "label": "Negro",
+          "sku": "st009-2",
+          "amountMinor": 7200
+        }
+      ]
+    },
+    "finalPrice": null,
+    "evidence": "Woo publica los dos precios por Color. Falta confirmar instalación para cada variante. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "starline-s9-v2-4g-gps",
+    "sku": "st003",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v2-4g-gps/",
+    "status": "estimate",
+    "observed": {
+      "kind": "estimate",
+      "amountMinor": 99900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-s9-v2-4g-gps/",
+      "verifiedOn": "2026-12-12",
+      "installationIncluded": true
+    },
+    "finalPrice": null,
+    "evidence": "La ficha publica una estimación. Falta un importe fijo aprobado. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "genevo-max",
+    "sku": "gn001",
+    "sourceUrl": "https://voltcanarias.com/producto/genevo-max/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 56000,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-max/",
+      "verifiedOn": "2026-12-13"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "genevo-one-m",
+    "sku": "gn002",
+    "sourceUrl": "https://voltcanarias.com/producto/genevo-one-m/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 49000,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-one-m/",
+      "verifiedOn": "2026-12-13"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "genevo-pro",
+    "sku": "gn003",
+    "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
+    "status": "excluded",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 129900,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
+      "verifiedOn": "2026-12-13",
+      "installation": "not-included"
+    },
+    "finalPrice": null,
+    "evidence": "La descripción de la ficha excluye la instalación. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "genevo-pro-2",
+    "sku": "gn004",
+    "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
+    "status": "excluded",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 149900,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
+      "verifiedOn": "2026-12-13",
+      "installation": "not-included"
+    },
+    "finalPrice": null,
+    "evidence": "La descripción de la ficha excluye la instalación. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "genevo-pro-2-duo",
+    "sku": "gn005",
+    "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
+    "status": "excluded",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 199900,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
+      "verifiedOn": "2026-12-13",
+      "installation": "not-included"
+    },
+    "finalPrice": null,
+    "evidence": "La descripción de la ficha excluye la instalación. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "genevo-protector",
+    "sku": "gen001",
+    "sourceUrl": "https://voltcanarias.com/producto/genevo-protector/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 190000,
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-protector/",
+      "verifiedOn": "2026-12-13"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "scs-bio-v3",
+    "sku": "BIO V-3",
+    "sourceUrl": "https://voltcanarias.com/producto/scs-bio-v3/",
+    "status": "unknown",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 35000,
+      "sourceUrl": "https://voltcanarias.com/producto/scs-bio-v3/",
+      "verifiedOn": "2026-12-13"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha y Woo muestran importe de catálogo. Falta confirmar qué instalación cubre. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "thinkware-t700",
+    "sku": "th001",
+    "sourceUrl": "https://voltcanarias.com/producto/thinkware-t700/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 51800,
+      "sourceUrl": "https://voltcanarias.com/producto/thinkware-t700/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 51800,
+      "sourceUrl": "https://voltcanarias.com/producto/thinkware-t700/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "atlantis-moto-max",
+    "sku": "atl002",
+    "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 29900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 29900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "atlantis-moto-max-2025",
+    "sku": "atl004",
+    "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max-2025/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 23900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max-2025/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 23900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max-2025/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "atlantis-moto-maxplus",
+    "sku": "atl003",
+    "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-maxplus/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 33900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-maxplus/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 33900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-maxplus/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "atlantis-van",
+    "sku": "atl005",
+    "sourceUrl": "https://voltcanarias.com/producto/atlantis-van/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 23900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-van/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 23900,
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-van/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "starline-e9-eco",
+    "sku": "st007",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-e9-eco/",
+    "status": "estimate",
+    "observed": {
+      "kind": "estimate",
+      "amountMinor": 69900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-e9-eco/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha publica una estimación. Falta un importe fijo aprobado. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "starline-e9-mini",
+    "sku": "st001",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-e9-mini/",
+    "status": "estimate",
+    "observed": {
+      "kind": "estimate",
+      "amountMinor": 64900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-e9-mini/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": null,
+    "evidence": "La ficha publica una estimación. Falta un importe fijo aprobado. Cotejo Woo Store API y página pública del 13-12-2026."
+  },
+  {
+    "slug": "starline-v66",
+    "sku": "st002",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-v66/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 34300,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-v66/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 34300,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-v66/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "starline-bp-06",
+    "sku": "st0011",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-bp-06/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 7900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-bp-06/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 7900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-bp-06/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "starline-bt-tag",
+    "sku": "st008",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-bt-tag/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 6400,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-bt-tag/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 6400,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-bt-tag/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "starline-ec-1",
+    "sku": "st0010",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-ec-1/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 3500,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-ec-1/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 3500,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-ec-1/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "starline-m13",
+    "sku": "st0012",
+    "sourceUrl": "https://voltcanarias.com/producto/starline-m13/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 15900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-m13/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 15900,
+      "sourceUrl": "https://voltcanarias.com/producto/starline-m13/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  },
+  {
+    "slug": "igla231",
+    "sku": "ig001",
+    "sourceUrl": "https://voltcanarias.com/producto/igla231/",
+    "status": "confirmed",
+    "observed": {
+      "kind": "fixed",
+      "amountMinor": 55000,
+      "sourceUrl": "https://voltcanarias.com/producto/igla231/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "finalPrice": {
+      "kind": "fixed",
+      "amountMinor": 55000,
+      "sourceUrl": "https://voltcanarias.com/producto/igla231/",
+      "verifiedOn": "2026-12-13",
+      "installation": "included-with-setup"
+    },
+    "evidence": "Woo y ficha pública verificados en lote-56-editorial.json. Condición de instalación confirmada por el propietario."
+  }
+]

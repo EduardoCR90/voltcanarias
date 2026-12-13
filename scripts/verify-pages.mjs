@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
-import { blackVueBatchSlugs, brandReviewSlugs, catalogReviewByType, catalogReviewSlugs, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
+import { catalogReviewByType, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
 import { pagesPilotLinks } from '../src/data/pages-stripe-pilot.mjs';
+import { pagesT700Pilot } from '../src/data/pages-t700-pilot.mjs';
+import installedPrices from '../docs/precios-instalados-56.json' with { type: 'json' };
 import { bundleQuoteMessage, verifiedComplements } from '../src/data/catalog-labels.mjs';
 import approvedBatch from '../docs/lote-56-editorial.json' with { type: 'json' };
 
@@ -11,10 +13,15 @@ const directory = 'dist-pages';
 const token = process.env.SANITY_READ_TOKEN?.trim();
 assert(token, 'Hace falta SANITY_READ_TOKEN para comprobar que el resultado no lo contiene.');
 const secrets = [token, Buffer.from(token).toString('base64')];
-const allowed = new Set(Object.values(pagesPilotLinks));
+const requireFinal = process.env.SANITY_REQUIRE_FINAL_INSTALLED_PRICES === '1';
+const checkoutLink = pagesT700Pilot.paymentLink;
+if (requireFinal) assert(checkoutLink, 'Falta el Payment Link de prueba del T700 para Pages.');
+if (checkoutLink) {
+  assert(/^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/.test(checkoutLink), 'El T700 requiere un enlace Stripe de prueba.');
+  assert(!Object.values(pagesPilotLinks).includes(checkoutLink), 'El T700 requiere su propio enlace de prueba.');
+}
+const allowed = new Set(checkoutLink ? [checkoutLink] : []);
 const found = new Set();
-assert.equal(allowed.size, 3);
-for (const link of allowed) assert.match(link, /^https:\/\/buy\.stripe\.com\/test_[A-Za-z0-9]+$/);
 
 async function audit(folder, relative = '') {
   for (const entry of await readdir(folder, { withFileTypes: true })) {
@@ -83,28 +90,55 @@ for (const [type, slugs] of Object.entries(catalogReviewByType)) {
     assert.equal(shop(`[data-filter="marca"] button[data-value="${card.attr('data-brand')}"]`).length, 1);
   }
 }
-for (const slug of [...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs, ...approvedBatch.products.map(({ slug }) => slug)]) {
-  const product = await page(join('producto', slug));
-  assert.equal(product('.purchase-block a').length, 1);
-  assert.match(product('.purchase-block a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
-  assert.equal(product('.purchase-block a').text(), product('[data-catalog-price]').length ? 'Pedir presupuesto' : 'Consultar precio');
-  assert.equal(product('.purchase-block form, .purchase-block button, .purchase-block select, .purchase-test-notice').length, 0);
-  assert.equal(product('.gallery-main img[src^="https://cdn.sanity.io/"]').length, 1);
-  assert(!/(?:€|\bEUR\b)/i.test(product('.purchase-block').text()), `Importe en el bloque de compra de ${slug}`);
-}
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const normalized = (text) => text.replace(/\s+/gu, ' ').trim();
 const installationLabels = {
   included: 'Instalación incluida',
   'included-with-setup': 'Instalación y configuración incluidas',
-  'not-included': 'Instalación no incluida',
+  'not-required': 'No requiere instalación',
 };
-for (const { slug, price, content } of approvedBatch.products) {
+assert.deepEqual(new Set(installedPrices.map(({ slug }) => slug)), new Set(demoCatalogSlugs));
+for (const { slug, finalPrice, status } of installedPrices) {
   const product = await page(join('producto', slug));
   const priceBlock = product('[data-catalog-price]');
-  assert.equal(priceBlock.attr('data-catalog-price'), price.kind, slug);
-  assert(normalized(priceBlock.find('strong').text()).endsWith(normalized(eur.format(price.amountMinor / 100))), slug);
-  assert.equal(priceBlock.find('[data-installation]').text().trim(), installationLabels[price.installation] ?? '', slug);
+  assert.equal(product('.gallery-main img[src^="https://cdn.sanity.io/"]').length, 1, slug);
+  const purchase = product('.purchase-block');
+  assert.equal(purchase.find('form, button, select').length, 0, slug);
+  const isPilot = slug === pagesT700Pilot.slug && checkoutLink;
+  const checkout = purchase.find('a[href^="https://buy.stripe.com/"]');
+  assert.equal(checkout.length, isPilot ? 1 : 0, slug);
+  assert.match(purchase.find('.whatsapp-banner a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/, slug);
+  if (isPilot) {
+    assert.equal(checkout.attr('href'), checkoutLink, slug);
+    assert.match(purchase.find('.purchase-test-notice').text(), /Modo prueba/, slug);
+    assert.equal(finalPrice.amountMinor, pagesT700Pilot.amountMinor, slug);
+  } else {
+    assert.equal(purchase.find('.purchase-test-notice').length, 0, slug);
+  }
+  if (status !== 'confirmed') {
+    assert(!requireFinal, `Precio final pendiente: ${slug}`);
+    assert.equal(priceBlock.length, 0, slug);
+    assert.equal(purchase.find('.whatsapp-banner a').text().trim(), 'Consultar precio', slug);
+    continue;
+  }
+
+  assert.equal(priceBlock.attr('data-catalog-price'), finalPrice.kind, slug);
+  const display = (amount) => normalized(eur.format(amount / 100));
+  if (finalPrice.kind === 'variants') {
+    const actual = priceBlock.find('dl div').toArray().map((entry) => [
+      normalized(product(entry).find('dt').text()),
+      normalized(product(entry).find('dd').text()),
+    ]);
+    assert.deepEqual(actual, finalPrice.variants.map(({ label, amountMinor }) => [label, display(amountMinor)]), slug);
+  } else {
+    assert.equal(finalPrice.kind, 'fixed', slug);
+    assert.equal(normalized(priceBlock.find('strong').text()), display(finalPrice.amountMinor), slug);
+  }
+  assert(installationLabels[finalPrice.installation], slug);
+  assert.equal(priceBlock.find('[data-installation]').text().trim(), installationLabels[finalPrice.installation], slug);
+}
+for (const { slug, content } of approvedBatch.products) {
+  const product = await page(join('producto', slug));
   assert.equal(typesByRoute.get(productPath(slug)), content.productType, slug);
   assert(product('.product-summary .catalog-tags li').length > 0, slug);
 }
@@ -130,24 +164,4 @@ for (const slug of demoCatalogSlugs) {
   assert.equal(href.searchParams.get('text'), bundleQuoteMessage.replace('{producto}', () => product('h1').text()), slug);
 }
 
-for (const slug of ['blackvue-dr770x-1ch', 'starline-ms-06-bt']) {
-  const product = await page(join('producto', slug));
-  assert.match(product('.whatsapp-banner a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
-  assert.match(product('.purchase-test-notice').text(), /Modo prueba/);
-  assert(!/(?:€|\bEUR\b)/i.test(product('.purchase-block').text()));
-  if (slug === 'starline-ms-06-bt') {
-    assert.deepEqual(product('#checkout-color option').map((_, option) => product(option).attr('value')).get(), ['', pagesPilotLinks.white, pagesPilotLinks.black]);
-    assert.deepEqual(product('#checkout-color option').map((_, option) => product(option).text()).get(), ['Elige un color', 'Blanco', 'Negro']);
-    assert.equal(product('.purchase-options button[disabled]').length, 1);
-    assert.equal(product('[data-stripe-checkout][hidden]:not([href])').length, 1);
-  } else {
-    assert.equal(product('.purchase-block > a').attr('href'), pagesPilotLinks.blackvue);
-    assert.equal(product('.purchase-block button').length, 0);
-  }
-  assert.equal(product('.purchase-block form').length, 0);
-}
-const quote = await page('producto/starline-s9-v2-4g-gps');
-assert.equal(quote('.purchase-block a').text(), quote('[data-catalog-price]').length ? 'Pedir presupuesto' : 'Consultar precio');
-assert.match(quote('.purchase-block a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
-assert.equal(quote('.purchase-block form').length, 0);
-console.log('Artefacto comprobado: rutas, selector, presupuesto, noindex y aviso de prueba, tres destinos permitidos y ausencia de credenciales.');
+console.log(`Artefacto comprobado: precios finales y presupuestos de WhatsApp, noindex y ${allowed.size} enlace de prueba activo.`);

@@ -4,8 +4,7 @@ import { productTypes, type CatalogPrice, type EditorialProduct, type ProductIma
 import { transitionBrands } from '../data/brands-transition.mjs';
 import { demoCatalogSlugs, pilotCatalogSlugs } from '../data/demo-catalog.mjs';
 import { site, services } from '../data/site';
-import verifiedPrices from '../../docs/precios-lote-36.json';
-import approvedBatch from '../../docs/lote-56-editorial.json' with { type: 'json' };
+import installedPrices from '../../docs/precios-instalados-56.json';
 
 type Image = { src: string; alt?: string };
 type BrandSettings = typeof site & { symbol?: Image };
@@ -53,7 +52,7 @@ type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & {
   brandRef?: { _type?: string; name?: string; slug?: string };
   sourceUrl?: string;
 };
-const pricesBySlug = new Map([...verifiedPrices, ...approvedBatch.products].map(entry => [entry.slug, entry]));
+const pricesBySlug = new Map(installedPrices.map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
 const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
 
@@ -86,8 +85,8 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
   if (!first) return null;
   const audited = pricesBySlug.get(doc.slug);
   const quotePilot = doc.slug === 'starline-s9-v2-4g-gps' && doc.purchaseMode === 'quote' && !doc.sku && audited?.sku === 'st003';
-  const price = audited && audited.sourceUrl === doc.sourceUrl && (audited.sku === doc.sku || quotePilot)
-    ? audited.price as CatalogPrice : undefined;
+  const price = audited?.status === 'confirmed' && audited.sourceUrl === doc.sourceUrl && (audited.sku === doc.sku || quotePilot)
+    ? audited.finalPrice as CatalogPrice : undefined;
   return { ...product, ...resolvedBrand, price,
     gallery: [first, ...other], description: doc.description ?? [], specs: doc.specs ?? [], features: doc.features ?? [] };
 }
@@ -126,6 +125,10 @@ export async function getCatalog() {
     return matches[0];
   });
   if (requireBrandRef) console.info(`Catálogo: ${products.length}/${slugs.length} fichas resueltas mediante brandRef. 0 con respaldo de texto.`);
+  if (process.env.SANITY_REQUIRE_FINAL_INSTALLED_PRICES === '1') {
+    const pending = products.filter(({ price }) => !price).map(({ slug }) => slug);
+    if (pending.length) throw new Error(`Faltan precios finales aprobados para ${pending.length} fichas: ${pending.join(', ')}.`);
+  }
   return products;
 }
 

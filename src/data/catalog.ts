@@ -12,7 +12,7 @@ type PriceSource = {
   sourceUrl: string;
   verifiedOn: string;
   installationIncluded?: boolean;
-  installation?: 'included' | 'included-with-setup' | 'not-included';
+  installation?: 'included' | 'included-with-setup' | 'not-included' | 'not-required';
 };
 export type CatalogPrice = PriceSource & ({
   kind: 'fixed' | 'from' | 'estimate';

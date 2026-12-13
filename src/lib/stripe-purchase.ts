@@ -1,5 +1,5 @@
 import { STRIPE_PILOT_LOCAL, STRIPE_PILOT_FIXTURES } from 'astro:env/server';
-import { pagesPilotLinks } from '../data/pages-stripe-pilot.mjs';
+import { pagesT700Pilot } from '../data/pages-t700-pilot.mjs';
 import type { EditorialProduct, StripePurchaseSettings } from '../data/catalog';
 
 const pagesCheckout = import.meta.env.VOLT_STRIPE_PAGES === true;
@@ -20,6 +20,7 @@ type ColorLink = { label: typeof starlineColors[number]; href: string };
 export type Purchase =
   | { kind: 'quote' | 'sold-out' | 'unavailable' }
   | { kind: 'simple'; href: string }
+  | { kind: 'catalog-test'; href: string }
   | { kind: 'colors'; options: [ColorLink, ColorLink] }
   | { kind: 'color-preview'; options: typeof starlineColors };
 
@@ -30,16 +31,26 @@ function testPaymentLink(value: unknown): string | undefined {
 export function getPurchase(editorial: EditorialProduct): Purchase {
   // Published stock and quote settings take precedence over local fixtures.
   const settings = editorial.stripePurchase ?? (Object.hasOwn(localFixtures, editorial.slug) ? localFixtures[editorial.slug] : undefined);
+  if (pagesCheckout) {
+    if (settings?.status === 'sold-out') return { kind: 'sold-out' };
+    const { slug, sku, amountMinor, paymentLink } = pagesT700Pilot;
+    const { price } = editorial;
+    const href = testPaymentLink(paymentLink);
+    if (editorial.slug === slug && editorial.sku === sku && price?.kind === 'fixed' &&
+      price.amountMinor === amountMinor && price.installation === 'included' && href) {
+      return { kind: 'catalog-test', href };
+    }
+    return { kind: 'quote' };
+  }
   if (editorial.purchaseMode === 'quote' || settings?.status === 'quote') return { kind: 'quote' };
   if (settings?.status === 'sold-out') return { kind: 'sold-out' };
 
-  const direct = settings?.status === 'direct' || (pagesCheckout && !settings);
-  const canCheckout = direct && (pagesCheckout || localCheckout);
+  const canCheckout = settings?.status === 'direct' && localCheckout;
 
   if (editorial.slug === 'starline-ms-06-bt' && editorial.sku === 'st009') {
     if (canCheckout) {
-      const white = testPaymentLink(pagesCheckout ? pagesPilotLinks.white : settings?.whitePaymentLink);
-      const black = testPaymentLink(pagesCheckout ? pagesPilotLinks.black : settings?.blackPaymentLink);
+      const white = testPaymentLink(settings.whitePaymentLink);
+      const black = testPaymentLink(settings.blackPaymentLink);
       if (white && black && white !== black) {
         return { kind: 'colors', options: [{ label: starlineColors[0], href: white }, { label: starlineColors[1], href: black }] };
       }
@@ -49,7 +60,7 @@ export function getPurchase(editorial: EditorialProduct): Purchase {
 
   if (canCheckout
     && editorial.slug === 'blackvue-dr770x-1ch' && editorial.sku === 'BLA14X') {
-    const href = testPaymentLink(pagesCheckout ? pagesPilotLinks.blackvue : settings?.paymentLink);
+    const href = testPaymentLink(settings.paymentLink);
     if (href) return { kind: 'simple', href };
   }
 

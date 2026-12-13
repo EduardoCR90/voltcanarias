@@ -6,6 +6,7 @@ const format = (amount: number) => eur.format(amount / 100);
 const installationText = price.installation === 'included-with-setup' ? 'Instalación y configuración incluidas'
   : price.installation === 'included' ? 'Instalación incluida'
   : price.installation === 'not-included' ? 'Instalación no incluida'
+  : price.installation === 'not-required' ? 'No requiere instalación'
   : price.installationIncluded ? `Instalación incluida${price.kind === 'estimate' ? ' en la estimación' : ''}` : undefined;
 ---
 <div class="catalog-price" data-catalog-price={price.kind} aria-label="Precio de catálogo">

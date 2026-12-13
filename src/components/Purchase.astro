@@ -18,6 +18,12 @@ const message = !editorial.price
   {(checkout.kind === 'simple' || checkout.kind === 'colors') && (
     <p class="purchase-test-notice"><strong>Modo prueba.</strong> El importe que muestra Stripe es ficticio. El pago no reserva fecha de instalación.</p>
   )}
+  {checkout.kind === 'catalog-test' && (
+    <>
+      <p class="purchase-test-notice"><strong>Modo prueba.</strong> Pago simulado por el importe del catálogo. La cita de instalación se acuerda después.</p>
+      <a class="button button-primary" href={checkout.href}>Probar compra con instalación</a>
+    </>
+  )}
   {checkout.kind === 'simple' && (
     <a class="button button-primary" href={checkout.href}>Comprar con instalación</a>
   )}
