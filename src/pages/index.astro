@@ -1,6 +1,6 @@
 ---
-import { publicHref } from '../lib/links';
-import WhatsAppBanner from '../components/WhatsAppBanner.astro';
+import { productionUrl, publicHref, whatsappHref } from '../lib/links';
+import InstallationContact from '../components/InstallationContact.astro';
 import Base from '../layouts/Base.astro';
 import { productUrl } from '../data/catalog';
 import { getBrand, getHome } from '../lib/editorial';
@@ -9,17 +9,24 @@ export const prerender = true;
 
 const [home, site] = await Promise.all([getHome(), getBrand()]);
 const featured = home.featuredProduct;
+const solutionLinks = new Map([
+  ['antirrobo', '/tienda/?tipo=antirrobo'],
+  ['alarmas', '/tienda/?tipo=alarmas'],
+  ['localización gps', '/tienda/?tipo=alarmas&marca=atlantis-moto'],
+  ['dashcams', '/tienda/?tipo=dashcams'],
+]);
 ---
-<Base title={`${home.title} ${home.titleAccent}`} description={home.intro} settings={site}>
+<Base title={`${home.title} ${home.titleAccent}`.trim()} description={home.intro} image={home.heroImage} settings={site}
+  structuredData={{ '@type': 'WebSite', name: site.name, url: productionUrl('/'), description: home.intro }}>
   <section class="hero" aria-labelledby="home-title">
     <img class="hero-photo" src={publicHref(home.heroImage.src)} alt={home.heroImage.alt ?? ''} width="960" height="640" fetchpriority="high" />
     <div class="wrap hero-inner">
-      <p class="eyebrow hero-label"><span></span> Seguridad para vehículos</p>
+      <p class="eyebrow hero-label"><span aria-hidden="true"></span> Instalación en Canarias</p>
       <h1 id="home-title">{home.title} <em>{home.titleAccent}</em></h1>
       <p class="hero-intro">{home.intro}</p>
       <div class="actions">
-        <a class="button button-primary" href="#asesoramiento">Pedir asesoramiento</a>
-        <a class="button button-outline" href={publicHref('/tienda/')} data-astro-prefetch="hover">Comprar online</a>
+        <a class="button button-primary" href={whatsappHref(site.adviceMessage)}>Pedir asesoramiento por WhatsApp</a>
+        <a class="button button-outline" href={publicHref('/tienda/')} data-astro-prefetch="hover">Ver tienda</a>
       </div>
     </div>
   </section>
@@ -41,11 +48,16 @@ const featured = home.featuredProduct;
     <div class="service-grid">
       {home.services.map((service) => (
         <article class="service">
-          <h3>{service.title}</h3>
+          <h3><a href={publicHref(solutionLinks.get(service.title.toLowerCase()) ?? '/tienda/')} class="text-link">{service.title}</a></h3>
           <p>{service.description}</p>
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="wrap installation-steps" aria-labelledby="installation-steps">
+    <h2 id="installation-steps">Cómo acordamos la instalación</h2>
+    <ol>{home.installationSteps.map((step) => <li>{step}</li>)}</ol>
   </section>
 
   {featured && <section class="feature">
@@ -62,22 +74,5 @@ const featured = home.featuredProduct;
     </div>
   </section>}
 
-  <section class="wrap section contact" id="asesoramiento">
-    <div class="contact-copy">
-      <p class="eyebrow">Asesoramiento e instalación</p>
-      <h2>{home.contactTitle}</h2>
-      <p>{home.contactText}</p>
-      <p>{site.description}</p>
-      <WhatsAppBanner
-        title="Consulta tu instalación"
-        description="Te ayudamos a comprobar la compatibilidad o a elegir varios productos."
-        message="Hola, quiero consultar una instalación, la compatibilidad o la compra de varios productos."
-      />
-      <div class="actions">
-        <a class="button button-dark" href={`tel:${site.phone}`}>Llamar al {site.phoneLabel}</a>
-        <a class="button button-light" href={`mailto:${site.email}?subject=Asesoramiento%20e%20instalaci%C3%B3n`}>Enviar un correo</a>
-      </div>
-    </div>
-    <img src={publicHref(home.contactImage.src)} alt={home.contactImage.alt ?? ''} width="960" height="539" loading="lazy" />
-  </section>
+  <InstallationContact home={home} site={site} />
 </Base>

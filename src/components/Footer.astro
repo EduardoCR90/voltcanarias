@@ -1,8 +1,17 @@
 ---
-import { publicHref } from '../lib/links';
+import { publicHref, whatsappHref } from '../lib/links';
 import Brand from './Brand.astro';
-import type { getBrand } from '../lib/editorial';
+import { getCatalog, type getBrand } from '../lib/editorial';
+import { productName, productUrl, type EditorialProduct } from '../data/catalog';
 const { settings: site } = Astro.props as { settings: Awaited<ReturnType<typeof getBrand>> };
+const groups = new Map<string, { name: string; products: EditorialProduct[] }>();
+for (const product of await getCatalog()) {
+  const group = groups.get(product.brand);
+  if (group) group.products.push(product);
+  else groups.set(product.brand, { name: product.brandName, products: [product] });
+}
+const collator = new Intl.Collator('es', { numeric: true });
+const brands = [...groups.values()].sort((a, b) => collator.compare(a.name, b.name));
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -12,11 +21,27 @@ const { settings: site } = Astro.props as { settings: Awaited<ReturnType<typeof 
     </div>
     <div class="footer-links">
       <a href={publicHref('/tienda/')}>Tienda</a>
-      <a href={publicHref('/#asesoramiento')}>Asesoramiento e instalación</a>
+      <a href={publicHref('/contacto/')}>Contacto</a>
     </div>
     <div class="footer-links footer-contact">
       <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
+    <details class="footer-catalog">
+      <summary>Productos por marca</summary>
+      <ul class="footer-brands" role="list">
+        {brands.map(({ name, products }) => (
+          <li>
+            <strong>{name}</strong>
+            <ul role="list">
+              {products.sort((a, b) => collator.compare(productName(a), productName(b))).map((product) => (
+                <li><a href={publicHref(productUrl(product))} data-astro-prefetch="false">{productName(product)}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </details>
   </div>
+  <a class="whatsapp-float" href={whatsappHref()} aria-label="Abrir WhatsApp de Voltcanarias">WA</a>
 </footer>

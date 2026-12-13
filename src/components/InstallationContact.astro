@@ -1,0 +1,29 @@
+---
+import { publicHref } from '../lib/links';
+import type { getBrand, getHome } from '../lib/editorial';
+import WhatsAppBanner from './WhatsAppBanner.astro';
+
+interface Props {
+  home: Awaited<ReturnType<typeof getHome>>;
+  site: Awaited<ReturnType<typeof getBrand>>;
+}
+const { home, site } = Astro.props;
+---
+<section class="wrap section contact" id="asesoramiento" aria-labelledby="installation-contact">
+  <div class="contact-copy">
+    <h2 id="installation-contact">Asesoramiento e instalación</h2>
+    <p>{home.contactTitle}</p>
+    <p>{home.contactText}</p>
+    <p>{site.description}</p>
+    <WhatsAppBanner
+      title="Consulta tu instalación"
+      description="Te ayudamos a comprobar la compatibilidad o a elegir varios productos."
+      message={site.adviceMessage}
+    />
+    <div class="actions">
+      <a class="button button-dark" href={`tel:${site.phone}`}>Llamar al {site.phoneLabel}</a>
+      <a class="button button-light" href={`mailto:${site.email}?subject=Asesoramiento%20e%20instalaci%C3%B3n`}>Enviar un correo</a>
+    </div>
+  </div>
+  <img src={publicHref(home.contactImage.src)} alt={home.contactImage.alt ?? ''} width="960" height="539" loading="lazy" />
+</section>

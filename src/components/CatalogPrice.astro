@@ -1,6 +1,6 @@
 ---
 import type { CatalogPrice } from '../data/catalog';
-const { price } = Astro.props as { price: CatalogPrice };
+const { price, compact } = Astro.props as { price: CatalogPrice; compact?: boolean };
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const format = (amount: number) => eur.format(amount / 100);
 const installationText = price.installation === 'included-with-setup' ? 'Instalación y configuración incluidas'
@@ -9,7 +9,7 @@ const installationText = price.installation === 'included-with-setup' ? 'Instala
   : price.installation === 'not-required' ? 'No requiere instalación'
   : price.installationIncluded ? `Instalación incluida${price.kind === 'estimate' ? ' en la estimación' : ''}` : undefined;
 ---
-<div class="catalog-price" data-catalog-price={price.kind} aria-label="Precio de catálogo">
+<div class:list={['catalog-price', { 'catalog-price-compact': compact }]} data-catalog-price={price.kind}>
   {price.kind === 'variants' ? (
     <dl>{price.variants.map(({ label, amountMinor }) => <div><dt>{label}</dt><dd>{format(amountMinor)}</dd></div>)}</dl>
   ) : (
@@ -22,4 +22,8 @@ const installationText = price.installation === 'included-with-setup' ? 'Instala
   .catalog-price strong, .catalog-price dd { font-size: 1.35rem; font-weight: 700; }
   .catalog-price dl { display: grid; gap: .35rem; }
   .catalog-price dl div { display: flex; justify-content: space-between; gap: 1rem; }
+  .catalog-price-compact { margin-block: auto .75rem; }
+  .catalog-price-compact dl { margin-block: 0; }
+  .catalog-price-compact dd { margin: 0; }
+  .catalog-price-compact [data-installation] { color: var(--muted); font-size: .9rem; }
 </style>

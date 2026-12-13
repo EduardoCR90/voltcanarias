@@ -1,5 +1,11 @@
 import { site } from '../data/site';
 
+export const productionOrigin = 'https://voltcanarias.com';
+
+export function productionUrl(path: string) {
+  return new URL(path, productionOrigin).href;
+}
+
 export function safeHref(value: unknown) {
   if (typeof value !== 'string') return undefined;
   if (value.startsWith('/') && !value.startsWith('//') && !value.includes('\\')) return value;

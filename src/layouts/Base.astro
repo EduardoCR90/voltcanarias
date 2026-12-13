@@ -1,6 +1,6 @@
 ---
 import { ClientRouter, fade } from 'astro:transitions';
-import { publicHref, whatsappHref } from '../lib/links';
+import { productionUrl, publicHref } from '../lib/links';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getBrand } from '../lib/editorial';
@@ -11,9 +11,26 @@ interface Props {
   description: string;
   settings?: Awaited<ReturnType<typeof getBrand>>;
   blogArticle?: boolean;
+  breadcrumbs?: { label: string; href: string }[];
+  image?: { src: string; alt?: string };
+  socialType?: 'article' | 'website';
+  structuredData?: Record<string, unknown>;
 }
-const { title, description, blogArticle } = Astro.props;
+const { title, description, blogArticle, breadcrumbs, image, socialType = 'website', structuredData } = Astro.props;
 const settings = Astro.props.settings ?? await getBrand();
+const pathname = Astro.url.pathname.slice(publicHref('/').length - 1);
+const canonical = productionUrl(pathname);
+const pageTitle = `${title} | ${settings.name}`;
+const socialImage = productionUrl(image?.src ?? '/media/hero.webp');
+const graph = [
+  ...(breadcrumbs ? [{
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map(({ label, href }, index) => ({
+      '@type': 'ListItem', position: index + 1, name: label, item: productionUrl(href),
+    })),
+  }] : []),
+  ...(structuredData ? [structuredData] : []),
+];
 ---
 <!doctype html>
 <html lang="es">
@@ -23,25 +40,51 @@ const settings = Astro.props.settings ?? await getBrand();
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#101616" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={socialType} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={settings.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    {image?.alt && <meta property="og:image:alt" content={image.alt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    {image?.alt && <meta name="twitter:image:alt" content={image.alt} />}
     <link rel="icon" href={publicHref('/media/mark.jpg')} type="image/jpeg" />
     <link rel="preload" href={publicHref('/fonts/space-grotesk.woff2')} as="font" type="font/woff2" crossorigin />
-    <title>{title} | {settings.name}</title>
+    <title>{pageTitle}</title>
+    {graph.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')} />}
     <ClientRouter fallback="swap" />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
-    <Header name={settings.name} blogArticle={blogArticle} />
-    <main id="contenido" tabindex="-1" transition:name="page-content" transition:animate={fade({ duration: '300ms' })}><slot /></main>
+    <Header name={settings.name} adviceMessage={settings.adviceMessage} blogArticle={blogArticle} />
+    <main id="contenido" tabindex="-1" transition:name="page-content" transition:animate={fade({ duration: '300ms' })}>
+      <slot />
+    </main>
     <Footer settings={settings} />
-    <a class="whatsapp-float" href={whatsappHref()} aria-label="Abrir WhatsApp de Voltcanarias">WA</a>
   </body>
 </html>
 
 <script>
   let headerSize: ResizeObserver | undefined;
+  let focusHeading = false;
 
-  document.addEventListener('astro:before-swap', () => headerSize?.disconnect());
+  document.addEventListener('astro:before-swap', ({ navigationType, to }) => {
+    headerSize?.disconnect();
+    focusHeading = navigationType !== 'traverse' && !to.hash;
+  });
   document.addEventListener('astro:page-load', () => {
+    if (focusHeading) {
+      focusHeading = false;
+      const heading = document.querySelector<HTMLElement>('main h1');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    }
     headerSize?.disconnect();
     const header = document.querySelector<HTMLElement>('.site-header');
     if (!header) return;

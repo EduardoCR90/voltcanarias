@@ -3,6 +3,7 @@ import { publicHref } from '../lib/links';
 import { productName, productTypes, productUrl, type EditorialProduct } from '../data/catalog';
 import { getPurchase } from '../lib/stripe-purchase';
 import { productTags } from '../lib/catalog-discovery';
+import CatalogPrice from './CatalogPrice.astro';
 const { editorial } = Astro.props as { editorial: EditorialProduct };
 const image = editorial.gallery[0];
 const purchase = getPurchase(editorial);
@@ -19,6 +20,7 @@ const tags = productTags(editorial.slug);
     {tags.length > 0 && <ul class="catalog-tags" aria-label="Etiquetas del producto">
       {tags.map((tag) => <li>{tag}</li>)}
     </ul>}
+    {editorial.price && <CatalogPrice price={editorial.price} compact />}
     <div class="card-bottom">
       {purchase.kind === 'quote' && <span class="sample-label">Pedir presupuesto</span>}
       {purchase.kind === 'sold-out' && <span class="sample-label">Agotado</span>}

@@ -1,6 +1,6 @@
 ---
-import { publicHref } from '../../lib/links';
 import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { productTypes } from '../../data/catalog';
 import { getCatalog } from '../../lib/editorial';
@@ -8,11 +8,13 @@ const catalog = await getCatalog();
 const typeEntries = Object.entries(productTypes);
 const brandEntries = [...new Map(catalog.map(({ brand, brandName }) => [brand, brandName]))]
   .sort(([, first], [, second]) => first.localeCompare(second, 'es'));
+const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/tienda/' }];
 ---
-<Base title="Tienda" description="Explora el catálogo de seguridad para vehículos de Voltcanarias por tipo de producto y marca.">
-  <section class="page-banner">
+<Base title="Tienda de seguridad para vehículos" breadcrumbs={breadcrumbs}
+  description="Consulta precios, condiciones de instalación y compatibilidad de alarmas, inmovilizadores, dashcams y localizadores GPS para vehículos en Canarias.">
+  <section class="page-banner shop-banner">
     <div class="wrap">
-      <nav class="crumb" aria-label="Ruta de navegación"><a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Tienda</span></nav>
+      <Breadcrumb items={breadcrumbs} />
       <h1>Tienda</h1>
       <p>Dashcams, alarmas e inmovilizadores para proteger tu vehículo.</p>
     </div>
@@ -38,8 +40,8 @@ const brandEntries = [...new Map(catalog.map(({ brand, brandName }) => [brand, b
     </aside>
     <section class="results" aria-labelledby="results-title">
       <div class="results-head">
-        <div><p class="eyebrow">Catálogo piloto</p><h2 id="results-title">Equipos de seguridad</h2></div>
-        <p id="result-count" aria-live="polite">{catalog.length} productos</p>
+        <h2 id="results-title">Equipos de seguridad</h2>
+        <p id="result-count" role="status">{catalog.length} productos</p>
       </div>
       <div class="products">
         {catalog.map((editorial) => <ProductCard editorial={editorial} />)}
@@ -75,7 +77,8 @@ const brandEntries = [...new Map(catalog.map(({ brand, brandName }) => [brand, b
       card.hidden = Boolean((type && card.dataset.type !== type) || (brand && card.dataset.brand !== brand));
       if (!card.hidden) visible++;
     }
-    count.textContent = visible === 1 ? '1 producto' : `${visible} productos`;
+    const result = visible === 1 ? '1 producto' : `${visible} productos`;
+    if (count.textContent !== result) count.textContent = result;
     const empty = page.querySelector<HTMLElement>('#no-results');
     if (empty) empty.hidden = visible > 0 || !cards.length;
   }

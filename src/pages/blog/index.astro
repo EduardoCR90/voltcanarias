@@ -1,22 +1,28 @@
 ---
 import { publicHref } from '../../lib/links';
 import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { reviewedImageAlt } from '../../data/reviewed-image-alts';
 import { articleUrl, formatDate, getBlog } from '../../lib/editorial';
 
 export const prerender = true;
 const { title, articles } = await getBlog();
+const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Blog', href: '/blog/' }];
+const cover = articles.find((article) => article.cover?.src)?.cover;
+const socialImage = cover && { ...cover, alt: cover.alt?.trim() || reviewedImageAlt(cover.src) };
 ---
-<Base title={title} description="Artículos de Voltcanarias sobre seguridad y tecnología para vehículos.">
+<Base title="Blog de seguridad y tecnología para vehículos" breadcrumbs={breadcrumbs} image={socialImage}
+  description="Artículos de Voltcanarias sobre seguridad para vehículos, tecnología CAN bus, iluminación y sistemas antirrobo.">
   <section class="page-banner">
     <div class="wrap">
-      <nav class="crumb" aria-label="Ruta de navegación"><a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span></nav>
+      <Breadcrumb items={breadcrumbs} />
       <h1>{title}</h1>
     </div>
   </section>
   <section class="wrap section" aria-label="Artículos">
     {articles.length ? <div class="article-list">
       {articles.map((article) => <article class="product-card">
-        {article.cover?.src && <img class="article-cover" src={publicHref(article.cover.src)} alt={article.cover.alt ?? ''} loading="lazy" />}
+        {article.cover?.src && <img class="article-cover" src={publicHref(article.cover.src)} alt={article.cover.alt?.trim() || reviewedImageAlt(article.cover.src) || ''} loading="lazy" />}
         <div class="card-text">
           <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
           <h2><a href={publicHref(articleUrl(article))}>{article.title}</a></h2>

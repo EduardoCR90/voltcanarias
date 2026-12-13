@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import InstallationContact from '../../components/InstallationContact.astro';
+import { getBrand, getHome } from '../../lib/editorial';
+
+const [home, site] = await Promise.all([getHome(), getBrand()]);
+const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Contacto', href: '/contacto/' }];
+const description = 'Contacta con Voltcanarias por WhatsApp, teléfono o correo para consultar compatibilidad y acordar una instalación en Canarias.';
+---
+<Base title="Contacto y asesoramiento en Canarias" description={description} settings={site}
+  breadcrumbs={breadcrumbs} image={home.contactImage} structuredData={{ '@type': 'ContactPage', name: 'Contacto', description }}>
+  <section class="page-banner">
+    <div class="wrap">
+      <Breadcrumb items={breadcrumbs} />
+      <h1>Contacto</h1>
+      <p>Asesoramiento para tu vehículo desde Tenerife, con servicio en Canarias.</p>
+    </div>
+  </section>
+  <InstallationContact home={home} site={site} />
+</Base>

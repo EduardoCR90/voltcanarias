@@ -1,7 +1,7 @@
 ---
-import { publicHref } from '../lib/links';
+import { publicHref, whatsappHref } from '../lib/links';
 import Brand from './Brand.astro';
-const { name, blogArticle } = Astro.props as { name: string; blogArticle?: boolean };
+const { name, adviceMessage, blogArticle } = Astro.props as { name: string; adviceMessage: string; blogArticle?: boolean };
 const pathname = Astro.url.pathname.slice(publicHref('/').length - 1);
 const isHome = pathname === '/';
 const isShop = pathname === '/tienda/' || pathname.startsWith('/producto/');
@@ -14,7 +14,7 @@ const isBlog = pathname === '/blog/';
       <a href={publicHref('/')} data-astro-prefetch="hover" class:list={{ active: isHome }} aria-current={isHome ? 'page' : undefined}>Inicio</a>
       <a href={publicHref('/tienda/')} data-astro-prefetch="hover" class:list={{ active: isShop }} aria-current={pathname === '/tienda/' ? 'page' : isShop ? 'location' : undefined}>Tienda</a>
       <a href={publicHref('/blog/')} data-astro-prefetch="hover" class:list={{ active: isBlog || blogArticle }} aria-current={isBlog ? 'page' : blogArticle ? 'location' : undefined}>Blog</a>
-      <a href={publicHref('/#asesoramiento')} data-astro-prefetch="hover" class="nav-contact">Asesoramiento</a>
+      <a href={whatsappHref(adviceMessage)} class="nav-contact">Asesoramiento</a>
     </nav>
   </div>
 </header>

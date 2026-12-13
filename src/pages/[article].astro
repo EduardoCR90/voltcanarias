@@ -1,11 +1,13 @@
 ---
-import { publicHref } from '../lib/links';
+import { productionUrl, publicHref } from '../lib/links';
 import { PortableText } from 'astro-portabletext';
 import Base from '../layouts/Base.astro';
 import ArticleImage from '../components/ArticleImage.astro';
 import ArticleVideo from '../components/ArticleVideo.astro';
 import ArticleLink from '../components/ArticleLink.astro';
-import { formatDate, getArticle, getBlog } from '../lib/editorial';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { reviewedImageAlt } from '../data/reviewed-image-alts';
+import { articleUrl, formatDate, getArticle, getBlog } from '../lib/editorial';
 
 export const prerender = true;
 
@@ -16,15 +18,43 @@ export async function getStaticPaths() {
 
 const article = await getArticle(Astro.params.article);
 if (!article) throw new Error('No se pudo leer el artículo publicado durante la generación.');
+const href = articleUrl(article);
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: article.title, href },
+];
+const excerpt = (article.body ?? []).flatMap((block) =>
+  block._type === 'block' && block.style === 'normal' && Array.isArray(block.children)
+    ? block.children.flatMap((span: { text?: unknown }) => typeof span.text === 'string' ? [span.text] : []).join('')
+    : []
+).join(' ').replace(/\s+/g, ' ').trim();
+const description = (excerpt.length > 160 ? excerpt.slice(0, 159).replace(/\s+\S*$/, '') + '…' : excerpt) || article.title;
+const cover = article.cover?.src ? {
+  ...article.cover, alt: article.cover.alt?.trim() || reviewedImageAlt(article.cover.src),
+} : undefined;
+const ranks = (article.body ?? []).flatMap((block) =>
+  block._type === 'block' && /^h[1-6]$/.test(String(block.style)) ? [Number(String(block.style).slice(1))] : []
+);
+const topRank = Math.min(...ranks);
+let previousRank = 1;
+const body = (article.body ?? []).map((block) => {
+  if (block._type !== 'block' || !/^h[1-6]$/.test(String(block.style))) return block;
+  const rank = Math.min(Number(String(block.style).slice(1)) - topRank + 2, previousRank + 1);
+  previousRank = rank;
+  return { ...block, style: `h${rank}` };
+});
 ---
-<Base title={article.title} description={article.title} blogArticle>
+<Base title={article.title} description={description} breadcrumbs={breadcrumbs} image={cover} socialType="article" blogArticle
+  structuredData={{
+    '@type': 'BlogPosting', headline: article.title, description, mainEntityOfPage: productionUrl(href),
+    datePublished: article.publishedAt, ...(cover && { image: productionUrl(cover.src) }),
+  }}>
   <article class="wrap section blog-article">
-    <nav class="crumb" aria-label="Ruta de navegación"><a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span><a href={publicHref('/blog/')}>Blog</a></nav>
+    <Breadcrumb items={breadcrumbs} />
     <h1>{article.title}</h1>
     <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-    {article.cover?.src && <img class="article-hero" src={publicHref(article.cover.src)} alt={article.cover.alt ?? ''} />}
+    {cover && <img class="article-hero" src={publicHref(cover.src)} alt={cover.alt ?? ''} />}
     <div class="article-body">
-      <PortableText value={article.body} components={{ type: { image: ArticleImage, videoLink: ArticleVideo }, mark: { link: ArticleLink } }} />
+      <PortableText value={body} components={{ type: { image: ArticleImage, videoLink: ArticleVideo }, mark: { link: ArticleLink } }} />
     </div>
     <a class="text-link" href={publicHref('/blog/')}>Volver al blog</a>
   </article>

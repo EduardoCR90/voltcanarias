@@ -2,16 +2,25 @@
 import { publicHref } from '../lib/links';
 import type { ProductImage } from '../data/catalog';
 const { gallery } = Astro.props as { gallery: [ProductImage, ...ProductImage[]] };
+function thumbnail(src: string) {
+  if (!src.startsWith('https://cdn.sanity.io/images/')) return publicHref(src);
+  const url = new URL(src);
+  url.searchParams.set('w', '240');
+  url.searchParams.set('h', '192');
+  url.searchParams.set('fit', 'max');
+  url.searchParams.set('auto', 'format');
+  return url.href;
+}
 ---
 <div class="gallery" data-gallery>
   <figure class="gallery-main">
-    <img src={publicHref(gallery[0].src)} alt={gallery[0].alt} width="648" height="485" fetchpriority="high" />
-    <figcaption class="sr-only" aria-live="polite">{gallery[0].label}</figcaption>
+    <img src={publicHref(gallery[0].src)} alt={gallery[0].alt || gallery[0].label} width="650" height="520" fetchpriority="high" />
+    <figcaption class="sr-only" aria-live="polite">{gallery[0].alt || gallery[0].label}</figcaption>
   </figure>
   {gallery.length > 1 && <div class="gallery-thumbs" role="group" aria-label="Fotos del producto">
     {gallery.map((image, index) => (
-      <button type="button" aria-label={image.label} aria-pressed={index === 0} data-photo={publicHref(image.src)} data-alt={image.alt}>
-        <img src={publicHref(image.src)} alt="" width="90" height="68" />
+      <button type="button" aria-label={image.alt || image.label} aria-pressed={index === 0} data-photo={publicHref(image.src)} data-alt={image.alt || image.label}>
+        <img src={thumbnail(image.src)} alt="" width="90" height="72" decoding="async" />
       </button>
     ))}
   </div>}

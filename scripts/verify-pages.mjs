@@ -22,6 +22,9 @@ if (checkoutLink) {
 }
 const allowed = new Set(checkoutLink ? [checkoutLink] : []);
 const found = new Set();
+const generatedCanonicals = new Set();
+const productPath = (slug) => `/voltcanarias/producto/${slug}/`;
+const productRoutes = new Set(demoCatalogSlugs.map(productPath));
 
 async function audit(folder, relative = '') {
   for (const entry of await readdir(folder, { withFileTypes: true })) {
@@ -51,19 +54,46 @@ async function audit(folder, relative = '') {
     if (entry.name.endsWith('.html')) {
       const $ = load(data);
       assert(/(^|,\s*)noindex(\s*,|$)/i.test($('meta[name=robots]').attr('content') ?? ''), `Falta noindex en ${path}`);
+      const canonical = `https://voltcanarias.com/${path.replace(/index\.html$/, '')}`;
+      assert.equal($('link[rel=canonical]').attr('href'), canonical, path);
+      assert.equal($('meta[property="og:url"]').attr('content'), canonical, path);
+      assert.match($('meta[property="og:image"]').attr('content') ?? '', /^https:\/\//, path);
+      assert.equal($('meta[name="twitter:card"]').attr('content'), 'summary_large_image', path);
+      assert.equal($('h1').length, 1, path);
+      generatedCanonicals.add(canonical);
+      const catalog = $('.footer-catalog');
+      const footerLinks = catalog.find('a');
+      assert.equal(catalog.attr('open'), undefined, path);
+      assert.equal(footerLinks.length, productRoutes.size, path);
+      assert.deepEqual(new Set(footerLinks.map((_, link) => $(link).attr('href')).get()), productRoutes, path);
+      assert(footerLinks.toArray().every((link) => $(link).attr('data-astro-prefetch') === 'false'), path);
+      if (relative) {
+        assert.equal($('.crumb [aria-current=page]').length, 1, path);
+        const graph = JSON.parse($('script[type="application/ld+json"]').text())['@graph'];
+        const breadcrumb = graph.find((entry) => entry['@type'] === 'BreadcrumbList');
+        assert.equal(breadcrumb.itemListElement.at(-1).item, canonical, path);
+        assert(graph.every((entry) => !entry.offers), path);
+      }
     }
   }
 }
 
 await audit(directory);
 assert.deepEqual(found, allowed);
+const sitemap = load(await readFile(join(directory, 'sitemap.xml')), { xml: true });
+assert.deepEqual(new Set(sitemap('loc').map((_, location) => sitemap(location).text()).get()), generatedCanonicals);
+assert.equal(sitemap('loc').length, generatedCanonicals.size);
 
 async function page(path) {
   return load(await readFile(join(directory, path, 'index.html')));
 }
 
 const home = await page('');
-assert.match(home('h1').text(), /Alarmas inteligentes/);
+assert.equal(home('h1').text(), 'Seguridad para vehículos en Canarias');
+assert.equal(home('title').text(), 'Seguridad para vehículos en Canarias | Voltcanarias');
+assert.equal(home('header .nav-contact').attr('href'), home('.hero .button-primary').attr('href'));
+assert.match(home('header .nav-contact').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
+assert.equal((await page('contacto'))('#installation-contact').text(), 'Asesoramiento e instalación');
 assert.equal((await page('blog'))('.article-list article').length, 3);
 const shop = await page('tienda');
 assert.equal(new Set(demoCatalogSlugs).size, 56);
@@ -75,9 +105,10 @@ assert.equal(filterBrands[0], '');
 assert.equal(filterBrands.length, cardBrands.size + 1);
 assert.deepEqual(new Set(filterBrands.slice(1)), cardBrands);
 assert.equal(new Set(brandLabels).size, cardBrands.size);
+assert.equal(cardBrands.size, 12);
+assert.deepEqual(home('.footer-brands > li > strong').map((_, group) => home(group).text()).get(),
+  [...brandLabels].sort(new Intl.Collator('es', { numeric: true }).compare));
 const blackVueHrefs = shop('[data-product][data-brand="blackvue"] a').map((_, a) => shop(a).attr('href')).get();
-const productPath = (slug) => `/voltcanarias/producto/${slug}/`;
-const productRoutes = new Set(demoCatalogSlugs.map(productPath));
 const typesByRoute = new Map(shop('[data-product]').toArray().map((card) =>
   [shop(card).find('a').attr('href'), shop(card).attr('data-type')]));
 assert.deepEqual(new Set(typesByRoute.keys()), productRoutes);
@@ -100,7 +131,9 @@ const installationLabels = {
 assert.deepEqual(new Set(installedPrices.map(({ slug }) => slug)), new Set(demoCatalogSlugs));
 for (const { slug, finalPrice, status } of installedPrices) {
   const product = await page(join('producto', slug));
-  const priceBlock = product('[data-catalog-price]');
+  const priceBlock = product('.product-summary [data-catalog-price]');
+  const cardPrice = shop(`[data-product]:has(a[href="${productPath(slug)}"]) [data-catalog-price]`);
+  assert.equal(normalized(cardPrice.text()), normalized(priceBlock.text()), slug);
   assert.equal(product('.gallery-main img[src^="https://cdn.sanity.io/"]').length, 1, slug);
   const purchase = product('.purchase-block');
   assert.equal(purchase.find('form, button, select').length, 0, slug);

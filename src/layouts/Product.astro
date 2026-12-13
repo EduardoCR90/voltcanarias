@@ -1,6 +1,7 @@
 ---
-import { publicHref } from '../lib/links';
+import { productionUrl, publicHref } from '../lib/links';
 import Base from './Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import ProductGallery from '../components/ProductGallery.astro';
 import CatalogPrice from '../components/CatalogPrice.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -8,20 +9,28 @@ import Purchase from '../components/Purchase.astro';
 import WhatsAppBanner from '../components/WhatsAppBanner.astro';
 import { bundleQuoteMessage } from '../data/catalog-labels.mjs';
 import { productTags } from '../lib/catalog-discovery';
-import { productName, productTypes, type EditorialProduct } from '../data/catalog';
+import { productName, productTypes, productUrl, type EditorialProduct } from '../data/catalog';
 const { editorial, related } = Astro.props as { editorial: EditorialProduct; related: EditorialProduct[] };
 const { specs, description, features } = editorial;
 const name = productName(editorial);
 const tags = productTags(editorial.slug);
 const compatibility = (editorial.compatibleBrands ?? []).filter(Boolean).join(', ');
+const href = productUrl(editorial);
+const type = productTypes[editorial.type];
+const seoName = name.toLowerCase().includes(editorial.brandName.toLowerCase()) ? name : `${editorial.brandName} ${name}`;
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/tienda/' }, { label: name, href },
+];
 ---
-<Base title={name} description={editorial.summary}>
+<Base title={`${seoName} · ${type}`} description={editorial.summary} breadcrumbs={breadcrumbs} image={editorial.gallery[0]}
+  structuredData={{
+    '@type': 'Product', name, description: editorial.summary, url: productionUrl(href),
+    image: editorial.gallery.map(({ src }) => productionUrl(src)),
+    category: type, brand: { '@type': 'Brand', name: editorial.brandName },
+    ...(editorial.sku && { sku: editorial.sku }),
+  }}>
   <div class="wrap product-page">
-    <nav class="crumb product-crumb" aria-label="Ruta de navegación">
-      <a href={publicHref('/')}>Inicio</a><span aria-hidden="true">/</span>
-      <a href={publicHref('/tienda/')}>Tienda</a><span aria-hidden="true">/</span>
-      <span aria-current="page">{name}</span>
-    </nav>
+    <Breadcrumb items={breadcrumbs} />
     <article>
       <div class="product-intro">
         <div class="product-heading">

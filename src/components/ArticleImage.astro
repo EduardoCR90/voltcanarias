@@ -1,9 +1,10 @@
 ---
 import { publicHref, safeHref } from '../lib/links';
+import { reviewedImageAlt } from '../data/reviewed-image-alts';
 const { node } = Astro.props as { node: { src?: string; alt?: string; caption?: string } };
 const src = safeHref(node.src);
 ---
 {src && <figure class="article-photo">
-  <img src={publicHref(src)} alt={node.alt ?? ''} loading="lazy" decoding="async" />
+  <img src={publicHref(src)} alt={node.alt?.trim() || reviewedImageAlt(src) || ''} loading="lazy" decoding="async" />
   {node.caption && <figcaption>{node.caption}</figcaption>}
 </figure>}

@@ -6,6 +6,7 @@ export const site = {
   phone: '+34680257204',
   whatsapp: '34680257204',
   phoneLabel: '680 257 204',
+  adviceMessage: 'Hola, me gustaría recibir asesoramiento sobre seguridad para mi vehículo. ¿Qué opciones serían compatibles?',
   description: 'Voltcanarias es un taller móvil ubicado en Tenerife que ofrece los mejores productos de seguridad inteligente a toda Canarias.',
 };
 

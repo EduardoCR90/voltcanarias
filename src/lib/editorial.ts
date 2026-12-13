@@ -2,8 +2,10 @@ import { createClient } from '@sanity/client';
 import { SANITY_PROJECT_ID, SANITY_READ_TOKEN } from 'astro:env/server';
 import { productTypes, type CatalogPrice, type EditorialProduct, type ProductImage } from '../data/catalog';
 import { transitionBrands } from '../data/brands-transition.mjs';
-import { demoCatalogSlugs, pilotCatalogSlugs } from '../data/demo-catalog.mjs';
+import { demoCatalogSlugs } from '../data/demo-catalog.mjs';
 import { site, services } from '../data/site';
+import { dashcamsService, homeUpdate, installationSteps } from '../data/home-copy';
+import { reviewedImageAlt } from '../data/reviewed-image-alts';
 import installedPrices from '../../docs/precios-instalados-56.json';
 
 type Image = { src: string; alt?: string };
@@ -11,17 +13,16 @@ type BrandSettings = typeof site & { symbol?: Image };
 type Cover = { src: string; alt?: string };
 export type ArticleSummary = { title: string; slug: string; publishedAt: string; cover?: Cover };
 export type Article = ArticleSummary & {
-  body: import('astro-portabletext/types').PortableTextProps['value'];
+  body: Extract<import('astro-portabletext/types').PortableTextProps['value'], unknown[]>;
 };
 
 const fallbackHome = {
-  title: 'Alarmas inteligentes',
-  titleAccent: 'en Canarias.',
-  intro: 'Protege tu vehículo con seguridad inteligente y localización en tiempo real.',
+  ...homeUpdate,
   solutionsIntro: 'Instalamos alarmas, inmovilizadores, GPS y soluciones avanzadas.',
   benefits: ['Instalación en Canarias', 'Asesoramiento y montaje profesional', 'Protección para cualquier vehículo'],
   heroImage: { src: '/media/hero.webp', alt: '' },
-  services,
+  services: [...services, dashcamsService],
+  installationSteps,
   contactTitle: 'Seguridad para vehículos en Tenerife.',
   contactText: '¿Tienes dudas? Llámanos e infórmate sin compromiso. Nuestro equipo técnico te ayuda en todo el proceso.',
   contactImage: { src: '/media/install.webp', alt: 'Detalle de los mandos de climatización de un vehículo' },
@@ -78,9 +79,13 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
   const resolvedBrand = referencedBrand ?? fallbackBrand;
   if (!resolvedBrand || !Object.hasOwn(productTypes, doc.type) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(doc.slug)) return null;
 
-  const gallery = (doc.gallery ?? []).filter((item) => item?.src).map((item, index): ProductImage => ({
-    ...item, alt: item.alt ?? '', label: item.label || `Vista ${index + 1}`,
-  }));
+  const gallery = (doc.gallery ?? []).filter((item) => item?.src).map((item, index): ProductImage => {
+    const label = item.label || `Vista ${index + 1}`;
+    const editorialAlt = item.alt?.trim();
+    const genericAlt = `${doc.title} · ${label}`;
+    const alt = editorialAlt && editorialAlt !== genericAlt ? editorialAlt : reviewedImageAlt(item.src) ?? genericAlt;
+    return { ...item, alt, label };
+  });
   const [first, ...other] = gallery;
   if (!first) return null;
   const audited = pricesBySlug.get(doc.slug);
@@ -99,29 +104,52 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
 
 export async function getBrand(): Promise<BrandSettings> {
   const settings = await query<Partial<BrandSettings>>(`*[_id == "volt-brand"][0]{
-    "name": title, location, description, email, phone, phoneLabel, symbol{${image}}
+    "name": title, location, description, email, phone, phoneLabel, adviceMessage, symbol{${image}}
   }`);
   if (!settings && process.env.SANITY_REQUIRE_EDITORIAL === '1') throw new Error('No se pudo leer la marca publicada.');
-  return settings ? Object.assign({}, site, Object.fromEntries(Object.entries(settings).filter(([, value]) => value != null))) : site;
+  if (!settings) return site;
+  return {
+    ...site,
+    ...Object.fromEntries(Object.entries(settings).filter(([, value]) => value != null)),
+    adviceMessage: settings.adviceMessage?.trim() || site.adviceMessage,
+  };
 }
 
 export async function getHome() {
   const document = await query<Omit<typeof fallbackHome, 'featuredProduct'> & { featuredProduct?: RawProduct }>(`*[_id == "volt-home"][0]{
     title, titleAccent, intro, solutionsIntro, benefits, heroImage{${image}},
-    services, contactTitle, contactText, contactImage{${image}},
+    services, installationSteps, contactTitle, contactText, contactImage{${image}},
     "featuredProduct": featuredProduct->{${productFields}}
   }`);
   if (!document && process.env.SANITY_REQUIRE_EDITORIAL === '1') throw new Error('No se pudo leer la portada publicada.');
   if (!document) return fallbackHome;
-  return {
+  const home = {
     ...fallbackHome,
     ...Object.fromEntries(Object.entries(document).filter(([, value]) => value != null)),
     featuredProduct: document.featuredProduct ? normalizeProduct(document.featuredProduct) : null,
   };
+  if (home.title === 'Alarmas inteligentes' && home.titleAccent === 'en Canarias.') {
+    home.title = homeUpdate.title;
+    home.titleAccent = homeUpdate.titleAccent;
+  }
+  if (home.intro === 'Protege tu vehículo con seguridad inteligente y localización en tiempo real.') home.intro = homeUpdate.intro;
+  home.contactText = home.contactText.replace('compromiso.Nuestro', 'compromiso. Nuestro');
+  if (!home.services.some(({ title }) => title.toLowerCase() === 'dashcams')) {
+    home.services = [...home.services, dashcamsService];
+  }
+  home.installationSteps = home.installationSteps.filter((step) => step.trim());
+  if (!home.installationSteps.length) home.installationSteps = installationSteps;
+  return home;
 }
 
-export async function getCatalog() {
-  const slugs = process.env.PAGES_PREVIEW === '1' ? demoCatalogSlugs : pilotCatalogSlugs;
+let catalogPromise: ReturnType<typeof loadCatalog> | undefined;
+
+export function getCatalog() {
+  return import.meta.env.DEV ? loadCatalog() : (catalogPromise ??= loadCatalog());
+}
+
+async function loadCatalog() {
+  const slugs = demoCatalogSlugs;
   const requireBrandRef = process.env.SANITY_REQUIRE_CATALOG_BRAND_REF === '1';
   const documents = await query<RawProduct[]>(`*[${eligible} && slug.current in $slugs]{${productFields}}`, { slugs });
   const catalog = documents?.map((document) => normalizeProduct(document, requireBrandRef)).filter((product) => product !== null);
