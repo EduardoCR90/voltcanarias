@@ -3,23 +3,24 @@ export const productTypes = {
   antirrobo: 'Antirrobo',
   alarmas: 'Alarmas',
   accesorios: 'Accesorios',
+  genevo: 'Sistemas Genevo',
 } as const;
 
 export type ProductImage = { src: string; alt: string; label: string };
 export type ProductSpec = { label: string; value: string };
-export type CatalogPrice = {
-  kind: 'fixed' | 'from' | 'estimate';
-  amountMinor: number;
+type PriceSource = {
   sourceUrl: string;
   verifiedOn: string;
   installationIncluded?: boolean;
+  installation?: 'included' | 'included-with-setup' | 'not-included';
+};
+export type CatalogPrice = PriceSource & ({
+  kind: 'fixed' | 'from' | 'estimate';
+  amountMinor: number;
 } | {
   kind: 'variants';
   variants: { label: string; amountMinor: number }[];
-  sourceUrl: string;
-  verifiedOn: string;
-  installationIncluded?: boolean;
-};
+});
 
 // Sanity owns the editorial record, including just one external lookup key, the SKU.
 export interface StripePurchaseSettings {
@@ -34,6 +35,7 @@ export interface EditorialProduct {
   title: string;
   brand: string;
   brandName: string;
+  compatibleBrands?: string[];
   price?: CatalogPrice;
   type: keyof typeof productTypes;
   summary: string;

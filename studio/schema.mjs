@@ -89,7 +89,7 @@ export const documents = [
         of: [{ type: 'reference', ...catalogBrandTarget }],
         validation: (rule) => rule.unique(),
       }),
-      field('productType', 'string', 'Tipo', { options: { list: [{ title: 'Dashcams', value: 'dashcams' }, { title: 'Alarmas', value: 'alarmas' }, { title: 'Antirrobo', value: 'antirrobo' }, { title: 'Accesorios', value: 'accesorios' }] } }),
+      field('productType', 'string', 'Tipo', { options: { list: [{ title: 'Dashcams', value: 'dashcams' }, { title: 'Alarmas', value: 'alarmas' }, { title: 'Antirrobo', value: 'antirrobo' }, { title: 'Accesorios', value: 'accesorios' }, { title: 'Sistemas Genevo', value: 'genevo' }] } }),
       field('summary', 'text', 'Resumen'),
       field('gallery', 'array', 'Fotos', { of: [{ type: 'image', fields: [alt, label] }] }),
       strings('description', 'Descripción'), strings('features', 'Características'),

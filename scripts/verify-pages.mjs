@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { load } from 'cheerio';
 import { blackVueBatchSlugs, brandReviewSlugs, catalogReviewByType, catalogReviewSlugs, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
 import { pagesPilotLinks } from '../src/data/pages-stripe-pilot.mjs';
+import { bundleQuoteMessage, verifiedComplements } from '../src/data/catalog-labels.mjs';
+import approvedBatch from '../docs/lote-56-editorial.json' with { type: 'json' };
 
 const directory = 'dist-pages';
 const token = process.env.SANITY_READ_TOKEN?.trim();
@@ -57,6 +59,7 @@ const home = await page('');
 assert.match(home('h1').text(), /Alarmas inteligentes/);
 assert.equal((await page('blog'))('.article-list article').length, 3);
 const shop = await page('tienda');
+assert.equal(new Set(demoCatalogSlugs).size, 56);
 assert.equal(shop('[data-product]').length, demoCatalogSlugs.length);
 const cardBrands = new Set(shop('[data-product]').map((_, card) => shop(card).attr('data-brand')).get());
 const filterBrands = shop('[data-filter="marca"] button').map((_, button) => shop(button).attr('data-value')).get();
@@ -67,6 +70,11 @@ assert.deepEqual(new Set(filterBrands.slice(1)), cardBrands);
 assert.equal(new Set(brandLabels).size, cardBrands.size);
 const blackVueHrefs = shop('[data-product][data-brand="blackvue"] a').map((_, a) => shop(a).attr('href')).get();
 const productPath = (slug) => `/voltcanarias/producto/${slug}/`;
+const productRoutes = new Set(demoCatalogSlugs.map(productPath));
+const typesByRoute = new Map(shop('[data-product]').toArray().map((card) =>
+  [shop(card).find('a').attr('href'), shop(card).attr('data-type')]));
+assert.deepEqual(new Set(typesByRoute.keys()), productRoutes);
+for (const slug of approvedBatch.excludedSlugs) assert(!productRoutes.has(productPath(slug)));
 assert.deepEqual(blackVueHrefs, demoCatalogSlugs.filter((slug) => slug.startsWith('blackvue-')).map(productPath));
 for (const [type, slugs] of Object.entries(catalogReviewByType)) {
   for (const slug of slugs) {
@@ -75,7 +83,7 @@ for (const [type, slugs] of Object.entries(catalogReviewByType)) {
     assert.equal(shop(`[data-filter="marca"] button[data-value="${card.attr('data-brand')}"]`).length, 1);
   }
 }
-for (const slug of [...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs]) {
+for (const slug of [...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs, ...approvedBatch.products.map(({ slug }) => slug)]) {
   const product = await page(join('producto', slug));
   assert.equal(product('.purchase-block a').length, 1);
   assert.match(product('.purchase-block a').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
@@ -83,6 +91,43 @@ for (const slug of [...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReview
   assert.equal(product('.purchase-block form, .purchase-block button, .purchase-block select, .purchase-test-notice').length, 0);
   assert.equal(product('.gallery-main img[src^="https://cdn.sanity.io/"]').length, 1);
   assert(!/(?:€|\bEUR\b)/i.test(product('.purchase-block').text()), `Importe en el bloque de compra de ${slug}`);
+}
+const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+const normalized = (text) => text.replace(/\s+/gu, ' ').trim();
+const installationLabels = {
+  included: 'Instalación incluida',
+  'included-with-setup': 'Instalación y configuración incluidas',
+  'not-included': 'Instalación no incluida',
+};
+for (const { slug, price, content } of approvedBatch.products) {
+  const product = await page(join('producto', slug));
+  const priceBlock = product('[data-catalog-price]');
+  assert.equal(priceBlock.attr('data-catalog-price'), price.kind, slug);
+  assert(normalized(priceBlock.find('strong').text()).endsWith(normalized(eur.format(price.amountMinor / 100))), slug);
+  assert.equal(priceBlock.find('[data-installation]').text().trim(), installationLabels[price.installation] ?? '', slug);
+  assert.equal(typesByRoute.get(productPath(slug)), content.productType, slug);
+  assert(product('.product-summary .catalog-tags li').length > 0, slug);
+}
+assert.equal((await page('producto/scs-bio-v3'))('[data-brand-compatibility]').text().trim(), 'Compatible con StarLine');
+
+for (const slug of demoCatalogSlugs) {
+  const product = await page(join('producto', slug));
+  const route = productPath(slug);
+  const related = product('.product-related a').map((_, a) => product(a).attr('href')).get();
+  assert(related.length > 0 && related.length <= 3, slug);
+  assert.equal(new Set(related).size, related.length, slug);
+  const complements = new Set(verifiedComplements.flatMap(({ accessory, products }) =>
+    accessory === slug ? products : products.includes(slug) ? [accessory] : []).map(productPath));
+  assert.deepEqual(new Set(related.slice(0, complements.size)), complements, slug);
+  for (const link of related) {
+    assert(productRoutes.has(link) && link !== route, slug);
+    assert(complements.has(link) || typesByRoute.get(link) === typesByRoute.get(route), slug);
+  }
+  const quote = product('.product-bundle a');
+  assert.equal(quote.text().trim(), 'Pedir presupuesto por WhatsApp', slug);
+  const href = new URL(quote.attr('href'));
+  assert.equal(href.origin + href.pathname, 'https://wa.me/34680257204', slug);
+  assert.equal(href.searchParams.get('text'), bundleQuoteMessage.replace('{producto}', () => product('h1').text()), slug);
 }
 
 for (const slug of ['blackvue-dr770x-1ch', 'starline-ms-06-bt']) {

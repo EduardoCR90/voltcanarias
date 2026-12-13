@@ -2,12 +2,16 @@
 import Product from '../../layouts/Product.astro';
 import type { EditorialProduct } from '../../data/catalog';
 import { getCatalog } from '../../lib/editorial';
+import { relatedProducts } from '../../lib/catalog-discovery';
 
 export async function getStaticPaths() {
   const products = await getCatalog();
-  return products.map((editorial) => ({ params: { slug: editorial.slug }, props: { editorial } }));
+  return products.map((editorial) => ({
+    params: { slug: editorial.slug },
+    props: { editorial, related: relatedProducts(editorial, products) },
+  }));
 }
 
-const { editorial } = Astro.props as { editorial: EditorialProduct };
+const { editorial, related } = Astro.props as { editorial: EditorialProduct; related: EditorialProduct[] };
 ---
-<Product editorial={editorial} />
+<Product editorial={editorial} related={related} />

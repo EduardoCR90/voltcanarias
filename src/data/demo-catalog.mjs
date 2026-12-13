@@ -1,3 +1,5 @@
+import approvedBatch from '../../docs/lote-56-editorial.json' with { type: 'json' };
+
 export const blackVueBatchSlugs = [
   'blackvue-dr770x-2ch',
   'blackvue-dr770x-box-3ch',
@@ -47,4 +49,5 @@ export const brandReviewSlugs = [
   'neoline-fuse-cord-wow',
 ];
 
-export const demoCatalogSlugs = [...pilotCatalogSlugs, ...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs];
+export const finalBatchSlugs = approvedBatch.products.map(({ slug }) => slug);
+export const demoCatalogSlugs = [...pilotCatalogSlugs, ...blackVueBatchSlugs, ...catalogReviewSlugs, ...brandReviewSlugs, ...finalBatchSlugs];

@@ -3,6 +3,10 @@ import type { CatalogPrice } from '../data/catalog';
 const { price } = Astro.props as { price: CatalogPrice };
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const format = (amount: number) => eur.format(amount / 100);
+const installationText = price.installation === 'included-with-setup' ? 'Instalación y configuración incluidas'
+  : price.installation === 'included' ? 'Instalación incluida'
+  : price.installation === 'not-included' ? 'Instalación no incluida'
+  : price.installationIncluded ? `Instalación incluida${price.kind === 'estimate' ? ' en la estimación' : ''}` : undefined;
 ---
 <div class="catalog-price" data-catalog-price={price.kind} aria-label="Precio de catálogo">
   {price.kind === 'variants' ? (
@@ -10,7 +14,7 @@ const format = (amount: number) => eur.format(amount / 100);
   ) : (
     <p><strong>{price.kind === 'from' ? 'Desde ' : price.kind === 'estimate' ? 'Precio orientativo ' : ''}{format(price.amountMinor)}</strong></p>
   )}
-  {price.installationIncluded && <p>Instalación incluida{price.kind === 'estimate' ? ' en la estimación' : ''}</p>}
+  {installationText && <p data-installation>{installationText}</p>}
 </div>
 <style>
   .catalog-price { margin-block: 1.25rem; }

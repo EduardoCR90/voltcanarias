@@ -3,11 +3,17 @@ import { publicHref } from '../lib/links';
 import Base from './Base.astro';
 import ProductGallery from '../components/ProductGallery.astro';
 import CatalogPrice from '../components/CatalogPrice.astro';
+import ProductCard from '../components/ProductCard.astro';
 import Purchase from '../components/Purchase.astro';
+import WhatsAppBanner from '../components/WhatsAppBanner.astro';
+import { bundleQuoteMessage } from '../data/catalog-labels.mjs';
+import { productTags } from '../lib/catalog-discovery';
 import { productName, productTypes, type EditorialProduct } from '../data/catalog';
-const { editorial } = Astro.props as { editorial: EditorialProduct };
+const { editorial, related } = Astro.props as { editorial: EditorialProduct; related: EditorialProduct[] };
 const { specs, description, features } = editorial;
 const name = productName(editorial);
+const tags = productTags(editorial.slug);
+const compatibility = (editorial.compatibleBrands ?? []).filter(Boolean).join(', ');
 ---
 <Base title={name} description={editorial.summary}>
   <div class="wrap product-page">
@@ -25,6 +31,10 @@ const name = productName(editorial);
         <ProductGallery gallery={editorial.gallery} />
         <div class="product-summary">
           <p>{editorial.summary}</p>
+          {tags.length > 0 && <ul class="catalog-tags" aria-label="Etiquetas del producto">
+            {tags.map((tag) => <li>{tag}</li>)}
+          </ul>}
+          {compatibility && <p data-brand-compatibility>Compatible con {compatibility}</p>}
           {specs.length > 0 && <ul class="product-highlights" aria-label="Características principales">
             {specs.slice(0, 3).map((spec) => <li>{spec.value}</li>)}
           </ul>}
@@ -47,6 +57,26 @@ const name = productName(editorial);
         </section>}
       </div>}
     </article>
+    {related.length > 0 && <section class="product-related" aria-labelledby="related-products">
+      <h2 id="related-products">Productos relacionados</h2>
+      <div class="products">
+        {related.map((product) => <ProductCard editorial={product} />)}
+      </div>
+    </section>}
+    <section class="product-bundle" aria-label="Presupuesto para varios productos">
+      <WhatsAppBanner
+        title="¿Quieres combinar varios productos?"
+        description="Añade los otros productos que te interesan y cuéntanos qué necesitas."
+        message={bundleQuoteMessage.replace('{producto}', () => name)}
+        label="Pedir presupuesto por WhatsApp"
+      />
+    </section>
     <p class="back-shop"><a href={publicHref('/tienda/')} class="text-link">Volver a la tienda</a></p>
   </div>
 </Base>
+<style>
+  .product-related, .product-bundle { margin-block-start: 2rem; }
+  @media (min-width: 62rem) {
+    .product-related .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

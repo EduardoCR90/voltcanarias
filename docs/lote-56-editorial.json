@@ -1,0 +1,1676 @@
+{
+  "projectId": "mkqe6ycf",
+  "dataset": "production",
+  "excludedSlugs": [
+    "atlantis-moto-go",
+    "atlantis-moto-sensorcaida",
+    "alai-secure-tarjeta-sim"
+  ],
+  "newBrands": [
+    {
+      "_id": "volt-catalog-brand-genevo",
+      "_type": "catalogBrand",
+      "name": "Genevo",
+      "slug": {
+        "_type": "slug",
+        "current": "genevo"
+      }
+    },
+    {
+      "_id": "volt-catalog-brand-scs",
+      "_type": "catalogBrand",
+      "name": "SCS",
+      "slug": {
+        "_type": "slug",
+        "current": "scs"
+      }
+    },
+    {
+      "_id": "volt-catalog-brand-thinkware",
+      "_type": "catalogBrand",
+      "name": "Thinkware",
+      "slug": {
+        "_type": "slug",
+        "current": "thinkware"
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "genevo-max",
+      "sku": "gn001",
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-max/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 56000,
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-max/",
+        "verifiedOn": "2026-12-13"
+      },
+      "visiblePrice": "560,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Genevo",
+          "link": "https://voltcanarias.com/categoria-producto/genevo/"
+        },
+        {
+          "name": "Radares",
+          "link": "https://voltcanarias.com/categoria-producto/radares/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-genevo-max",
+        "_type": "productEditorial",
+        "title": "GENEVO MAX",
+        "slug": {
+          "_type": "slug",
+          "current": "genevo-max"
+        },
+        "sku": "gn001",
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-max/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-genevo"
+        },
+        "productType": "genevo",
+        "purchaseMode": "quote",
+        "summary": "GENEVO MAX cuenta con la antena detectora de radar 360° más grande entre nuestros detectores de radar portátiles, un sensor láser completamente rediseñado con tecnología militar de mira reflectora y una nueva antena GPS con base de datos de toda Europa. No habrá nada que pueda sorprenderte en tu camino.",
+        "description": [
+          "La gran cantidad de radares que es capaz de detectar unido a su excelente rendimiento garantiza poder viajar por Europa tranquilo y sin estrés. Y junto al software mejorado y el exclusivo filtrado anti falsas alarmas, GENEVO MAX no le molestará innecesariamente, sólo alertará cuando haya una amenaza real. Además, gracias al control por gestos, ni siquiera tiene que apartar la vista de la carretera.",
+          "El tan esperado GENEVO MAX ya está aquí. Gracias a su antena digital complemente rediseñada e innovadora, su potente procesador y un moderno diseño se ha convertido en el líder absoluto de los detectores de radar portátiles. No hay nada mejor en el mercado.",
+          "Gracias a su pequeño tamaño y a su total indetectabilidad contra los sistemas DDR de la Policía, no atraerá miradas indiscretas pasando totalmente desapercibido. Además, dispone de un botón que elimina por completo el firmware de detección y funcionando solamente como avisador GPS. Además, GENEVO MAX no interfiere con ningún sistema policial de ningún país.",
+          "Las actualizaciones mensuales gratuitas añaden al detector nuevas ubicaciones GPS de radares fijos, de semáforo y de tramo de toda Europa y amplían sus capacidades para detectar nuevos radares que se hayan homologado. El departamento de I+D de GENEVO publica nuevas actualizaciones y mejoras que desarrolla con la ayuda de Inteligencia Artifical que procesa y evalúa datos recibidos diariamente desde los partners y testers de todo el mundo.",
+          "El acabado elegante y moderno encaja perfectamente en interior de cualquier vehículo. Además, cada parte del detector ha sido diseñada y estudiada cuidadosamente. Soporte magnético de alta resistencia, display OLED a color con brillo automático, sensor de movimiento, sensor de ruido, salida de auriculares…",
+          "Categorías en la tienda de origen: Genevo, Radares."
+        ],
+        "features": [
+          "MUY FÁCIL DE USAR No está familiarizado con la tecnología? No se preocupe, GENEVO MAX es muy sencillo de usar sin necesidad de vincularlo a su smartphone u otras incomodidades «modernas», sólo tiene que conectarlo y a funcionar!",
+          "ACTUALIZACIONES GRATUITAS Las actualizaciones de firmware y de la base de datos GPS son gratuitas de por vida. Muy sencillo de actualizar. Todo actualizado en menos de 1 minuto. Ahora también actualizable desde MacOS además de Windows SO.",
+          "DISPLAY OLED El nuevo display ofrece el doble de información que antes. Gran visibilidad desde todos los ángulos.",
+          "CONTROL POR GESTOS Sensor de movimiento para una operación sin contacto. para silenciar una alerta ya no será necesario buscar el botón derecho, ahora solamente pase la mano por delante del antiradar.",
+          "SENSOR DE LUZ Sensor de luz inteligente para un ajuste automático del brillo. El display ajustará el brillo automáticamente en función de la cantidad de luz presente en el habitáculo.",
+          "SENSOR DE RUIDO Sensor de ruido en el habitáculo. El detector de radar ajustará automáticamente el volumen de los avisos en función del nivel de ruido presente en el interior del vehículo.",
+          "SENSOR LÁSER El sensor láser se ha rediseñado por completo y su sensibilidad se ha multiplicado. Una tecnología láser similar se usa en miras reflectoras militares.",
+          "100% INDETECTABLE Completamente indetactable frente a DDR’s (Detectores de Detectores de radar) de la Policía.",
+          "GPS ULTRARÁPIDO Moderno módulo GPS de 5ª generación con tecnologías AlwaysLocate ™ y EASY ™. El uso de satélites GPS, GLONASS, Galileo y QZSS nos brinda una mayor precisión, arranque ultrarápido y mejor recepción en áreas remotas.",
+          "MÍNIMAS FALSAS ALARMAS Sistema de filtrado anti falsas alarmas completamente rediseñado siendo actualmente el mejor entre la competencia.",
+          "CONECTIVIDAD Equipado con conexión USB-C para actualizaciones y salida de audio de 3.5mm para auriculares o un emisor bluetooth (ideal para moto)."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "f145b7cfc7688818",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevomax.png",
+          "alt": "GENEVO MAX · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "genevo-one-m",
+      "sku": "gn002",
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-one-m/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 49000,
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-one-m/",
+        "verifiedOn": "2026-12-13"
+      },
+      "visiblePrice": "490,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Genevo",
+          "link": "https://voltcanarias.com/categoria-producto/genevo/"
+        },
+        {
+          "name": "Radares",
+          "link": "https://voltcanarias.com/categoria-producto/radares/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-genevo-one-m",
+        "_type": "productEditorial",
+        "title": "GENEVO ONE M",
+        "slug": {
+          "_type": "slug",
+          "current": "genevo-one-m"
+        },
+        "sku": "gn002",
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-one-m/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-genevo"
+        },
+        "productType": "genevo",
+        "purchaseMode": "quote",
+        "summary": "GENEVO ONE M – El primer detector portátil de la familia GENEVO que es capaz de detectar el hasta ahora indetectable MultaRadarCD/CT y GATSO usado en muchos países europeos (entre ellos España).",
+        "description": [
+          "Los hábitos policiales y la tecnología de medición de velocidad por radar varía de un país a otro. Por este motivo, se ha desarrollado un detector de radar Europeo – GENEVO ONE M que es capaz de detectar los radares usados a lo largo de toda Europa.",
+          "Una flota de vehículos de prueba con detectores de radar GENEVO viajan a lo largo de toda Europa recopilando datos y tipos de radar. Esto le permite confiar en GENEVO ONE M para detectar incluso los nuevos radares GATSO o Multaradar además de los radares de tecnología clásica.",
+          "Cuando tenemos un detector de radar de gran sensibilidad, hay que lidiar con las posibles falsas alarmas. Los filtros de frecuencia y el anális por software de la señal entrante garantizan que el GENEVO ONE M detectará con precisión cualquier radar de velocidad sin molestarle con falsas alarmas.",
+          "GENEVO ONE M no interfiere con ningún sistema policial de ningún país. Gracias a su pequeño tamaño y a su total indetectabilidad contra los sistemas DDR de la Policía, no atraerá miradas indiscretas pasando totalmente desapercibido. Además, dispone de un botón que elimina por completo el firmware de detección funcionando solamente como avisador GPS.",
+          "Radares fijos, radares de semáforo, radares de tramo… todos almacenados dentro del GENEVO ONE M en una base de datos que incluye 28 países europeos. Cuando se acerque a cualquier de ellos recibirá un aviso por voz y tendrá toda la información en su elegante display OLED rojo. Además, las actualizaciones (base de datos y firmware) son gratuitas de por vida.",
+          "Categorías en la tienda de origen: Genevo, Radares."
+        ],
+        "features": [
+          "MUY FÁCIL DE USAR No está familiarizado con la tecnología? No se preocupe, GENEVO ONE M es muy sencillo de usar sin necesidad de vincularlo a su smartphone u otras incomodidades «modernas», sólo tiene que conectarlo y a funcionar!",
+          "ACTUALIZACIONES GRATUITAS Las actualizaciones de firmware y de la base de datos GPS son gratuitas de por vida. Muy sencillo de actualizar. Todo listo y actualizado en menos de 1 minuto.",
+          "DETECCIONES FIABLES 360º Gran sensibilidad frente a radares en banda KA, MultaRadar (CD y CT) y los modernos GATSO usados en gran parte de los países europeos.",
+          "EL ANTIRADAR MÁS PEQUEÑO DEL MERCADO Genevo ONE M es el detector de radar más pequeño del mercado capaz de detectar radares MultaRadar CD y CT y GATSO RT3 y RT4. Su tamaño compacto permite colocarlo de manera que no llame la atención ni atraiga miradas indiscretas.",
+          "LISTO PARA TODOS SU PAÍS No necesita cambiar ningún ajuste ni configuración, el detector se envía configurado para operar en España, Andorra y Portugal.",
+          "FILTRADO ANTI-FALSAS GENEVO Equipado con el algoritmo Anti-Falsas Genevo que suprime las falsas alarmas que provocan los sistemas anticolisión de los vehículos modernos, GENEVO ONE M sólo alerta de amenazas reales.",
+          "100% INDETECTABLE Completamente indectatable frente a DDR’s (Detectores de Detectores de radar) de la Policía.",
+          "GPS ULTRARÁPIDO Moderno módulo GPS de 5ª generación con tecnologías AlwaysLocate ™ y EASY ™. El uso de satélites GPS, GLONASS, Galileo y QZSS nos brinda una mayor precisión, arranque ultrarápido y mejor recepción en áreas remotas.",
+          "BASE DE DATOS GPS DE GRAN PRECISIÓN La base de datos GPS de radares es actualizada mensualmente en respuesta a los continuos cambios en las ubicaciones de radares fijos, radares de semáforo y radares de tramo. Incluye toda Europa.",
+          "¿QUÉ INCLUYE EL PAQUETE? – Detector de radar GENEVO ONE M – Soporte de ventosas Horizontal – Cable de alimentación a mechero con interruptor – Cable USB para actualizaciones – Actualizaciones gratuitas de por vida (GPS y firmware)"
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "04493ecc406a4042",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevo-one-m.png",
+          "alt": "GENEVO ONE M · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "genevo-pro",
+      "sku": "gn003",
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 129900,
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
+        "verifiedOn": "2026-12-13",
+        "installation": "not-included"
+      },
+      "visiblePrice": "1.299,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Genevo",
+          "link": "https://voltcanarias.com/categoria-producto/genevo/"
+        },
+        {
+          "name": "Radares",
+          "link": "https://voltcanarias.com/categoria-producto/radares/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-genevo-pro",
+        "_type": "productEditorial",
+        "title": "GENEVO PRO",
+        "slug": {
+          "_type": "slug",
+          "current": "genevo-pro"
+        },
+        "sku": "gn003",
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-pro/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-genevo"
+        },
+        "productType": "genevo",
+        "purchaseMode": "quote",
+        "summary": "Genevo PRO, detector de radar de instalación con excelente distancia de detección del radar MultaradarCD.",
+        "description": [
+          "Genevo PRO es el detector más completo del mercado (opción de llevar 2 antenas: Genevo PRO DUO). Con su display extraíble y su antena Genevo HDM+ de última generación se ha convertido rápidamente en el mejor detector de instalación del mercado. Excelentes distancias de detección y un avisador GPS muy preciso.",
+          "Durante su desarrollo se ha puesto especial énfasis en conseguir el mejor rendimiento de antena y GPS, fácil de usar y con una instalación rápida y sencilla. Está compuesto por una unidad de control, antena detectora, antena GPS, altavoz autoamplificado y display extraíble.",
+          "Nuestra base de datos GPS no tiene rival en el mercado. Está gestionada por nosotros y por nuestros distribuidores (que son los que mejor conocen su zona). Incluye radares fijos, radares de semáforo (fotorrojo), radares de tramo y posibles radares camuflados.",
+          "Categorías en la tienda de origen: Genevo, Radares."
+        ],
+        "features": [
+          "Precio sin rival",
+          "Detección radares MultaradarCD, MultaradarCT y Gatso.",
+          "Lente fresnel piramidal que amplifica y canaliza la recepción de microondas procedentes de los radares (fijos y camuflados) en los arcenes y cunetas (mayores distancias de detección).",
+          "Display extraíble.",
+          "Actualización y configuración desde una memoria USB.",
+          "Los menús más fáciles de usar del mercado.",
+          "Antena detectora ultra sensible.",
+          "Excelente filtrado de las falsas alarmas.",
+          "La base de datos más precisa de toda Europa.",
+          "Indetectable.",
+          "Adaptado para Europa.",
+          "Instalación muy sencilla."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "45265c7e300e6792",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/2_PRO_DISPLAY.jpg",
+          "alt": "genevo pro",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "genevo-pro-2",
+      "sku": "gn004",
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 149900,
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
+        "verifiedOn": "2026-12-13",
+        "installation": "not-included"
+      },
+      "visiblePrice": "1.499,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Genevo",
+          "link": "https://voltcanarias.com/categoria-producto/genevo/"
+        },
+        {
+          "name": "Radares",
+          "link": "https://voltcanarias.com/categoria-producto/radares/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-genevo-pro-2",
+        "_type": "productEditorial",
+        "title": "GENEVO PRO 2",
+        "slug": {
+          "_type": "slug",
+          "current": "genevo-pro-2"
+        },
+        "sku": "gn004",
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-genevo"
+        },
+        "productType": "genevo",
+        "purchaseMode": "quote",
+        "summary": "Nuestro detector de radar de instalación más vendido. Ahora con display OLED a color y antena rediseñada. Máximo rendimiento, tecnología puntera.",
+        "description": [
+          "GENEVO PRO II es un detector de radar de instalación con una antena mejorada y avisador GPS integrado con base de datos GPS de toda Europa. Máxima tecnología al alcance de la mano. El detector de radar para los conductores más exigentes.",
+          "Antena detectora de radar con nuestro nuevo algoritmo ultra potente que consigue distancias de detección increíbles. Incluye filtrado anti falsas alarmas sin rival y control por gestos, sensor de brillo y sensor de ruido ambiente para maximizar el confort. Además, las actualizaciones gratuitas le permitirán tener un equipo siempre al día frente a nuevos modelos de radar",
+          "Diferentes opciones y accesorios y un display magnético extraíble con tecnología OLED a color permiten adaptar su Genevo PRO II a su necesidades y gustos. Tiene a su disposición diferentes ejemplos de instalación del equipo en diferentes vehículos en nuestra galería de instalaciones.",
+          "GENEVO PRO II no interfiere con los sistemas de la Policía. Gracias a su total indetectabilidad contra los sistemas DDR de la Policía y a su display magnético extraible, no atraerá miradas indiscretas pasando totalmente desapercibido.",
+          "Respetamos el diseño interior de su vehículo. Con un diseño moderno y elegante, Genevo PRO II quedará perfectamente integrado en su vehículo. Si busca un detector de radar de instalación de gran alcance y de tecnología puntera, el PRO II es la solución perfecta para usted.",
+          "Categorías en la tienda de origen: Genevo, Radares."
+        ],
+        "features": [
+          "CONTROL POR GESTOS Sensor de movimiento para una operación sin contacto. para silenciar una alerta ya no será necesario buscar el botón derecho, ahora sólamente pase la mano por delante del antiradar.",
+          "SENSOR DE LUZ Sensor de luz inteligente para un ajuste automático del brillo. El display ajustará el brillo automáticamente en función de la cantidad de luz presente en el habitáculo.",
+          "SENSOR DE RUIDO Sensor de ruido en el habitáculo. El detector de radar ajustará automáticamente el volumen de los avisos en función del nivel de ruido presente en el interior del vehículo.",
+          "DISPLAY OLED El nuevo display ofrece el doble de información que antes. Gran visibilidad desde todos los ángulos.",
+          "CONFIGURACIÓN RÁPIDA Y SENCILLA El detector puede configurarse de manera rápida y sencilla desde el ordenador (automático).",
+          "100% INDETECTABLE Completamente indetactable frente a DDR’s (Detectores de Detectores de radar) de la Policía.",
+          "MÍNIMAS FALSAS ALARMAS Sistema de filtrado anti falsas alarmas completamente rediseñado siendo actualmente el mejor entre la competencia.",
+          "ACTUALIZACIONES GRATUITAS Las actualizaciones de firmware y de la base de datos GPS son gratuitas de por vida. Muy sencillo de actualizar. Todo actualizado en menos de 1 minuto. Ahora también actualizable desde MacOS además de Windows SO.",
+          "BASE DE DATOS GPS DE GRAN PRECISIÓN La base de datos GPS de radares es actualizada mensualmente en respuesta a los continuos cambios en las ubicaciones de radares fijos, radares de semáforo y radares de tramo. Incluye toda Europa."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "7010b792c079fe6a",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevo-pro-II.png",
+          "alt": "GENEVO PRO 2 · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "genevo-pro-2-duo",
+      "sku": "gn005",
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 199900,
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
+        "verifiedOn": "2026-12-13",
+        "installation": "not-included"
+      },
+      "visiblePrice": "1.999,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Genevo",
+          "link": "https://voltcanarias.com/categoria-producto/genevo/"
+        },
+        {
+          "name": "Radares",
+          "link": "https://voltcanarias.com/categoria-producto/radares/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-genevo-pro-2-duo",
+        "_type": "productEditorial",
+        "title": "GENEVO PRO 2 DUO",
+        "slug": {
+          "_type": "slug",
+          "current": "genevo-pro-2-duo"
+        },
+        "sku": "gn005",
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-pro-2-duo/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-genevo"
+        },
+        "productType": "genevo",
+        "purchaseMode": "quote",
+        "summary": "Nuestro detector de radar de instalación de mayor rendimiento. Ahora con display OLED a color y doble antena rediseñada. Rendimiento extremo, tecnología puntera.",
+        "description": [
+          "GENEVO PRO II DUO es un detector de radar de instalación con doble antena mejorada y avisador GPS integrado con base de datos GPS de toda Europa. Máxima tecnología al alcance de la mano. El detector de radar para los conductores más exigentes.",
+          "Antena detectora de radar con nuestro nuevo algoritmo ultra potente que consigue distancias de detección increíbles. Incluye filtrado anti falsas alarmas sin rival y control por gestos, sensor de brillo y sensor de ruido ambiente para maximizar el confort. Además, las actualizaciones gratuitas le permitirán tener un equipo siempre al día frente a nuevos modelos de radar.",
+          "Dos antenas detectoras conectadas al Genevo PRO 2 DUO nos proporcionarán el mayor rendimiento y las mejores distancias de detección del mercado. Con las frecuencias de detección seleccionables en cada antena, la versatilidad que nos ofrece el Genevo PRO 2 DUO no tiene rival. Colocando una antena vertical para los radares en banda KA de cabina, trípode y coches camuflados y la otra en horizontal para los radares de última generación MultaradarCD, MultaradarCT y Gatso RT3 y RT4 así como los pórticos en banda KA, obtendremos una protección total.",
+          "Diferentes opciones y accesorios y un display magnético extraíble con tecnología OLED a color permiten adaptar su Genevo PRO II DUO a su necesidades y gustos. Tiene a su disposición diferentes ejemplos de instalación del equipo en diferentes vehículos en nuestra galería de instalaciones.",
+          "GENEVO PRO II DUO no interfiere con los sistemas de la Policía. Gracias a su total indetectabilidad contra los sistemas DDR de la Policía y a su display magnético extraible, no atraerá miradas indiscretas pasando totalmente desapercibido.",
+          "Respetamos el diseño interior de su vehículo. Con un diseño moderno y elegante, Genevo PRO II DUO quedará perfectamente integrado en su vehículo. Si busca un detector de radar de instalación de gran alcance y de tecnología puntera, el PRO II DUO es la solución perfecta para usted.",
+          "Categorías en la tienda de origen: Genevo, Radares."
+        ],
+        "features": [
+          "CONTROL POR GESTOS Sensor de movimiento para una operación sin contacto. para silenciar una alerta ya no será necesario buscar el botón derecho, ahora sólamente pase la mano por delante del antiradar.",
+          "SENSOR DE LUZ Sensor de luz inteligente para un ajuste automático del brillo. El display ajustará el brillo automáticamente en función de la cantidad de luz presente en el habitáculo.",
+          "SENSOR DE RUIDO Sensor de ruido en el habitáculo. El detector de radar ajustará automáticamente el volumen de los avisos en función del nivel de ruido presente en el interior del vehículo.",
+          "DISPLAY OLED El nuevo display ofrece el doble de información que antes. Gran visibilidad desde todos los ángulos.",
+          "CONFIGURACIÓN RÁPIDA Y SENCILLA El detector puede configurarse de manera rápida y sencilla desde el ordenador (automático).",
+          "100% INDETECTABLE Completamente indetactable frente a DDR’s (Detectores de Detectores de radar) de la Policía.",
+          "MÍNIMAS FALSAS ALARMAS Sistema de filtrado anti falsas alarmas completamente rediseñado siendo actualmente el mejor entre la competencia.",
+          "ACTUALIZACIONES GRATUITAS Las actualizaciones de firmware y de la base de datos GPS son gratuitas de por vida. Muy sencillo de actualizar. Todo actualizado en menos de 1 minuto. Ahora también actualizable desde MacOS además de Windows SO.",
+          "BASE DE DATOS GPS DE GRAN PRECISIÓN La base de datos GPS de radares es actualizada mensualmente en respuesta a los continuos cambios en las ubicaciones de radares fijos, radares de semáforo y radares de tramo. Incluye toda Europa."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "24f9abe11c1af28e",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevo-pro-II.png",
+          "alt": "GENEVO PRO 2 DUO · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "1bf63872f6748120",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/Genevo-PRO-2-DUO.jpg",
+          "alt": "Genevo-PRO-2-DUO",
+          "label": "Vista 2"
+        }
+      ]
+    },
+    {
+      "slug": "genevo-protector",
+      "sku": "gen001",
+      "sourceUrl": "https://voltcanarias.com/producto/genevo-protector/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 190000,
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-protector/",
+        "verifiedOn": "2026-12-13"
+      },
+      "visiblePrice": "1.900,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Genevo",
+          "link": "https://voltcanarias.com/categoria-producto/genevo/"
+        },
+        {
+          "name": "Seguridad",
+          "link": "https://voltcanarias.com/categoria-producto/seguridad/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-genevo-protector",
+        "_type": "productEditorial",
+        "title": "GENEVO PROTECTOR",
+        "slug": {
+          "_type": "slug",
+          "current": "genevo-protector"
+        },
+        "sku": "gen001",
+        "sourceUrl": "https://voltcanarias.com/producto/genevo-protector/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-genevo"
+        },
+        "productType": "genevo",
+        "purchaseMode": "quote",
+        "summary": "Sistema antirrobo que bloquea ataques keyless y protege el vehículo frente a robos electrónicos mediante inhibición de señal inteligente.",
+        "description": [
+          "Genevo Protector es la nueva generación de detección para una conducción más cómoda y segura. Detección de amenazas Banda KA, Multaradar CD, DAHUA y el nuevo y ampliamente extendido CIRANO 670. También incluye detección de Multaradar C, Multaradar CT, Gatso RT3, Gatso RT4 y Redflex.",
+          "Actualizaciones automáticas en linea de base de datos y firmware. Configuración adaptada y 100% automática al cruzar frontera de cualquier país. Control desde APP My protector para iOS y Android. Además Logbook de viaje y sistema de centinela de aviso a distancia en caso de movimiento no autorizado.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Genevo, Seguridad."
+        ],
+        "features": [
+          "Sistema de inhibición de señal diseñado para proteger el vehículo frente a robos electrónicos",
+          "Bloqueo activo de frecuencias utilizadas en ataques relay (keyless)",
+          "Protección automática sin necesidad de intervención del usuario",
+          "Compatible con vehículos con sistema de apertura y arranque sin llave (Keyless)",
+          "Instalación oculta para máxima discreción y seguridad",
+          "Activación inteligente al detectar intentos de acceso no autorizados",
+          "Bajo consumo energético optimizado para uso continuo",
+          "Tecnología enfocada en evitar clonación y amplificación de señal de llaves"
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "04da31d217bd6310",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2026/04/genevoProtector.png",
+          "alt": "genevoProtector",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "scs-bio-v3",
+      "sku": "BIO V-3",
+      "sourceUrl": "https://voltcanarias.com/producto/scs-bio-v3/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 35000,
+        "sourceUrl": "https://voltcanarias.com/producto/scs-bio-v3/",
+        "verifiedOn": "2026-12-13"
+      },
+      "visiblePrice": "350,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Accesorios",
+          "link": "https://voltcanarias.com/categoria-producto/accesorios/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-scs-bio-v3",
+        "_type": "productEditorial",
+        "title": "SCS BIO V3",
+        "slug": {
+          "_type": "slug",
+          "current": "scs-bio-v3"
+        },
+        "sku": "BIO V-3",
+        "sourceUrl": "https://voltcanarias.com/producto/scs-bio-v3/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-scs"
+        },
+        "compatibleBrandRefs": [
+          {
+            "_key": "starline",
+            "_type": "reference",
+            "_ref": "volt-catalog-brand-starline"
+          }
+        ],
+        "productType": "accesorios",
+        "purchaseMode": "quote",
+        "summary": "Módulo de autenticación por huella digital SCS BIO V3 que permite autorización rápida y segura en sistemas StarLine.",
+        "description": [
+          "BIOv3 es un sensor biométrico diseñado para ofrecer seguridad y comodidad en múltiples aplicaciones.",
+          "Este lector de huellas dactilares destaca por: ✅ Almacenamiento y administración: Capacidad para registrar hasta 50 huellas, con 10 reservadas para administradores y 40 para usuarios finales. ✅ Compacto y versátil: Con un tamaño de apenas 1,5 cm de profundidad, puede instalarse fácilmente en prácticamente cualquier lugar. ✅ Resistencia extrema: Diseñado para ser completamente estanco, ha sido sometido a pruebas prolongadas de inmersión en agua, garantizando su fiabilidad incluso en condiciones adversas.",
+          "Modos de funcionamiento: ✅ Relé permanente: Cerrado o abierto de forma continua. ✅ Pulso breve: Activación por un segundo tras leer la huella. ✅ Activación sostenida: Funciona mientras el dedo permanece sobre el lector, ideal para el modo playa. ✅ Aplicaciones diversas: Más allá de sistemas de entrada para caravanas, el BIOv3 puede utilizarse como inmovilizador de vehículos, bloqueando el encendido hasta que se registre la huella autorizada.",
+          "Diseñado pensando en instaladores y usuarios finales que buscan soluciones innovadoras y prácticas. Con su resistencia, portabilidad y flexibilidad, este sensor biométrico promete adaptarse a un sinfín de necesidades y entornos.",
+          "Compatible únicamente con los sistemas de seguridad StarLine.",
+          "Categorías en la tienda de origen: Accesorios, Starline."
+        ],
+        "features": []
+      },
+      "gallery": [
+        {
+          "_key": "09b1627b0514733a",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2025/08/biov3-img1.png",
+          "alt": "Biov3-img1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "bec52c9171ca6e9b",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2025/08/biov3-img3.png",
+          "alt": "SCS BIO V3 · Vista 2",
+          "label": "Vista 2"
+        },
+        {
+          "_key": "438a8a6ac7add551",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2025/08/biov3-img2.png",
+          "alt": "SCS BIO V3 · Vista 3",
+          "label": "Vista 3"
+        }
+      ]
+    },
+    {
+      "slug": "thinkware-t700",
+      "sku": "th001",
+      "sourceUrl": "https://voltcanarias.com/producto/thinkware-t700/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 51800,
+        "sourceUrl": "https://voltcanarias.com/producto/thinkware-t700/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included"
+      },
+      "visiblePrice": "518,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Dashcam",
+          "link": "https://voltcanarias.com/categoria-producto/dashcam/"
+        },
+        {
+          "name": "Multimedia",
+          "link": "https://voltcanarias.com/categoria-producto/multimedia/"
+        },
+        {
+          "name": "Thinkware",
+          "link": "https://voltcanarias.com/categoria-producto/thinkware/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-thinkware-t700",
+        "_type": "productEditorial",
+        "title": "THINKWARE T700",
+        "slug": {
+          "_type": "slug",
+          "current": "thinkware-t700"
+        },
+        "sku": "th001",
+        "sourceUrl": "https://voltcanarias.com/producto/thinkware-t700/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-thinkware"
+        },
+        "productType": "dashcams",
+        "purchaseMode": "quote",
+        "summary": "La DashCam T700 de THINKWARE ofrece cualidades de primer nivel con tecnologías inteligentes al alcance de tu smartphone.",
+        "description": [
+          "La DashCam T700 de THINKWARE ofrece cualidades de primer nivel con tecnologías inteligentes. Podrás comunicarte con tu vehículo de forma remota en tiempo real. Esta cámara envía notificaciones de impacto, reproduce videos de choque con fuerte impacto en modo de grabación continua, permite ver la imagen capturada del estacionamiento más reciente, controlar el estado del vehículo y ver el historial de conducción en el teléfono móvil. También dispone de una función SOS para emergencias. Su diseño tiene un perfil bajo con un acabado negro mate. Dispone de tecnologías con funciones conexión WIFI, sistemas de seguridad para el conductor (ADAS) y avisador de radares entre otras funciones.",
+          "Compatible para utilizar en Coches, Camiones, Furgonetas, Autocaravanas y Campers, Tractores y Vehículos de Obras Públicas.",
+          "Categorías en la tienda de origen: Dashcam, Multimedia, Thinkware."
+        ],
+        "features": [
+          "Grabación conjunta y simultánea de la cámara delantera en FULL HD y trasera FULL HD.",
+          "Conexión 4G LTE a través de la tarjeta SIM con la APP (THINKWARE CONNECTED LTE).",
+          "Conexión WIFI con smartphone vía APP (THINKWARE DASHCAM LINK) compatible con (Android/iOS).",
+          "Visor de videos en PC (WINDOWS/MAC).",
+          "Descarga de videos mediante WIFI y PC.",
+          "Actualizaciones de firmware a través de PC, en la propia tarjeta Micro SD.",
+          "Almacenamiento de videos en diferentes carpetas dependiendo del tipo de grabación.",
+          "Modos de grabación continua, de incidentes, manual, aparcamiento, detección de movimiento, grabación de audio y grabación SOS.",
+          "Super visión nocturna 2.0.",
+          "Modo ahorro de energía.",
+          "Avisador de radares, con base de datos actualizable gratuitamente.",
+          "Sistemas de ayuda a la conducción (ADAS).",
+          "Advertencia de cambio de carril (LDWS).",
+          "Advertencia de frenado de emergencia (FCWS).",
+          "Advertencia de salida del vehículo delantero (FVDW).",
+          "Sistema de protección contra las altas temperaturas."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "e02632839e7b5761",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWAre-T700-800x888-1.png",
+          "alt": "THINKWARE T700 · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "6d5eebf548002ede",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWARE-T700-02.jpg",
+          "alt": "THINKWARE T700 · Vista 2",
+          "label": "Vista 2"
+        },
+        {
+          "_key": "7e5fd22b6ed6b8a3",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWARE-T700-01-1.jpg",
+          "alt": "THINKWARE T700 · Vista 3",
+          "label": "Vista 3"
+        },
+        {
+          "_key": "37d85675a4ed1cb5",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWARE-T700-03.jpg",
+          "alt": "THINKWARE T700 · Vista 4",
+          "label": "Vista 4"
+        }
+      ]
+    },
+    {
+      "slug": "atlantis-moto-max",
+      "sku": "atl002",
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 29900,
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included"
+      },
+      "visiblePrice": "299,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "atlantismoto",
+          "link": "https://voltcanarias.com/categoria-producto/atlantismoto/"
+        },
+        {
+          "name": "Geolocalización",
+          "link": "https://voltcanarias.com/categoria-producto/geolocalizacion/"
+        },
+        {
+          "name": "Motos",
+          "link": "https://voltcanarias.com/categoria-producto/motos/"
+        },
+        {
+          "name": "Promociones",
+          "link": "https://voltcanarias.com/categoria-producto/promociones/"
+        },
+        {
+          "name": "Seguridad",
+          "link": "https://voltcanarias.com/categoria-producto/seguridad/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-atlantis-moto-max",
+        "_type": "productEditorial",
+        "title": "ATLANTIS MOTO MAX",
+        "slug": {
+          "_type": "slug",
+          "current": "atlantis-moto-max"
+        },
+        "sku": "atl002",
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-atlantis-moto"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Atlantis MOTO MAX es el sistema inteligente de seguridad con localización GPS más completo del mercado. Consumo 0 de la batería de tu moto. Tamaño ultracompacto para máxima ocultación y pasar inadvertido frente a un posible robo. Receptor GPS de máxima sensibilidad,que ofrece la mayor precisión de localización. Control inteligente de recarga de batería interna.",
+        "description": [
+          "Es un sistema inteligente de seguridad de última generación con alarma, sirena y localizador GPS instalados de forma oculta en tu moto.",
+          "Te permite proteger tu moto contra el robo, conectarte con ella en tiempo real y compartir rutas con tus amigos, todo desde AtlantisMOTO APP, la aplicación que te conecta con tu moto cómodamente desde tu Smartphone.",
+          "Esta conexión se realiza a través de un pequeño dispositivo electrónico con localización GPS de última generación instalado de forma oculta en tu moto, que actúa como una alarma cuando aparcas tu moto.",
+          "Porque usamos la red de comunicaciones con más cobertura y extensión que existe, la red GSM. Es muy importante tener una conexión segura en cualquier momento, lugar y condición. Existen otro tipo de conexiones, incluso gratuitas, pero no ofrecen: ni comunicación bidireccional, menor ancho de banda, no tienen preferencia o sólo tienen buena cobertura en lugares o zonas concretas, por ello no son fiables cuando hablamos de seguridad.",
+          "Todos nuestros sistemas AtlantisMOTO incorporan una tarjeta SIM Multi-operador Internacional, con ella pueden conectarse a cualquier operador en cualquier país del mundo, eso además de ofrecer la mejor cobertura posible, te permite estar conectado con tu moto y poder configurar o localizar tu moto siempre que lo desees y cuando lo necesites.",
+          "Todos los dispositivos AtlantisMOTO disponen de batería de seguridad interna. Con ella podrán avisarte, aunque alguien haya desconectado la batería de tu moto.",
+          "Los dispositivos AtlantisMOTO son sistemas diseñados para su uso en moto. Eso quiere decir que están diseñados desde 0 para su uso en motos. Las motos son vehículos que requieren y exigen productos específicos: tienen poco espacio, una batería pequeña, todos sus elementos están expuestos y todos sus accesorios están “a mano” (tubos de escape, maletas, protectores, etc.). Nuestros dispositivos cumplen con todas estas exigencias y por ello son compatibles con cualquier moto.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, atlantismoto, Geolocalización, Motos, Promociones, Seguridad."
+        ],
+        "features": []
+      },
+      "gallery": [
+        {
+          "_key": "8f26aa334720fa0b",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/PackAtlantisMOTOMAX_2025_BANDA.jpg",
+          "alt": "ATLANTIS MOTO MAX · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "15f569d38d54fadd",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sirena-2-300x300-1.jpg",
+          "alt": "ATLANTIS MOTO MAX · Vista 2",
+          "label": "Vista 2"
+        }
+      ]
+    },
+    {
+      "slug": "atlantis-moto-max-2025",
+      "sku": "atl004",
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max-2025/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 23900,
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max-2025/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included"
+      },
+      "visiblePrice": "239,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "atlantismoto",
+          "link": "https://voltcanarias.com/categoria-producto/atlantismoto/"
+        },
+        {
+          "name": "Geolocalización",
+          "link": "https://voltcanarias.com/categoria-producto/geolocalizacion/"
+        },
+        {
+          "name": "Motos",
+          "link": "https://voltcanarias.com/categoria-producto/motos/"
+        },
+        {
+          "name": "Promociones",
+          "link": "https://voltcanarias.com/categoria-producto/promociones/"
+        },
+        {
+          "name": "Seguridad",
+          "link": "https://voltcanarias.com/categoria-producto/seguridad/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-atlantis-moto-max-2025",
+        "_type": "productEditorial",
+        "title": "ATLANTIS MOTO MAX 2025",
+        "slug": {
+          "_type": "slug",
+          "current": "atlantis-moto-max-2025"
+        },
+        "sku": "atl004",
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-max-2025/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-atlantis-moto"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Atlantis MOTO MAX es el sistema inteligente de seguridad con localización GPS más completo del mercado. Consumo 0 de la batería de tu moto. Tamaño ultracompacto para máxima ocultación y pasar inadvertido frente a un posible robo. Receptor GPS de máxima sensibilidad,que ofrece la mayor precisión de localización. Control inteligente de recarga de batería interna.",
+        "description": [
+          "Atlantis MOTO MAX es el sistema inteligente de seguridad con localización GPS más completo del mercado. Consumo 0 de la batería de tu moto. Tamaño ultracompacto para máxima ocultación y pasar inadvertido frente a un posible robo. Receptor GPS de máxima sensibilidad,que ofrece la mayor precisión de localización. Control inteligente de recarga de batería interna. Montaje no incluido.",
+          "Porque usamos la red de comunicaciones con más cobertura y extensión que existe, la red GSM. Es muy importante tener una conexión segura en cualquier momento, lugar y condición. Existen otro tipo de conexiones, incluso gratuitas, pero no ofrecen: ni comunicación bidireccional, menor ancho de banda, no tienen preferencia o sólo tienen buena cobertura en lugares o zonas concretas, por ello no son fiables cuando hablamos de seguridad.",
+          "Todos nuestros sistemas AtlantisMOTO incorporan una tarjeta SIM Multi-operador Internacional, con ella pueden conectarse a cualquier operador en cualquier país del mundo, eso además de ofrecer la mejor cobertura posible, te permite estar conectado con tu moto y poder configurar o localizar tu moto siempre que lo desees y cuando lo necesites.",
+          "Todos los dispositivos AtlantisMOTO disponen de batería de seguridad interna. Con ella podrán avisarte, aunque alguien haya desconectado la batería de tu moto.",
+          "Los dispositivos AtlantisMOTO son sistemas diseñados para su uso en moto. Eso quiere decir que están diseñados desde 0 para su uso en motos. Las motos son vehículos que requieren y exigen productos específicos: tienen poco espacio, una batería pequeña, todos sus elementos están expuestos y todos sus accesorios están “a mano” (tubos de escape, maletas, protectores, etc.). Nuestros dispositivos cumplen con todas estas exigencias y por ello son compatibles con cualquier moto.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, atlantismoto, Geolocalización, Motos, Promociones, Seguridad."
+        ],
+        "features": [
+          "Alarma de movimiento, inhibición y zona personalizable + 20 funciones más.",
+          "SIM IoT resistente a temperaturas extremas.",
+          "Máxima cobertura con conexión multioperador.",
+          "Soporte técnico personalizado."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "e5d2102b541c3115",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2026/04/atlantismotomax2025.png",
+          "alt": "atlantismotomax2025",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "atlantis-moto-maxplus",
+      "sku": "atl003",
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-maxplus/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 33900,
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-maxplus/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included"
+      },
+      "visiblePrice": "339,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "atlantismoto",
+          "link": "https://voltcanarias.com/categoria-producto/atlantismoto/"
+        },
+        {
+          "name": "Geolocalización",
+          "link": "https://voltcanarias.com/categoria-producto/geolocalizacion/"
+        },
+        {
+          "name": "Motos",
+          "link": "https://voltcanarias.com/categoria-producto/motos/"
+        },
+        {
+          "name": "Seguridad",
+          "link": "https://voltcanarias.com/categoria-producto/seguridad/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-atlantis-moto-maxplus",
+        "_type": "productEditorial",
+        "title": "ATLANTIS MOTO MAX PLUS",
+        "slug": {
+          "_type": "slug",
+          "current": "atlantis-moto-maxplus"
+        },
+        "sku": "atl003",
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-moto-maxplus/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-atlantis-moto"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Atlantis MOTO MAX PLUS es el sistema inteligente de seguridad con localización GPS más completo del mercado y además, con este pack, protección para el conductor con un sensor de caída. Consumo 0 de la batería de tu moto. Tamaño ultracompacto para máxima ocultación y pasar inadvertido frente a un posible robo. Receptor GPS de máxima sensibilidad,que ofrece la mayor precisión de localización. Control inteligente de recarga de batería interna.",
+        "description": [
+          "Es un sistema inteligente de seguridad de última generación con alarma, sirena y localizador GPS instalados de forma oculta en tu moto.",
+          "Te permite proteger tu moto contra el robo, conectarte con ella en tiempo real y compartir rutas con tus amigos, todo desde AtlantisMOTO APP, la aplicación que te conecta con tu moto cómodamente desde tu Smartphone.",
+          "Esta conexión se realiza a través de un pequeño dispositivo electrónico con localización GPS de última generación instalado de forma oculta en tu moto, que actúa como una alarma cuando aparcas tu moto.",
+          "Porque usamos la red de comunicaciones con más cobertura y extensión que existe, la red GSM. Es muy importante tener una conexión segura en cualquier momento, lugar y condición. Existen otro tipo de conexiones, incluso gratuitas, pero no ofrecen: ni comunicación bidireccional, menor ancho de banda, no tienen preferencia o sólo tienen buena cobertura en lugares o zonas concretas, por ello no son fiables cuando hablamos de seguridad.",
+          "Todos nuestros sistemas AtlantisMOTO incorporan una tarjeta SIM Multi-operador Internacional, con ella pueden conectarse a cualquier operador en cualquier país del mundo, eso además de ofrecer la mejor cobertura posible, te permite estar conectado con tu moto y poder configurar o localizar tu moto siempre que lo desees y cuando lo necesites.",
+          "Todos los dispositivos AtlantisMOTO disponen de batería de seguridad interna. Con ella podrán avisarte, aunque alguien haya desconectado la batería de tu moto.",
+          "Los dispositivos AtlantisMOTO son sistemas diseñados para su uso en moto. Eso quiere decir que están diseñados desde 0 para su uso en motos. Las motos son vehículos que requieren y exigen productos específicos: tienen poco espacio, una batería pequeña, todos sus elementos están expuestos y todos sus accesorios están “a mano” (tubos de escape, maletas, protectores, etc.). Nuestros dispositivos cumplen con todas estas exigencias y por ello son compatibles con cualquier moto.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, atlantismoto, Geolocalización, Motos, Seguridad."
+        ],
+        "features": []
+      },
+      "gallery": [
+        {
+          "_key": "f9895bf0ab09690e",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/PackAtlantisMOTOMAX_PLUS_2025_BANDA.jpg",
+          "alt": "PackAtlantisMOTOMAX_PLUS_2025_BANDA",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "cdcf0bbf8112f798",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sirena-2-300x300-1.jpg",
+          "alt": "ATLANTIS MOTO MAX PLUS · Vista 2",
+          "label": "Vista 2"
+        },
+        {
+          "_key": "8bfe176eb98d6d34",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sensor.jpg",
+          "alt": "ATLANTIS MOTO MAX PLUS · Vista 3",
+          "label": "Vista 3"
+        },
+        {
+          "_key": "4c3d18f00fce621d",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sirena-sensor.jpg",
+          "alt": "ATLANTIS MOTO MAX PLUS · Vista 4",
+          "label": "Vista 4"
+        }
+      ]
+    },
+    {
+      "slug": "atlantis-van",
+      "sku": "atl005",
+      "sourceUrl": "https://voltcanarias.com/producto/atlantis-van/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 23900,
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-van/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included"
+      },
+      "visiblePrice": "239,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "atlantismoto",
+          "link": "https://voltcanarias.com/categoria-producto/atlantismoto/"
+        },
+        {
+          "name": "Geolocalización",
+          "link": "https://voltcanarias.com/categoria-producto/geolocalizacion/"
+        },
+        {
+          "name": "Seguridad",
+          "link": "https://voltcanarias.com/categoria-producto/seguridad/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-atlantis-van",
+        "_type": "productEditorial",
+        "title": "ATLANTIS VAN",
+        "slug": {
+          "_type": "slug",
+          "current": "atlantis-van"
+        },
+        "sku": "atl005",
+        "sourceUrl": "https://voltcanarias.com/producto/atlantis-van/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-atlantis-moto"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Sistema de seguridad para furgonetas con control remoto, detección de intrusión y monitorización en tiempo real para proteger vehículos profesionales.",
+        "description": [
+          "Atlantis VAN es un localizador GPS especialmente diseñado para Autocaravanas y Camper. Consumo 0 de la batería. Tamaño ultracompacto para máxima ocultación y pasar inadvertido frente a un posible robo. Receptor GPS de máxima sensibilidad,que ofrece la mayor precisión de localización. Control inteligente de recarga de batería interna. Detección de inhibidores. Montaje no incluido.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, atlantismoto, Geolocalización, Seguridad."
+        ],
+        "features": [
+          "Alarma de movimiento, inhibición y zona personalizable entre otras funciones.",
+          "Entrada y salida disponible para conectar accesorios. (Sirena, sensores de movimiento, etc)",
+          "SIM IoT resistente a temperaturas extremas.",
+          "Máxima cobertura con conexión multioperador.",
+          "Soporte técnico de ayuda."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "42701756fbdc89b2",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2026/04/atlantisVan.png",
+          "alt": "atlantisVan",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "starline-e9-eco",
+      "sku": "st007",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-e9-eco/",
+      "price": {
+        "kind": "estimate",
+        "amountMinor": 69900,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-e9-eco/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "699,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-e9-eco",
+        "_type": "productEditorial",
+        "title": "STARLINE E9 ECO",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-e9-eco"
+        },
+        "sku": "st007",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-e9-eco/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Solución económica de seguridad inteligente, con control remoto de 2 vías, CAN y posibilidad de arranque remoto. Control y localización GSM / GPS+GLONASS opcional, en conexión inalámbrica, con el dispositivo de seguimiento StarLine M66.",
+        "description": [
+          "Solución de seguridad inteligente StarLine E9 ECO con DialogCode, Encriptación AES-128 Bit, Mando a distancia RF 868MHz, 2 vías mando a distancia LCD, Autorización Bluetooth Smart, sin mandos Bluetooth, 2CAN+2LIN, SuperSlave, Autorización Código Pin, bloqueo motor iCAN, iKey keyless bypass, protección de entrada Keyless de fábrica, sensor de inclinación de choque 3D, sensor de temperatura, Control calefacción-aire acondicionado Webasto/Eberspacher, manos libres, antisecuestro, sirena y botón valet con LED.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Starline."
+        ],
+        "features": [
+          "Autorización Bluetooth Smart",
+          "1 mando radiofrecuencia LCD",
+          "2CAN+2LIN",
+          "Autorización Código PIN",
+          "Bloqueo motor iCAN",
+          "iKey keyless bypass: no te deja arrancar sin la llave de proximidad, si no detecta la llave salta la alarma.",
+          "Protección de entrada Keyless de fábrica: compatible keyless de origen",
+          "Sensor de inclinación / choque / 3D",
+          "Sensor de temperatura",
+          "Control calefacción-aire acondicionado Webasto/Eberspacher: dependiendo del modelo, puedes arrancar el coche cerrado y el aire.",
+          "Manos libres",
+          "Antisecuestro",
+          "MicroUSB: puerto para actualizaciones y ajustes.",
+          "Sirena",
+          "Botón valet con LED"
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "91d626619cd18d9f",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/E9MINI-640X480.jpg",
+          "alt": "STARLINE E9 ECO · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "starline-e9-mini",
+      "sku": "st001",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-e9-mini/",
+      "price": {
+        "kind": "estimate",
+        "amountMinor": 64900,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-e9-mini/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "649,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-e9-mini",
+        "_type": "productEditorial",
+        "title": "STARLINE E9 V3 MINI 2",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-e9-mini"
+        },
+        "sku": "st001",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-e9-mini/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Alarma e inmovilizador económico con Bluetooth, CAN, sensor 3D, bloqueo invisible y control remoto por app o mando.",
+        "description": [
+          "Solución de seguridad inteligente, con dos mandos Bluetooth, 3CAN FD + 4LIN. Control desde App StarLine2 para Android & iOS por Bluetooth. La serie E9 incluye encriptación AES-128 Bit para una seguridad robusta en sus comunicaciones, SuperSlave, Pin-to-Drive, bloqueo de motor iCAN, bypass sin llave iKey, Secure Keyless-Go, sensor de inclinación 3D interno, sensor de temperatura, zumbador integrado, manos libres. Además, al incorporar el sensor de inclinación, golpe y movimiento 3D damos una protección extra para las ruedas, catalizador, etc. Igualmente dispone de modo antisecuestro y sirena. Todo ello hace de la StarLine E9 el sistema perfecto para la protección de tu vehículo.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Starline."
+        ],
+        "features": [
+          "Solución económica de seguridad inteligente con control remoto de 2 vías",
+          "Autorización Bluetooth Smart y SuperSlave (mando + smartphone)",
+          "Interfaz 2CAN + 4LIN para integración en vehículos modernos",
+          "Bloqueo motor invisible iCAN, pin‑to‑drive y bypass iKey para arranque remoto",
+          "Sensor 3D interno de inclinación, choque y movimiento + sensor de temperatura",
+          "Sirena integrada, botón valet con LED y modo antisecuestro",
+          "Encriptación AES‑128 Bit en comunicaciones para máxima seguridad"
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "017f6996e8896000",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/04/E9_big-800x888-1.png",
+          "alt": "STARLINE E9 V3 MINI 2 · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "54658830ebeb4c9f",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bt-tag-1.jpg",
+          "alt": "STARLINE E9 V3 MINI 2 · Vista 2",
+          "label": "Vista 2"
+        },
+        {
+          "_key": "46de9d3ec3df111c",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2025/07/starline-b9-v2-pro-2.jpg",
+          "alt": "STARLINE E9 V3 MINI 2 · Vista 3",
+          "label": "Vista 3"
+        }
+      ]
+    },
+    {
+      "slug": "starline-v66",
+      "sku": "st002",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-v66/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 34300,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-v66/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "343,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-v66",
+        "_type": "productEditorial",
+        "title": "STARLINE V66",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-v66"
+        },
+        "sku": "st002",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-v66/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "alarmas",
+        "purchaseMode": "quote",
+        "summary": "Sistemas telemáticos de seguridad para moto, con mandos Bluetooth inteligentes, Super Esclavo, código PIN, manos libres, bloqueo de motor, protección de maletero y aplicación móvil.",
+        "description": [
+          "El StarLine V66 es un sistema telemático de seguridad para moto, con inmovilizador y que dispone de autorización Bluetooth Smart, 2 mandos Bluetooth, SuperSlave, autorización de código PIN, sensor de inclinación de choque 3D, sensor de movimiento, bloqueo del motor, sensor magnético del maletero, manos libres y sirena.",
+          "Añadiendo al V66 el localizador M18, dispondremos también de la función de localización.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Starline."
+        ],
+        "features": [
+          "Autorización Bluetooth Smart",
+          "Mando inalámbrico Bluetooth (2 uds)",
+          "Sensor movimiento 3D / choque / inclinación",
+          "Sirena piezoeléctrica",
+          "Sensor magnético"
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "734ca59fe83dc7e0",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/04/V66-box-800x888-1.png",
+          "alt": "STARLINE V66 · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "starline-bp-06",
+      "sku": "st0011",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-bp-06/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 7900,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-bp-06/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "79,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Multimedia",
+          "link": "https://voltcanarias.com/categoria-producto/multimedia/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-bp-06",
+        "_type": "productEditorial",
+        "title": "STARLINE BP-06",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-bp-06"
+        },
+        "sku": "st0011",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-bp-06/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "accesorios",
+        "purchaseMode": "quote",
+        "summary": "El StarLine BP-06 es un módulo de derivación de llave temporal del inmovilizador de fábrica con el uso de la llave original en el interior.",
+        "description": [
+          "Módulo de derivación de llave temporal del inmovilizador de fábrica con el uso de la llave original en el interior.",
+          "Para cualquier duda, consulte con nuestros expertos en StarLine.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Multimedia, Starline."
+        ],
+        "features": []
+      },
+      "gallery": [
+        {
+          "_key": "c1c662230bec71d2",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-1.jpg",
+          "alt": "STARLINE BP-06 · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "f6e5c80d8c9245dd",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-3.jpg",
+          "alt": "STARLINE BP-06 · Vista 2",
+          "label": "Vista 2"
+        },
+        {
+          "_key": "3f72c6c96f161122",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-2.jpg",
+          "alt": "STARLINE BP-06 · Vista 3",
+          "label": "Vista 3"
+        },
+        {
+          "_key": "d891f151767b01aa",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-4.jpg",
+          "alt": "STARLINE BP-06 · Vista 4",
+          "label": "Vista 4"
+        }
+      ]
+    },
+    {
+      "slug": "starline-bt-tag",
+      "sku": "st008",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-bt-tag/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 6400,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-bt-tag/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "64,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-bt-tag",
+        "_type": "productEditorial",
+        "title": "STARLINE BT TAG",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-bt-tag"
+        },
+        "sku": "st008",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-bt-tag/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "accesorios",
+        "purchaseMode": "quote",
+        "summary": "El Starline BT-TAG Radio Tag BLE 2.4 GHZ es un mando válido para todas las series que van equipadas con Bluetooth (E66/E96, S66/S96, B96, X96 y i96CAN).",
+        "description": [
+          "El mando Starline BT-TAG Radio Tag BLE 2.4 GHZ es un mando que se utiliza por radiofrecuencia BLE 2.4 GHz. Está creado para ser utilizado en todas las series que llevan equipadas Bluetooth como E66/E96, S66/S96, B96, X96 y i96CAN.",
+          "Para cualquier duda, consulte con nuestros expertos en StarLine.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Starline."
+        ],
+        "features": []
+      },
+      "gallery": [
+        {
+          "_key": "eccbb31fc50fcff3",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bt-tag-1.jpg",
+          "alt": "STARLINE BT TAG · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "8eab126725bafdd7",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bt-tag-2.jpg",
+          "alt": "STARLINE BT TAG · Vista 2",
+          "label": "Vista 2"
+        }
+      ]
+    },
+    {
+      "slug": "starline-ec-1",
+      "sku": "st0010",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-ec-1/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 3500,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-ec-1/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "35,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Multimedia",
+          "link": "https://voltcanarias.com/categoria-producto/multimedia/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-ec-1",
+        "_type": "productEditorial",
+        "title": "STARLINE EC-1",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-ec-1"
+        },
+        "sku": "st0010",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-ec-1/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "accesorios",
+        "purchaseMode": "quote",
+        "summary": "El StarLine EC-1 es un sensor táctil capacitivo para puertas, desbloqueo táctil del maletero, control de seguridad.",
+        "description": [
+          "El StarLine EC-1 es un sensor táctil capacitivo para puertas, desbloqueo táctil del maletero, control de seguridad…",
+          "Para cualquier duda, consulte con nuestros expertos en StarLine.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Multimedia, Starline."
+        ],
+        "features": []
+      },
+      "gallery": [
+        {
+          "_key": "20a511bcf4beff84",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-ec1-1.jpg",
+          "alt": "STARLINE EC-1 · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    },
+    {
+      "slug": "starline-m13",
+      "sku": "st0012",
+      "sourceUrl": "https://voltcanarias.com/producto/starline-m13/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 15900,
+        "sourceUrl": "https://voltcanarias.com/producto/starline-m13/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "159,00€ IGIC incluido",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Geolocalización",
+          "link": "https://voltcanarias.com/categoria-producto/geolocalizacion/"
+        },
+        {
+          "name": "Starline",
+          "link": "https://voltcanarias.com/categoria-producto/starline/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-starline-m13",
+        "_type": "productEditorial",
+        "title": "STARLINE M13",
+        "slug": {
+          "_type": "slug",
+          "current": "starline-m13"
+        },
+        "sku": "st0012",
+        "sourceUrl": "https://voltcanarias.com/producto/starline-m13/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-starline"
+        },
+        "productType": "antirrobo",
+        "purchaseMode": "quote",
+        "summary": "Tracker GSM/GPS+GLONASS con corte de motor, geocercas y diseño IP65 ideal para vehículos y flotas.",
+        "description": [
+          "Localizador GSM GPS + GLONASS Starline M13. Aplicación móvil StarLine, 9-90V válido para automóviles y camiones. Requiere tarjeta SIM no incluida. M13.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Geolocalización, Starline."
+        ],
+        "features": [
+          "Tracker GSM/GPS+GLONASS con cobertura global",
+          "Rango de alimentación amplio: 9 – 90 V (automóvil, camión, moto, barco)",
+          "Corte de motor remoto mediante app o SMS",
+          "Registro “Black Box”: guarda rutas offline y sincroniza luego",
+          "Diseño robusto e impermeable (IP65) para instalaciones ocultas",
+          "Alertas inteligentes: geocercas, batería, estado del vehículo",
+          "Gestión gratuita vía app StarLine2 y plataforma online"
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "ec2a0ae9cc278ef5",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-m13.png",
+          "alt": "STARLINE M13 · Vista 1",
+          "label": "Vista 1"
+        },
+        {
+          "_key": "40eca3db9674ca68",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-m17-2.jpg",
+          "alt": "STARLINE M13 · Vista 2",
+          "label": "Vista 2"
+        },
+        {
+          "_key": "8bca954887b17996",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2022/01/STARLINE_Telematics.png",
+          "alt": "STARLINE_Telematics",
+          "label": "Vista 3"
+        }
+      ]
+    },
+    {
+      "slug": "igla231",
+      "sku": "ig001",
+      "sourceUrl": "https://voltcanarias.com/producto/igla231/",
+      "price": {
+        "kind": "fixed",
+        "amountMinor": 55000,
+        "sourceUrl": "https://voltcanarias.com/producto/igla231/",
+        "verifiedOn": "2026-12-13",
+        "installation": "included-with-setup"
+      },
+      "visiblePrice": "550,00€",
+      "sourceCategories": [
+        {
+          "name": "Alarmas inteligentes",
+          "link": "https://voltcanarias.com/categoria-producto/alarmas/"
+        },
+        {
+          "name": "Igla",
+          "link": "https://voltcanarias.com/categoria-producto/igla/"
+        },
+        {
+          "name": "Seguridad",
+          "link": "https://voltcanarias.com/categoria-producto/seguridad/"
+        }
+      ],
+      "content": {
+        "_id": "volt-product-igla231",
+        "_type": "productEditorial",
+        "title": "IGLA 231",
+        "slug": {
+          "_type": "slug",
+          "current": "igla231"
+        },
+        "sku": "ig001",
+        "sourceUrl": "https://voltcanarias.com/producto/igla231/",
+        "brandRef": {
+          "_type": "reference",
+          "_ref": "volt-catalog-brand-igla"
+        },
+        "productType": "antirrobo",
+        "purchaseMode": "quote",
+        "summary": "Sistema antirrobo se caracteriza por realizar el bloqueo de motor con algoritmos inteligentes anulando los sistemas de activación haciendo que el vehículo dependa 100 % de IGLA para arrancar.",
+        "description": [
+          "IGLA 200/231 es un sistema antirrobo único para proteger tu vehículo. Funciona como un Inhibidor de arranque de motor para vehículos con arranque digital y es compatible con el 90% de los vehículos y con algunas motos.",
+          "Por su pequeño tamaño y su hermeticidad es el dispositivo más resistente a cambios de temperatura y difícil de rastrear del mercado. La inhibición de arranque del vehículo lo realiza desde la propia electrónica de su vehículo, lo que lo hace imposible de detectar.",
+          "Este sistema impedirá la utilización del vehículo sin su consentimiento, y sólo se podrá desactivar el sistema mediante:",
+          "IGLA se puede configurar en modo taller, para poder dejar el coche en manos de otro usuario y este pueda arrancarlo sin problemas y sin tener conocimiento del sistema. Dependiendo del vehículo, el sistema antirrobo IGLA podrá ofrecer diferentes funciones adicionales como el cierre de ventanillas automático y plegar los retrovisores.",
+          "Categorías en la tienda de origen: Alarmas inteligentes, Igla, Seguridad."
+        ],
+        "features": [
+          "Mantiene la garantía del vehículo ➤ No se producen cortes de cables.",
+          "Bloqueo inteligente ➤ Todos los bloqueos se realizan a través de una señal digital codificada.",
+          "Sistemas compatibles ➤ Los Sistemas IGLA son compatibles entre sí para ampliar las funciones de tu vehículo.",
+          "Indicaciones en el panel estándar ➤ Las indicaciones del dispositivo se realizan sólo con las luces estándar del automóvil.",
+          "Modo mantenimiento ➤ Cambia el sistema a modo de servicio para realizar tareas de mantenimiento.",
+          "App móvil ➤ Compatible con Android y iOS."
+        ]
+      },
+      "gallery": [
+        {
+          "_key": "4e56c5b1bbcf7e10",
+          "_type": "image",
+          "url": "https://voltcanarias.com/wp-content/uploads/2021/08/igla231.jpeg",
+          "alt": "IGLA 231 · Vista 1",
+          "label": "Vista 1"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevomax.png",
+      "sha1": "0dec100d635adb07bb8c6d90960765d56bd1e0ab"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevo-one-m.png",
+      "sha1": "04ee6009caccec0f29921edf488d375f3e0a2d29"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/2_PRO_DISPLAY.jpg",
+      "sha1": "7c0962acba2ffa6cc4918b60626437ab9c09c0ce"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/04/genevo-pro-II.png",
+      "sha1": "f226bdb60115535f95376941b87f22d405bc5781"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/Genevo-PRO-2-DUO.jpg",
+      "sha1": "05be021fef16d514e70b5b4507e729ccec9411cb"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2026/04/genevoProtector.png",
+      "sha1": "f5f896a96b52fbb43cd75921014155d256ad7549"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2025/08/biov3-img1.png",
+      "sha1": "79b9224c87688769cb9cc437ae69cb58a7061fd2"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2025/08/biov3-img3.png",
+      "sha1": "d905d60de050868658a928da17a610c72bf3e9c3"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2025/08/biov3-img2.png",
+      "sha1": "39f0e2c4e6876bfe822ead112c0bf08ba2935008"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWAre-T700-800x888-1.png",
+      "sha1": "2128e20a84af9ce80d08bd20d8f5826646b0f5e7"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWARE-T700-02.jpg",
+      "sha1": "38c9e07e0c822381b61a955a1bf1c0ad2756ae75"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWARE-T700-01-1.jpg",
+      "sha1": "f1e4649481b3d4a59ba79c8036df65c2481fb530"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/THINKWARE-T700-03.jpg",
+      "sha1": "e8dc6793993109443b6734a73542dba92d126ef9"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/PackAtlantisMOTOMAX_2025_BANDA.jpg",
+      "sha1": "74d8a867595266ba18a76ce2dd43163beb68c5fb"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sirena-2-300x300-1.jpg",
+      "sha1": "90f1d30032fd972fa03314c1213cb842a92addab",
+      "reuseAssetId": "image-90f1d30032fd972fa03314c1213cb842a92addab-300x300-jpg"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2026/04/atlantismotomax2025.png",
+      "sha1": "3007d665eb9bf2e30935c128bd5b7aab693c3275"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/PackAtlantisMOTOMAX_PLUS_2025_BANDA.jpg",
+      "sha1": "f0ca16f010a5477d7f2e541b05f6208a47f8addd"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sensor.jpg",
+      "sha1": "d5e56f0c8c1bb9fb3b8d9628140c95d4b76ccbc2"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/atlantis-moto-accesori-sirena-sensor.jpg",
+      "sha1": "c5bddee380347559edeffc44019558a14a8c4fcc"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2026/04/atlantisVan.png",
+      "sha1": "73450d187ae587b0c57a8a007892550a9477d584"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/E9MINI-640X480.jpg",
+      "sha1": "c253048b614409614e9de405a47a8f45f3893878"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/04/E9_big-800x888-1.png",
+      "sha1": "ec9cd5122c93cb15392fc37f020ffcb822b415b2"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bt-tag-1.jpg",
+      "sha1": "d521452422e3d7bcdd89e2fdf05bec0ee8431509"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2025/07/starline-b9-v2-pro-2.jpg",
+      "sha1": "491a4072342ea16c40333c01b28e5c3e65b6b567",
+      "reuseAssetId": "image-491a4072342ea16c40333c01b28e5c3e65b6b567-800x800-jpg"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/04/V66-box-800x888-1.png",
+      "sha1": "9bdf1abbf5cb4b4e3551c08f04f6680f7b77c30e"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-1.jpg",
+      "sha1": "e3cfc2d929a85f23193fa07115bdde11ccda63ec"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-3.jpg",
+      "sha1": "d8d34b6861a94a57ed30eca698b5f6a620577d1f"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-2.jpg",
+      "sha1": "f1a59213244ee01413fe251a11877c9c111d95e5"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bp-06-4.jpg",
+      "sha1": "21ac9e9478e73f628e99c015e4ff2b4e1a478c37"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-bt-tag-2.jpg",
+      "sha1": "1737d9477b60236d4631c44113de2bf2215cde46"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-ec1-1.jpg",
+      "sha1": "d3208c12363b12e8ff900a287d707a5df0b7f662"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-m13.png",
+      "sha1": "24f183f2008a49c00635bd039577ede649383460"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/starline-m17-2.jpg",
+      "sha1": "ca7558df3276b3d15278a60163a8ef4a67972632"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2022/01/STARLINE_Telematics.png",
+      "sha1": "13a0e279dd64f474f88a66ecb1d81e6ea110657a",
+      "reuseAssetId": "image-13a0e279dd64f474f88a66ecb1d81e6ea110657a-1920x1371-png"
+    },
+    {
+      "url": "https://voltcanarias.com/wp-content/uploads/2021/08/igla231.jpeg",
+      "sha1": "8acb2225677a16a1bbff06ddac6b2c53c3dcaa6c"
+    }
+  ]
+}

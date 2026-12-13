@@ -170,6 +170,8 @@ img { display: block; max-width: 100%; }
 .results-head h2 { margin-top: .45rem; font-size: clamp(1.85rem, 3.5vw, 3.05rem); }
 #result-count { color: var(--muted); white-space: nowrap; font-size: .9rem; }
 .products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.catalog-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .7rem 0; list-style: none; }
+.catalog-tags li { padding: .15rem .55rem; border-radius: .3rem; background: #eaf0ee; font-size: .85rem; }
 .product-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: .3rem; overflow: hidden; background: white; }
 .card-media { overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr); background: #eaf0ee; height: clamp(10rem, 22vw, 17rem); display: grid; place-items: center; }
 .card-media img { width: 85%; height: 85%; min-height: 0; object-fit: contain; }

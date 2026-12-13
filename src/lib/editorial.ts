@@ -5,6 +5,7 @@ import { transitionBrands } from '../data/brands-transition.mjs';
 import { demoCatalogSlugs, pilotCatalogSlugs } from '../data/demo-catalog.mjs';
 import { site, services } from '../data/site';
 import verifiedPrices from '../../docs/precios-lote-36.json';
+import approvedBatch from '../../docs/lote-56-editorial.json' with { type: 'json' };
 
 type Image = { src: string; alt?: string };
 type BrandSettings = typeof site & { symbol?: Image };
@@ -42,7 +43,8 @@ const client = SANITY_PROJECT_ID && SANITY_READ_TOKEN ? createClient({
 const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
-  title, "slug": slug.current, brand, brandRef->{_type,name,"slug":slug.current}, "type": productType, summary, ${thumbs}, sourceUrl,
+  title, "slug": slug.current, brand, brandRef->{_type,name,"slug":slug.current},
+  "compatibleBrands": compatibleBrandRefs[]->name, "type": productType, summary, ${thumbs}, sourceUrl,
   purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
   description, specs[]{label, value}, features
 `;
@@ -51,7 +53,7 @@ type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & {
   brandRef?: { _type?: string; name?: string; slug?: string };
   sourceUrl?: string;
 };
-const pricesBySlug = new Map(verifiedPrices.map(entry => [entry.slug, entry]));
+const pricesBySlug = new Map([...verifiedPrices, ...approvedBatch.products].map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
 const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
 

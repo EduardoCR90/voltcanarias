@@ -2,9 +2,11 @@
 import { publicHref } from '../lib/links';
 import { productName, productTypes, productUrl, type EditorialProduct } from '../data/catalog';
 import { getPurchase } from '../lib/stripe-purchase';
+import { productTags } from '../lib/catalog-discovery';
 const { editorial } = Astro.props as { editorial: EditorialProduct };
 const image = editorial.gallery[0];
 const purchase = getPurchase(editorial);
+const tags = productTags(editorial.slug);
 ---
 <article class="product-card" data-product data-type={editorial.type} data-brand={editorial.brand}>
   <div class="card-media">
@@ -14,6 +16,9 @@ const purchase = getPurchase(editorial);
     <p class="eyebrow">{productTypes[editorial.type]}</p>
     <h3>{productName(editorial)}</h3>
     <p class="card-summary">{editorial.summary}</p>
+    {tags.length > 0 && <ul class="catalog-tags" aria-label="Etiquetas del producto">
+      {tags.map((tag) => <li>{tag}</li>)}
+    </ul>}
     <div class="card-bottom">
       {purchase.kind === 'quote' && <span class="sample-label">Pedir presupuesto</span>}
       {purchase.kind === 'sold-out' && <span class="sample-label">Agotado</span>}
