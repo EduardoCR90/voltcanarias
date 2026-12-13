@@ -79,7 +79,6 @@ export const documents = [
         hidden: true,
         readOnly: true,
         options: { list: Object.entries(transitionBrands).map(([value, title]) => ({ title, value })) },
-        validation: (rule) => rule.valid(...Object.keys(transitionBrands)),
       }),
       field('brandRef', 'reference', 'Marca del producto', {
         ...catalogBrandTarget,
