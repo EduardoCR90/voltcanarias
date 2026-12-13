@@ -1,19 +1,20 @@
 ---
 import { publicHref } from '../lib/links';
 import Brand from './Brand.astro';
-const { name } = Astro.props as { name: string };
+const { name, blogArticle } = Astro.props as { name: string; blogArticle?: boolean };
 const pathname = Astro.url.pathname.slice(publicHref('/').length - 1);
 const isHome = pathname === '/';
-const isShop = pathname.startsWith('/tienda') || pathname.startsWith('/producto');
+const isShop = pathname === '/tienda/' || pathname.startsWith('/producto/');
+const isBlog = pathname === '/blog/';
 ---
 <header class="site-header">
   <div class="wrap header-inner">
     <Brand name={name} />
     <nav aria-label="Principal">
-      <a href={publicHref('/')} class:list={{ active: isHome }} aria-current={isHome ? 'page' : undefined}>Inicio</a>
-      <a href={publicHref('/tienda/')} class:list={{ active: isShop }} aria-current={pathname === '/tienda/' ? 'page' : undefined}>Tienda</a>
-      <a href={publicHref('/blog/')} aria-current={pathname === '/blog/' ? 'page' : undefined}>Blog</a>
-      <a href={publicHref('/#asesoramiento')} class="nav-contact">Asesoramiento</a>
+      <a href={publicHref('/')} data-astro-prefetch="hover" class:list={{ active: isHome }} aria-current={isHome ? 'page' : undefined}>Inicio</a>
+      <a href={publicHref('/tienda/')} data-astro-prefetch="hover" class:list={{ active: isShop }} aria-current={pathname === '/tienda/' ? 'page' : isShop ? 'location' : undefined}>Tienda</a>
+      <a href={publicHref('/blog/')} data-astro-prefetch="hover" class:list={{ active: isBlog || blogArticle }} aria-current={isBlog ? 'page' : blogArticle ? 'location' : undefined}>Blog</a>
+      <a href={publicHref('/#asesoramiento')} data-astro-prefetch="hover" class="nav-contact">Asesoramiento</a>
     </nav>
   </div>
 </header>

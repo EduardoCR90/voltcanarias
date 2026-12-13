@@ -3,7 +3,7 @@ import { publicHref } from '../lib/links';
 const { name } = Astro.props as { name: string };
 const volt = /^volt/i.test(name) ? name.slice(0, 4) : "";
 ---
-<a href={publicHref('/')} class="wordmark" aria-label={`${name}, inicio`}>
+<a href={publicHref('/')} data-astro-prefetch="hover" class="wordmark" aria-label={`${name}, inicio`}>
   <img src={publicHref('/media/symbol.png')} width="47" height="28" alt="" />
   <span>{volt.toUpperCase()}<span>{name.slice(volt.length).toUpperCase()}</span></span>
 </a>

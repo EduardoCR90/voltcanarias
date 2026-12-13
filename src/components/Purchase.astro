@@ -52,11 +52,16 @@ const message = !editorial.price
 </div>
 
 <script>
-  for (const options of document.querySelectorAll('[data-stripe-color]')) {
-    const select = options.querySelector('select');
-    const disabled = options.querySelector('button');
-    const link = options.querySelector<HTMLAnchorElement>('[data-stripe-checkout]');
-    if (!select || !disabled || !link) continue;
+  let pageListeners: AbortController | undefined;
+
+  document.addEventListener('astro:before-swap', () => pageListeners?.abort());
+  document.addEventListener('astro:page-load', () => {
+    pageListeners?.abort();
+    const options = document.querySelector('[data-stripe-color]');
+    const select = options?.querySelector('select');
+    const disabled = options?.querySelector('button');
+    const link = options?.querySelector<HTMLAnchorElement>('[data-stripe-checkout]');
+    if (!select || !disabled || !link) return;
 
     const update = () => {
       const href = select.value;
@@ -65,9 +70,10 @@ const message = !editorial.price
       link.hidden = !href;
       disabled.hidden = Boolean(href);
     };
-
-    select.addEventListener('change', update);
-    window.addEventListener('pageshow', update);
+    pageListeners = new AbortController();
+    const { signal } = pageListeners;
+    select.addEventListener('change', update, { signal });
+    window.addEventListener('pageshow', update, { signal });
     update();
-  }
+  });
 </script>

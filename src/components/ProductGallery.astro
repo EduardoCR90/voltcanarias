@@ -18,18 +18,24 @@ const { gallery } = Astro.props as { gallery: [ProductImage, ...ProductImage[]] 
 </div>
 
 <script>
-  for (const gallery of document.querySelectorAll('[data-gallery]')) {
-    const main = gallery.querySelector<HTMLImageElement>('.gallery-main img');
-    const caption = gallery.querySelector('figcaption');
-    const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-photo]');
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        if (!main || !button.dataset.photo || !button.dataset.alt) return;
-        main.src = button.dataset.photo;
-        main.alt = button.dataset.alt;
-        if (caption) caption.textContent = button.getAttribute('aria-label');
-        for (const thumbnail of buttons) thumbnail.setAttribute('aria-pressed', String(thumbnail === button));
-      });
+  const initialized = new WeakSet<Element>();
+  document.addEventListener('astro:page-load', () => {
+    for (const gallery of document.querySelectorAll('[data-gallery]')) {
+      if (initialized.has(gallery)) continue;
+      const main = gallery.querySelector<HTMLImageElement>('.gallery-main img');
+      if (!main) continue;
+      initialized.add(gallery);
+      const caption = gallery.querySelector('figcaption');
+      const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-photo]');
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          if (!button.dataset.photo) return;
+          main.src = button.dataset.photo;
+          main.alt = button.dataset.alt ?? '';
+          if (caption) caption.textContent = button.getAttribute('aria-label');
+          for (const thumbnail of buttons) thumbnail.setAttribute('aria-pressed', String(thumbnail === button));
+        });
+      }
     }
-  }
+  });
 </script>

@@ -7,6 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   output: 'static',
+  prefetch: { prefetchAll: false },
   base: pages ? '/voltcanarias' : '/',
   outDir: pages ? './dist-pages' : './dist-site',
   integrations: [{

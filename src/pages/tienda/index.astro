@@ -53,54 +53,69 @@ const brandEntries = [...new Map(catalog.map(({ brand, brandName }) => [brand, b
 </Base>
 
 <script>
-  const types = [...document.querySelectorAll<HTMLButtonElement>('[data-filter="tipo"] button')];
-  const brands = [...document.querySelectorAll<HTMLButtonElement>('[data-filter="marca"] button')];
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-product]')];
-  const count = document.querySelector<HTMLElement>('#result-count');
-  const empty = document.querySelector<HTMLElement>('#no-results');
+  const typeSelector = '[data-filter="tipo"] button';
+  const brandSelector = '[data-filter="marca"] button';
+  let pageListeners: AbortController | undefined;
 
-  function updateFilters(params: URLSearchParams) {
-    const type = params.get('tipo') ?? '';
-    const brand = params.get('marca') ?? '';
+  function applyFilters(page: Document, params: URLSearchParams) {
+    const count = page.querySelector('#result-count');
+    if (!count) return;
+    const types = [...page.querySelectorAll<HTMLButtonElement>(typeSelector)];
+    const brands = [...page.querySelectorAll<HTMLButtonElement>(brandSelector)];
+    const requestedType = params.get('tipo');
+    const requestedBrand = params.get('marca');
+    const type = types.some((button) => button.dataset.value === requestedType) ? requestedType : '';
+    const brand = brands.some((button) => button.dataset.value === requestedBrand) ? requestedBrand : '';
     for (const button of types) button.setAttribute('aria-pressed', String(button.dataset.value === type));
     for (const button of brands) button.setAttribute('aria-pressed', String(button.dataset.value === brand));
+
+    const cards = page.querySelectorAll<HTMLElement>('[data-product]');
     let visible = 0;
     for (const card of cards) {
       card.hidden = Boolean((type && card.dataset.type !== type) || (brand && card.dataset.brand !== brand));
       if (!card.hidden) visible++;
     }
-    if (count) count.textContent = visible === 1 ? '1 producto' : `${visible} productos`;
+    count.textContent = visible === 1 ? '1 producto' : `${visible} productos`;
+    const empty = page.querySelector<HTMLElement>('#no-results');
     if (empty) empty.hidden = visible > 0 || !cards.length;
   }
 
-  function applyUrl() {
-    const params = new URLSearchParams(location.search);
-    if (!types.some((button) => button.dataset.value === params.get('tipo'))) params.delete('tipo');
-    if (!brands.some((button) => button.dataset.value === params.get('marca'))) params.delete('marca');
-    updateFilters(params);
+  function setFilters(url: URL) {
+    // Keep Astro's index and scroll coordinates on the current catalog entry.
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    applyFilters(document, url.searchParams);
   }
 
-  for (const [key, buttons] of [['tipo', types], ['marca', brands]] as const) {
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        const url = new URL(location.href);
-        const value = button.dataset.value;
-        if (value) url.searchParams.set(key, value);
-        else url.searchParams.delete(key);
-        if (url.href !== location.href) history.pushState(null, '', url);
-        applyUrl();
-      });
-    }
-  }
-
-  document.querySelector('#reset-filters')?.addEventListener('click', () => {
-    const url = new URL(location.href);
-    url.searchParams.delete('tipo');
-    url.searchParams.delete('marca');
-    history.pushState(null, '', url);
-    applyUrl();
-    types[0]?.focus();
+  document.addEventListener('astro:before-swap', ({ newDocument, to }) => {
+    pageListeners?.abort();
+    // Restore the filtered layout before the router restores its scroll position.
+    applyFilters(newDocument, to.searchParams);
   });
-  window.addEventListener('popstate', applyUrl);
-  applyUrl();
+  document.addEventListener('astro:page-load', () => {
+    pageListeners?.abort();
+    if (!document.querySelector('[data-filter]')) return;
+    pageListeners = new AbortController();
+    const { signal } = pageListeners;
+
+    for (const [key, selector] of [['tipo', typeSelector], ['marca', brandSelector]] as const) {
+      for (const button of document.querySelectorAll<HTMLButtonElement>(selector)) {
+        button.addEventListener('click', () => {
+          const url = new URL(location.href);
+          const value = button.dataset.value;
+          if (value) url.searchParams.set(key, value);
+          else url.searchParams.delete(key);
+          setFilters(url);
+        }, { signal });
+      }
+    }
+
+    document.querySelector('#reset-filters')?.addEventListener('click', () => {
+      const url = new URL(location.href);
+      url.searchParams.delete('tipo');
+      url.searchParams.delete('marca');
+      setFilters(url);
+      document.querySelector<HTMLButtonElement>(typeSelector)?.focus();
+    }, { signal });
+    applyFilters(document, new URLSearchParams(location.search));
+  });
 </script>

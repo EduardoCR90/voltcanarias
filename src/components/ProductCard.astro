@@ -22,7 +22,7 @@ const tags = productTags(editorial.slug);
     <div class="card-bottom">
       {purchase.kind === 'quote' && <span class="sample-label">Pedir presupuesto</span>}
       {purchase.kind === 'sold-out' && <span class="sample-label">Agotado</span>}
-      <a class="text-link" href={publicHref(productUrl(editorial))}>Ver ficha<span class="sr-only"> de {productName(editorial)}</span></a>
+      <a class="text-link" href={publicHref(productUrl(editorial))} data-astro-prefetch="hover">Ver ficha<span class="sr-only"> de {productName(editorial)}</span></a>
     </div>
   </div>
 </article>

@@ -19,7 +19,7 @@ const featured = home.featuredProduct;
       <p class="hero-intro">{home.intro}</p>
       <div class="actions">
         <a class="button button-primary" href="#asesoramiento">Pedir asesoramiento</a>
-        <a class="button button-outline" href={publicHref('/tienda/')}>Comprar online</a>
+        <a class="button button-outline" href={publicHref('/tienda/')} data-astro-prefetch="hover">Comprar online</a>
       </div>
     </div>
   </section>
@@ -57,7 +57,7 @@ const featured = home.featuredProduct;
         <p class="eyebrow">Dashcams · BlackVue</p>
         <h2>{featured.title}</h2>
         <p>{featured.summary}</p>
-        <a class="button button-dark" href={publicHref(productUrl(featured))}>Ver ficha</a>
+        <a class="button button-dark" href={publicHref(productUrl(featured))} data-astro-prefetch="hover">Ver ficha</a>
       </div>
     </div>
   </section>}
