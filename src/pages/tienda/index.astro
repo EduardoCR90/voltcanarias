@@ -44,7 +44,7 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
         <p id="result-count" role="status">{catalog.length} productos</p>
       </div>
       <div class="products">
-        {catalog.map((editorial) => <ProductCard editorial={editorial} />)}
+        {catalog.map((editorial) => <ProductCard editorial={editorial} wholeCardLink />)}
       </div>
       <div id="no-results" class="empty" hidden>
         <h3>No hay productos con estos filtros</h3>
@@ -91,12 +91,12 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
 
   document.addEventListener('astro:before-swap', ({ newDocument, to }) => {
     pageListeners?.abort();
+    pageListeners = undefined;
     // Restore the filtered layout before the router restores its scroll position.
     applyFilters(newDocument, to.searchParams);
   });
-  document.addEventListener('astro:page-load', () => {
-    pageListeners?.abort();
-    if (!document.querySelector('[data-filter]')) return;
+  function initializeFilters() {
+    if (pageListeners || !document.querySelector('[data-filter]')) return;
     pageListeners = new AbortController();
     const { signal } = pageListeners;
 
@@ -120,5 +120,9 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
       document.querySelector<HTMLButtonElement>(typeSelector)?.focus();
     }, { signal });
     applyFilters(document, new URLSearchParams(location.search));
-  });
+  }
+
+  // The initial module runs after parsing, while astro:page-load waits for window.load.
+  initializeFilters();
+  document.addEventListener('astro:page-load', initializeFilters);
 </script>

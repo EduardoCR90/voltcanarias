@@ -4,12 +4,12 @@ import { productName, productTypes, productUrl, type EditorialProduct } from '..
 import { getPurchase } from '../lib/stripe-purchase';
 import { productTags } from '../lib/catalog-discovery';
 import CatalogPrice from './CatalogPrice.astro';
-const { editorial } = Astro.props as { editorial: EditorialProduct };
+const { editorial, wholeCardLink = false } = Astro.props as { editorial: EditorialProduct; wholeCardLink?: boolean };
 const image = editorial.gallery[0];
 const purchase = getPurchase(editorial);
 const tags = productTags(editorial.slug);
 ---
-<article class="product-card" data-product data-type={editorial.type} data-brand={editorial.brand}>
+<article class:list={['product-card', { 'product-card--clickable': wholeCardLink }]} data-product data-type={editorial.type} data-brand={editorial.brand}>
   <div class="card-media">
     <img src={publicHref(image.src)} alt={image.alt} width="300" height="240" loading="lazy" decoding="async" />
   </div>
@@ -24,7 +24,13 @@ const tags = productTags(editorial.slug);
     <div class="card-bottom">
       {purchase.kind === 'quote' && <span class="sample-label">Pedir presupuesto</span>}
       {purchase.kind === 'sold-out' && <span class="sample-label">Agotado</span>}
-      <a class="text-link" href={publicHref(productUrl(editorial))} data-astro-prefetch="hover">Ver ficha<span class="sr-only"> de {productName(editorial)}</span></a>
+      <a class:list={['text-link', { 'card-link': wholeCardLink }]} href={publicHref(productUrl(editorial))} data-astro-prefetch="hover">Ver ficha<span class="sr-only"> de {productName(editorial)}</span></a>
     </div>
   </div>
 </article>
+<style>
+  .product-card--clickable { position: relative; }
+  .card-link::after { content: ''; position: absolute; inset: 0; border-radius: .3rem; }
+  .card-link:focus-visible { outline: none; }
+  .card-link:focus-visible::after { outline: 3px solid var(--deep-teal); outline-offset: 3px; }
+</style>
