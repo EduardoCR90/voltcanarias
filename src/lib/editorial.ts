@@ -11,9 +11,9 @@ import installedPrices from '../../docs/precios-instalados-56.json';
 
 type Image = { src: string; alt?: string };
 type BrandSettings = typeof site & { symbol?: Image };
-type Cover = { src: string; alt?: string };
+export type ArticleCover = { src: string; alt?: string; width?: number; height?: number };
 type PublishedRevision = { _rev?: string };
-export type ArticleSummary = { title: string; slug: string; publishedAt: string; topic?: string | null; cover?: Cover };
+export type ArticleSummary = { title: string; slug: string; publishedAt: string; topic?: string | null; cover?: ArticleCover };
 export type Article = ArticleSummary & {
   body: Extract<import('astro-portabletext/types').PortableTextProps['value'], unknown[]>;
 };
@@ -58,7 +58,9 @@ type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price' | 'uses
 };
 const pricesBySlug = new Map(installedPrices.map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
-const blogFields = `title, "slug": slug.current, publishedAt, topic, cover{${image}}`;
+const blogFields = `title, "slug": slug.current, publishedAt, topic, cover{
+  ${image}, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height
+}`;
 const loggedUiSources = new Set<string>();
 
 function logUiSource(field: string, revision: string | undefined, published: number, total: number) {

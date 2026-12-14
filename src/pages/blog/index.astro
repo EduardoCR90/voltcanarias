@@ -2,6 +2,7 @@
 import { publicHref } from '../../lib/links';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
+import ArticleCover from '../../components/ArticleCover.astro';
 import { reviewedImageAlt } from '../../data/reviewed-image-alts';
 import { postTopicLabel } from '../../data/editorial-taxonomy.mjs';
 import { articleUrl, formatDate, getBlog } from '../../lib/editorial';
@@ -26,7 +27,7 @@ const socialImage = cover && { ...cover, alt: cover.alt?.trim() || reviewedImage
         const topic = postTopicLabel(article.topic);
         return (
           <article class="product-card">
-            {article.cover?.src && <img class="article-cover" src={publicHref(article.cover.src)} alt={article.cover.alt?.trim() || reviewedImageAlt(article.cover.src) || ''} loading="lazy" />}
+            {article.cover?.src && <ArticleCover cover={article.cover} variant="card" />}
             <div class="card-text">
               {topic && <p class="eyebrow article-topic">{topic}</p>}
               <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>

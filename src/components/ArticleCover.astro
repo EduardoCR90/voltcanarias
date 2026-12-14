@@ -1,0 +1,40 @@
+---
+import { reviewedImageAlt } from '../data/reviewed-image-alts';
+import type { ArticleCover } from '../lib/editorial';
+import { publicHref } from '../lib/links';
+
+interface Props {
+  cover: ArticleCover;
+  variant: 'card' | 'hero';
+}
+const { cover, variant } = Astro.props;
+const card = variant === 'card';
+const candidates = card ? [320, 480, 640, 800] : [480, 768, 1024, 1440];
+const widths = [...new Set(candidates.map((width) => Math.min(width, cover.width ?? width)))];
+const fallbackWidth = card ? 480 : 1024;
+const original = publicHref(cover.src);
+const fromSanity = original.startsWith('https://cdn.sanity.io/images/');
+const resize = (width: number) => {
+  if (!fromSanity) return original;
+  const url = new URL(original);
+  url.searchParams.set('w', String(width));
+  url.searchParams.set('fit', 'max');
+  url.searchParams.set('auto', 'format');
+  return url.href;
+};
+---
+<img
+  class={card ? 'article-cover' : 'article-hero'}
+  src={resize(Math.min(fallbackWidth, cover.width ?? fallbackWidth))}
+  srcset={fromSanity ? widths.map((width) => `${resize(width)} ${width}w`).join(', ') : undefined}
+  sizes={fromSanity ? card
+    ? '(max-width: 620px) calc(100vw - 4.6rem), (max-width: 980px) 45vw, 360px'
+    : '(max-width: 620px) calc(100vw - 4.6rem), (max-width: 935px) calc(100vw - 6.7rem), 52rem'
+    : undefined}
+  width={cover.width}
+  height={cover.height}
+  alt={cover.alt?.trim() || reviewedImageAlt(cover.src) || ''}
+  loading={card ? 'lazy' : undefined}
+  fetchpriority={card ? undefined : 'high'}
+  decoding="async"
+/>

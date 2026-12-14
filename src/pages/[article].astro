@@ -3,6 +3,7 @@ import { productionUrl, publicHref } from '../lib/links';
 import { PortableText } from 'astro-portabletext';
 import Base from '../layouts/Base.astro';
 import ArticleImage from '../components/ArticleImage.astro';
+import ArticleCover from '../components/ArticleCover.astro';
 import ArticleVideo from '../components/ArticleVideo.astro';
 import ArticleLink from '../components/ArticleLink.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
@@ -55,7 +56,7 @@ const body = (article.body ?? []).map((block) => {
     <h1>{article.title}</h1>
     {topic && <p class="eyebrow article-topic">{topic}</p>}
     <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-    {cover && <img class="article-hero" src={publicHref(cover.src)} alt={cover.alt ?? ''} />}
+    {cover && <ArticleCover cover={cover} variant="hero" />}
     <div class="article-body">
       <PortableText value={body} components={{ type: { image: ArticleImage, videoLink: ArticleVideo }, mark: { link: ArticleLink } }} />
     </div>

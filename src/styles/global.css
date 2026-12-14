@@ -354,7 +354,7 @@ img { display: block; max-width: 100%; }
 .article-list h2 { font-size: 1.55rem; margin-top: .55rem; }
 .article-topic { margin-block-end: .3rem; }
 .article-list h2 a { text-decoration-thickness: .075em; text-underline-offset: .15em; }
-.article-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #eaf0ee; }
+.article-cover { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #eaf0ee; }
 .blog-article { max-width: 52rem; }
 .blog-article h1 { font-size: clamp(2.35rem, 5vw, 4.5rem); margin: .8rem 0 1rem; overflow-wrap: anywhere; }
 .article-hero, .article-photo img { width: 100%; height: auto; border-radius: .25rem; }

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { load } from 'cheerio';
 import { catalogReviewByType, demoCatalogSlugs } from '../src/data/demo-catalog.mjs';
@@ -10,6 +10,9 @@ import { bundleQuoteMessage, verifiedComplements } from '../src/data/catalog-lab
 import approvedBatch from '../docs/lote-56-editorial.json' with { type: 'json' };
 
 const directory = 'dist-pages';
+const pagesBase = new URL('https://eduardocr90.github.io/voltcanarias/');
+const resourceSelector = 'script[src], link[rel="stylesheet"], link[rel="modulepreload"], link[rel="preload"][as="style"], link[rel="preload"][as="script"]';
+const checkedResources = new Set();
 const token = process.env.SANITY_READ_TOKEN?.trim();
 assert(token, 'Hace falta SANITY_READ_TOKEN para comprobar que el resultado no lo contiene.');
 const secrets = [token, Buffer.from(token).toString('base64')];
@@ -53,6 +56,20 @@ async function audit(folder, relative = '') {
     }
     if (entry.name.endsWith('.html')) {
       const $ = load(data);
+      const pageUrl = new URL(path.replace(/index\.html$/, ''), pagesBase);
+      for (const resource of $(resourceSelector).toArray()) {
+        const href = $(resource).attr(resource.tagName === 'script' ? 'src' : 'href');
+        if (!href) continue;
+        const url = new URL(href, pageUrl);
+        if (url.origin !== pagesBase.origin) continue;
+        const pathname = decodeURIComponent(url.pathname);
+        assert(pathname.startsWith(pagesBase.pathname) && !pathname.slice(pagesBase.pathname.length).split('/').some((part) => part === '..'),
+          `CSS/JS fuera del prefijo de Pages en ${path}: ${href}`);
+        if (checkedResources.has(pathname)) continue;
+        const file = await stat(join(directory, pathname.slice(pagesBase.pathname.length))).catch(() => undefined);
+        assert(file?.isFile(), `Falta CSS/JS local referenciado en ${path}: ${href}`);
+        checkedResources.add(pathname);
+      }
       assert(/(^|,\s*)noindex(\s*,|$)/i.test($('meta[name=robots]').attr('content') ?? ''), `Falta noindex en ${path}`);
       const canonical = `https://voltcanarias.com/${path.replace(/index\.html$/, '')}`;
       assert.equal($('link[rel=canonical]').attr('href'), canonical, path);
@@ -79,6 +96,8 @@ async function audit(folder, relative = '') {
 }
 
 await audit(directory);
+assert(checkedResources.size > 0, 'El verificador no encontró recursos CSS/JS locales.');
+console.log(`Referencias de CSS/JS comprobadas bajo ${pagesBase.pathname}: ${checkedResources.size}.`);
 assert.deepEqual(found, allowed);
 const sitemap = load(await readFile(join(directory, 'sitemap.xml')), { xml: true });
 assert.deepEqual(new Set(sitemap('loc').map((_, location) => sitemap(location).text()).get()), generatedCanonicals);
@@ -105,8 +124,25 @@ for (const slug of [
   assert(blogLinks.includes(`/voltcanarias/${slug}/`), `Falta la URL existente del artículo ${slug}`);
 }
 for (const link of blogLinks) {
-  assert(link.startsWith('/voltcanarias/'), link);
-  assert(generatedCanonicals.has(`https://voltcanarias.com${link.slice('/voltcanarias'.length)}`), link);
+  assert(link.startsWith(pagesBase.pathname), link);
+  const articlePath = link.slice(pagesBase.pathname.length);
+  assert(generatedCanonicals.has(`https://voltcanarias.com/${articlePath}`), link);
+  const article = await page(articlePath);
+  const cardCover = blog('.article-list article').has(`h2 a[href="${link}"]`).find('.article-cover');
+  const heroCover = article('.article-hero');
+  assert.equal(cardCover.length, heroCover.length, `Portada incompleta en ${link}`);
+  if (cardCover.length) {
+    const asset = (src) => {
+      const { origin, pathname } = new URL(src, pagesBase);
+      return origin + pathname;
+    };
+    assert.equal(asset(cardCover.attr('src')), asset(heroCover.attr('src')), `Activos de portada distintos en ${link}`);
+    const heroSrc = new URL(heroCover.attr('src'), pagesBase);
+    if (heroSrc.origin === 'https://cdn.sanity.io') {
+      assert(cardCover.attr('srcset') && heroCover.attr('srcset'), `Faltan tamaños adaptativos en ${link}`);
+      assert(Number(heroSrc.searchParams.get('w')) >= Number(new URL(cardCover.attr('src'), pagesBase).searchParams.get('w')), link);
+    }
+  }
 }
 const shop = await page('tienda');
 assert.equal(new Set(demoCatalogSlugs).size, 56);
