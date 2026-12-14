@@ -85,9 +85,6 @@ const solutions = new Map<string, { href: string; icon: ComponentProps<typeof So
   <InstallationContact home={home} site={site} />
 </Base>
 <style>
-  .service-heading { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
-  .service-heading :global(.solution-icon) { align-self: center; flex: none; color: var(--deep-teal); }
-  @media (max-width: 620px) {
-    .service-heading { flex-direction: row; align-items: center; }
-  }
+  .service-heading { display: flex; align-items: center; gap: .75rem; }
+  .service-heading :global(.solution-icon) { flex: none; color: var(--deep-teal); }
 </style>
