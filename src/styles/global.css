@@ -145,7 +145,7 @@ img { display: block; max-width: 100%; }
 .section-intro { display: grid; grid-template-columns: 1.55fr 1fr; align-items: end; gap: 1.75rem; margin-bottom: 2.2rem; }
 .section-intro h2, .contact h2, .feature h2 { margin-top: .68rem; }
 .section-intro > p { max-width: 25rem; color: var(--muted); font-size: 1.15rem; }
-.service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .service { border: 1px solid var(--line); border-top: 3px solid #338f81; background: white; padding: 1.5rem; }
 .service h3 { overflow-wrap: anywhere; }
 .service p { margin-top: .65rem; color: var(--muted); }
@@ -352,6 +352,7 @@ img { display: block; max-width: 100%; }
 .article-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
 .article-list time, .blog-article time, .article-photo figcaption { color: var(--muted); font-size: .9rem; }
 .article-list h2 { font-size: 1.55rem; margin-top: .55rem; }
+.article-topic { margin-block-end: .3rem; }
 .article-list h2 a { text-decoration-thickness: .075em; text-underline-offset: .15em; }
 .article-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #eaf0ee; }
 .blog-article { max-width: 52rem; }

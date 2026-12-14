@@ -94,7 +94,20 @@ assert.equal(home('title').text(), 'Seguridad para vehículos en Canarias | Volt
 assert.equal(home('header .nav-contact').attr('href'), home('.hero .button-primary').attr('href'));
 assert.match(home('header .nav-contact').attr('href') ?? '', /^https:\/\/wa\.me\/34680257204\?text=/);
 assert.equal((await page('contacto'))('#installation-contact').text(), 'Asesoramiento e instalación');
-assert.equal((await page('blog'))('.article-list article').length, 3);
+const blog = await page('blog');
+const blogLinks = blog('.article-list h2 a').map((_, link) => blog(link).attr('href')).get();
+assert.equal(new Set(blogLinks).size, blogLinks.length);
+for (const slug of [
+  'protocolo-can-bus-que-es',
+  'puedo-montar-led-en-un-coche-actual-resolvemos-todas-tus-dudas',
+  'video-asi-las-roban-las-mafias-un-coche-en-30-segundos-te-ensenamos-como-evitarlo',
+]) {
+  assert(blogLinks.includes(`/voltcanarias/${slug}/`), `Falta la URL existente del artículo ${slug}`);
+}
+for (const link of blogLinks) {
+  assert(link.startsWith('/voltcanarias/'), link);
+  assert(generatedCanonicals.has(`https://voltcanarias.com${link.slice('/voltcanarias'.length)}`), link);
+}
 const shop = await page('tienda');
 assert.equal(new Set(demoCatalogSlugs).size, 56);
 assert.equal(shop('[data-product]').length, demoCatalogSlugs.length);

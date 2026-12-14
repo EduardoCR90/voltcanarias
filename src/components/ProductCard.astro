@@ -9,7 +9,7 @@ const image = editorial.gallery[0];
 const purchase = getPurchase(editorial);
 const tags = productTags(editorial.slug);
 ---
-<article class:list={['product-card', { 'product-card--clickable': wholeCardLink }]} data-product data-type={editorial.type} data-brand={editorial.brand}>
+<article class:list={['product-card', { 'product-card--clickable': wholeCardLink }]} data-product data-type={editorial.type} data-brand={editorial.brand} data-uses={wholeCardLink ? editorial.uses.join(' ') : undefined}>
   <div class="card-media">
     <img src={publicHref(image.src)} alt={image.alt} width="300" height="240" loading="lazy" decoding="async" />
   </div>

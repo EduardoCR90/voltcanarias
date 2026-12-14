@@ -5,18 +5,18 @@ import InstallationContact from '../components/InstallationContact.astro';
 import SolutionIcon from '../components/SolutionIcon.astro';
 import Base from '../layouts/Base.astro';
 import { productUrl } from '../data/catalog';
+import { gpsUse } from '../data/editorial-taxonomy.mjs';
 import { getBrand, getHome } from '../lib/editorial';
 
 export const prerender = true;
 
 const [home, site] = await Promise.all([getHome(), getBrand()]);
 const featured = home.featuredProduct;
-const solutions = new Map<string, { href: string; icon: ComponentProps<typeof SolutionIcon>['kind'] }>([
-  ['antirrobo', { href: '/tienda/?tipo=antirrobo', icon: 'shield' }],
-  ['alarmas', { href: '/tienda/?tipo=alarmas', icon: 'siren' }],
-  ['localización gps', { href: '/tienda/?tipo=alarmas&marca=atlantis-moto', icon: 'pin' }],
-  ['dashcams', { href: '/tienda/?tipo=dashcams', icon: 'dashcam' }],
-]);
+const solutions = [
+  { title: 'Evitar robos', href: '/tienda/?tipo=antirrobo', icon: 'shield', description: 'Explora inmovilizadores y sistemas de bloqueo para proteger tu vehículo.' },
+  { title: 'Grabar trayectos', href: '/tienda/?tipo=dashcams', icon: 'dashcam', description: 'Encuentra una cámara para grabar tus trayectos.' },
+  { title: 'Localizar mi vehículo', href: `/tienda/?uso=${gpsUse}`, icon: 'pin', description: 'Consulta equipos para ver la posición de tu vehículo a distancia.' },
+] satisfies { title: string; href: string; icon: ComponentProps<typeof SolutionIcon>['kind']; description: string }[];
 ---
 <Base title={`${home.title} ${home.titleAccent}`.trim()} description={home.intro} image={home.heroImage} settings={site}
   structuredData={{ '@type': 'WebSite', name: site.name, url: productionUrl('/'), description: home.intro }}>
@@ -43,23 +43,20 @@ const solutions = new Map<string, { href: string; icon: ComponentProps<typeof So
     <div class="section-intro">
       <div>
         <p class="eyebrow">Soluciones de seguridad</p>
-        <h2>Protege tu vehículo,<br /> estés donde estés.</h2>
+        <h2>¿Qué quieres proteger?</h2>
       </div>
       <p>{home.solutionsIntro}</p>
     </div>
     <div class="service-grid">
-      {home.services.map((service) => {
-        const solution = solutions.get(service.title.toLowerCase());
-        return (
-          <article class="service">
-            <h3 class="service-heading">
-              {solution && <SolutionIcon kind={solution.icon} />}
-              <a href={publicHref(solution?.href ?? '/tienda/')} class="text-link">{service.title}</a>
-            </h3>
-            <p>{service.description}</p>
-          </article>
-        );
-      })}
+      {solutions.map((solution) => (
+        <article class="service">
+          <h3 class="service-heading">
+            <SolutionIcon kind={solution.icon} />
+            <a href={publicHref(solution.href)} class="text-link">{solution.title}</a>
+          </h3>
+          <p>{solution.description}</p>
+        </article>
+      ))}
     </div>
   </section>
 

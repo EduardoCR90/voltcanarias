@@ -29,19 +29,26 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
           {typeEntries.map(([id, label]) => <button type="button" aria-pressed="false" data-value={id}>{label}</button>)}
         </div>
       </fieldset>
-      <fieldset data-filter="marca">
-        <legend>Por marca</legend>
-        <div class="filter-options">
-          <button type="button" aria-pressed="true" data-value="">Todas las marcas</button>
-          {brandEntries.map(([id, label]) => <button type="button" aria-pressed="false" data-value={id}>{label}</button>)}
-        </div>
-      </fieldset>
+      <details class="brand-filter">
+        <summary>Filtrar por marca</summary>
+        <fieldset data-filter="marca">
+          <legend>Por marca</legend>
+          <div class="filter-options">
+            <button type="button" aria-pressed="true" data-value="">Todas las marcas</button>
+            {brandEntries.map(([id, label]) => <button type="button" aria-pressed="false" data-value={id}>{label}</button>)}
+          </div>
+        </fieldset>
+      </details>
       <noscript><p>Activa JavaScript para usar los filtros.</p></noscript>
     </aside>
     <section class="results" aria-labelledby="results-title">
       <div class="results-head">
         <h2 id="results-title">Equipos de seguridad</h2>
-        <p id="result-count" role="status">{catalog.length} productos</p>
+        <div class="results-controls">
+          <p id="result-count" role="status">{catalog.length} productos</p>
+          <button class="active-filter" type="button" data-active-filter="marca" hidden></button>
+          <button class="active-filter" type="button" data-active-filter="uso" hidden></button>
+        </div>
       </div>
       <div class="products">
         {catalog.map((editorial) => <ProductCard editorial={editorial} wholeCardLink />)}
@@ -55,9 +62,21 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
 </Base>
 
 <script>
+  import { navigate } from 'astro:transitions/client';
+  import { gpsUse } from '../../data/editorial-taxonomy.mjs';
+
   const typeSelector = '[data-filter="tipo"] button';
   const brandSelector = '[data-filter="marca"] button';
+  const desktop = matchMedia('(min-width: 861px)');
   let pageListeners: AbortController | undefined;
+
+  function showActiveFilter(page: Document, key: 'marca' | 'uso', label: string) {
+    const button = page.querySelector<HTMLButtonElement>(`[data-active-filter="${key}"]`);
+    if (!button) return;
+    button.hidden = !label;
+    button.textContent = label ? `${label} ×` : '';
+    button.setAttribute('aria-label', label ? `Quitar filtro de ${key}: ${label}` : '');
+  }
 
   function applyFilters(page: Document, params: URLSearchParams) {
     const count = page.querySelector('#result-count');
@@ -67,14 +86,21 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
     const requestedType = params.get('tipo');
     const requestedBrand = params.get('marca');
     const type = types.some((button) => button.dataset.value === requestedType) ? requestedType : '';
-    const brand = brands.some((button) => button.dataset.value === requestedBrand) ? requestedBrand : '';
+    const brandButton = brands.find((button) => button.dataset.value === requestedBrand);
+    const brand = brandButton?.dataset.value ?? '';
+    const use = params.get('uso') === gpsUse ? gpsUse : '';
     for (const button of types) button.setAttribute('aria-pressed', String(button.dataset.value === type));
     for (const button of brands) button.setAttribute('aria-pressed', String(button.dataset.value === brand));
+    showActiveFilter(page, 'marca', brand ? brandButton?.textContent?.trim() ?? '' : '');
+    showActiveFilter(page, 'uso', use ? 'Localización GPS' : '');
 
     const cards = page.querySelectorAll<HTMLElement>('[data-product]');
     let visible = 0;
     for (const card of cards) {
-      card.hidden = Boolean((type && card.dataset.type !== type) || (brand && card.dataset.brand !== brand));
+      card.hidden = Boolean(
+        (type && card.dataset.type !== type) || (brand && card.dataset.brand !== brand)
+        || (use && !card.dataset.uses?.split(' ').includes(use))
+      );
       if (!card.hidden) visible++;
     }
     const result = visible === 1 ? '1 producto' : `${visible} productos`;
@@ -93,12 +119,19 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
     pageListeners?.abort();
     pageListeners = undefined;
     // Restore the filtered layout before the router restores its scroll position.
+    const disclosure = newDocument.querySelector<HTMLDetailsElement>('.brand-filter');
+    if (disclosure) disclosure.open = desktop.matches;
     applyFilters(newDocument, to.searchParams);
   });
   function initializeFilters() {
     if (pageListeners || !document.querySelector('[data-filter]')) return;
     pageListeners = new AbortController();
     const { signal } = pageListeners;
+    const disclosure = document.querySelector<HTMLDetailsElement>('.brand-filter');
+    const summary = disclosure?.querySelector('summary');
+    const syncDisclosure = () => { if (disclosure) disclosure.open = desktop.matches; };
+    syncDisclosure();
+    desktop.addEventListener('change', syncDisclosure, { signal });
 
     for (const [key, selector] of [['tipo', typeSelector], ['marca', brandSelector]] as const) {
       for (const button of document.querySelectorAll<HTMLButtonElement>(selector)) {
@@ -108,14 +141,41 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
           if (value) url.searchParams.set(key, value);
           else url.searchParams.delete(key);
           setFilters(url);
+          if (key === 'marca' && disclosure && !desktop.matches) {
+            disclosure.open = false;
+            summary?.focus({ preventScroll: true });
+          }
         }, { signal });
       }
+    }
+
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-active-filter]')) {
+      button.addEventListener('click', () => {
+        const key = button.dataset.activeFilter;
+        if (!key) return;
+        const url = new URL(location.href);
+        url.searchParams.delete(key);
+        if (key === 'uso') {
+          // A separate entry lets Back restore the use selected from the home page.
+          void navigate(url.href);
+          return;
+        }
+        setFilters(url);
+        const focusTarget = desktop.matches ? document.querySelector<HTMLButtonElement>(brandSelector) : summary;
+        focusTarget?.focus({ preventScroll: true });
+      }, { signal });
     }
 
     document.querySelector('#reset-filters')?.addEventListener('click', () => {
       const url = new URL(location.href);
       url.searchParams.delete('tipo');
       url.searchParams.delete('marca');
+      if (url.searchParams.get('uso') === gpsUse) {
+        url.searchParams.delete('uso');
+        void navigate(url.href);
+        return;
+      }
+      url.searchParams.delete('uso');
       setFilters(url);
       document.querySelector<HTMLButtonElement>(typeSelector)?.focus();
     }, { signal });
@@ -126,3 +186,21 @@ const breadcrumbs = [{ label: 'Inicio', href: '/' }, { label: 'Tienda', href: '/
   initializeFilters();
   document.addEventListener('astro:page-load', initializeFilters);
 </script>
+<style>
+  .brand-filter { min-width: 0; }
+  .brand-filter summary { cursor: pointer; min-height: 2.25rem; padding-block: .35rem; font-weight: 700; }
+  .results-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
+  .active-filter {
+    padding: .2rem .55rem;
+    min-height: 1.75rem;
+    color: #07574d;
+    background: #dcf3ec;
+    border: 1px solid #55978b;
+    border-radius: .25rem;
+    font-size: .875rem;
+  }
+  @media (min-width: 861px) {
+    .brand-filter summary { display: none; }
+    .results-controls { justify-content: flex-end; }
+  }
+</style>

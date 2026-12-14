@@ -1,4 +1,5 @@
 import { transitionBrands } from '../src/data/brands-transition.mjs';
+import { postTopics, productUses } from '../src/data/editorial-taxonomy.mjs';
 
 const field = (name, type, title, extra = {}) => ({ name, type, title, ...extra });
 const alt = field('alt', 'string', 'Texto alternativo');
@@ -63,6 +64,10 @@ export const documents = [
       field('title', 'string', 'Título'),
       field('slug', 'slug', 'Slug', { options: { source: 'title' } }),
       field('publishedAt', 'datetime', 'Fecha de publicación'),
+      field('topic', 'string', 'Tema', {
+        options: { list: Object.entries(postTopics).map(([value, title]) => ({ title, value })) },
+        validation: (rule) => rule.custom((value) => !value || Object.hasOwn(postTopics, value) || 'Selecciona un tema de la lista.'),
+      }),
       image('cover', 'Imagen de portada'),
       field('body', 'array', 'Contenido', { of: [
         { type: 'block' },
@@ -92,6 +97,13 @@ export const documents = [
         validation: (rule) => rule.unique(),
       }),
       field('productType', 'string', 'Tipo', { options: { list: [{ title: 'Dashcams', value: 'dashcams' }, { title: 'Alarmas', value: 'alarmas' }, { title: 'Antirrobo', value: 'antirrobo' }, { title: 'Accesorios', value: 'accesorios' }, { title: 'Sistemas Genevo', value: 'genevo' }] } }),
+      field('uses', 'array', 'Usos en la tienda', {
+        description: 'Marca Localización GPS si el equipo sirve para consultar la posición del vehículo en remoto. Que registre GPS durante un trayecto no basta.',
+        of: [{ type: 'string' }],
+        options: { list: productUses },
+        validation: (rule) => rule.unique().custom((values) => !values || values.every((value) =>
+          productUses.some((option) => option.value === value)) || 'Selecciona usos de la lista.'),
+      }),
       field('summary', 'text', 'Resumen'),
       field('gallery', 'array', 'Fotos', { of: [{ type: 'image', fields: [alt, label] }] }),
       strings('description', 'Descripción'), strings('features', 'Características'),

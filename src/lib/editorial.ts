@@ -6,13 +6,14 @@ import { demoCatalogSlugs } from '../data/demo-catalog.mjs';
 import { site, services } from '../data/site';
 import { dashcamsService, homeUpdate, installationSteps } from '../data/home-copy';
 import { reviewedImageAlt } from '../data/reviewed-image-alts';
+import { productUses } from '../data/editorial-taxonomy.mjs';
 import installedPrices from '../../docs/precios-instalados-56.json';
 
 type Image = { src: string; alt?: string };
 type BrandSettings = typeof site & { symbol?: Image };
 type Cover = { src: string; alt?: string };
 type PublishedRevision = { _rev?: string };
-export type ArticleSummary = { title: string; slug: string; publishedAt: string; cover?: Cover };
+export type ArticleSummary = { title: string; slug: string; publishedAt: string; topic?: string | null; cover?: Cover };
 export type Article = ArticleSummary & {
   body: Extract<import('astro-portabletext/types').PortableTextProps['value'], unknown[]>;
 };
@@ -45,18 +46,19 @@ const image = '"src": asset->url, alt';
 const thumbs = `gallery[]{${image}, label}`;
 const productFields = `
   _rev, title, "slug": slug.current, brand, brandRef->{_type,name,"slug":slug.current},
-  "compatibleBrands": compatibleBrandRefs[]->name, "type": productType, summary, ${thumbs}, sourceUrl,
+  "compatibleBrands": compatibleBrandRefs[]->name, "type": productType, uses, summary, ${thumbs}, sourceUrl,
   purchaseMode, sku, stripePurchase{status, paymentLink, whitePaymentLink, blackPaymentLink},
   description, specs[]{label, value}, features
 `;
-type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price'> & PublishedRevision & {
+type RawProduct = Omit<EditorialProduct, 'brand' | 'brandName' | 'price' | 'uses'> & PublishedRevision & {
   brand?: string;
+  uses?: string[] | null;
   brandRef?: { _type?: string; name?: string; slug?: string };
   sourceUrl?: string;
 };
 const pricesBySlug = new Map(installedPrices.map(entry => [entry.slug, entry]));
 const eligible = '_type == "productEditorial" && defined(slug.current) && defined(title)';
-const blogFields = `title, "slug": slug.current, publishedAt, cover{${image}}`;
+const blogFields = `title, "slug": slug.current, publishedAt, topic, cover{${image}}`;
 const loggedUiSources = new Set<string>();
 
 function logUiSource(field: string, revision: string | undefined, published: number, total: number) {
@@ -110,7 +112,8 @@ function normalizeProduct(doc: RawProduct, requireBrandRef = false): EditorialPr
   const updateInstallation = (text: string) => installationNowIncluded
     ? text.replace(/el precio indicado no incluye instalación/gi, 'el precio incluye la instalación sin suplemento')
     : text;
-  return { ...product, ...resolvedBrand, price, summary: updateInstallation(doc.summary), gallery: [first, ...other],
+  const uses = (doc.uses ?? []).filter((use) => productUses.some(({ value }) => value === use));
+  return { ...product, ...resolvedBrand, uses, price, summary: updateInstallation(doc.summary), gallery: [first, ...other],
     description: (doc.description ?? []).map(updateInstallation),
     specs: (doc.specs ?? []).map((spec) => ({ ...spec, value: updateInstallation(spec.value) })),
     features: (doc.features ?? []).map(updateInstallation) };

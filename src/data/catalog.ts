@@ -36,6 +36,7 @@ export interface EditorialProduct {
   brand: string;
   brandName: string;
   compatibleBrands?: string[];
+  uses: string[];
   price?: CatalogPrice;
   type: keyof typeof productTypes;
   summary: string;

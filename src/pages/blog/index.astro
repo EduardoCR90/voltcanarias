@@ -3,6 +3,7 @@ import { publicHref } from '../../lib/links';
 import Base from '../../layouts/Base.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { reviewedImageAlt } from '../../data/reviewed-image-alts';
+import { postTopicLabel } from '../../data/editorial-taxonomy.mjs';
 import { articleUrl, formatDate, getBlog } from '../../lib/editorial';
 
 export const prerender = true;
@@ -21,13 +22,19 @@ const socialImage = cover && { ...cover, alt: cover.alt?.trim() || reviewedImage
   </section>
   <section class="wrap section" aria-label="Artículos">
     {articles.length ? <div class="article-list">
-      {articles.map((article) => <article class="product-card">
-        {article.cover?.src && <img class="article-cover" src={publicHref(article.cover.src)} alt={article.cover.alt?.trim() || reviewedImageAlt(article.cover.src) || ''} loading="lazy" />}
-        <div class="card-text">
-          <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-          <h2><a href={publicHref(articleUrl(article))}>{article.title}</a></h2>
-        </div>
-      </article>)}
+      {articles.map((article) => {
+        const topic = postTopicLabel(article.topic);
+        return (
+          <article class="product-card">
+            {article.cover?.src && <img class="article-cover" src={publicHref(article.cover.src)} alt={article.cover.alt?.trim() || reviewedImageAlt(article.cover.src) || ''} loading="lazy" />}
+            <div class="card-text">
+              {topic && <p class="eyebrow article-topic">{topic}</p>}
+              <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+              <h2><a href={publicHref(articleUrl(article))}>{article.title}</a></h2>
+            </div>
+          </article>
+        );
+      })}
     </div> : <p>Aún no hay artículos disponibles.</p>}
   </section>
 </Base>
